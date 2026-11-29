@@ -335,6 +335,14 @@ const CURAZAO: GuiaRequisitos = {
     },
   ],
   destinoCotizador: "Curazao",
+  productos: [
+    {
+      titulo: "Combinado Aruba y Curazao, 7 días",
+      detalle: "Las dos islas en un solo viaje desde Lima, sin visa.",
+      precio: "Desde US$ 1,250",
+      href: "/destinos/aruba-curazao-combinado",
+    },
+  ],
 };
 
 const PUNTA_CANA: GuiaRequisitos = {

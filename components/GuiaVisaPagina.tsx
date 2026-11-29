@@ -7,6 +7,14 @@ import { safeJsonLd } from "@/lib/seguridad-http";
 import { buildWaUrl } from "@/components/constantes";
 import TodoElDestino from "@/components/TodoElDestino";
 
+// Países sin ciudad en el catálogo de hoteles pero con viaje armado: la guía de visa empuja a lo que sí vendemos.
+const VIAJES_DE_PAIS: Record<string, { texto: string; href: string }[]> = {
+  "Canadá": [
+    { texto: "Circuito por Canadá, 9 días", href: "/circuitos/circuito-por-canada-9-dias" },
+    { texto: "Canadá Este: Toronto, Niágara y Quebec", href: "/destinos/canada-toronto-niagara-montreal-quebec" },
+  ],
+};
+
 // Ciudades cuyo vuelo, hotel y seguro se muestran en la guía del país (solo donde vendemos esas páginas).
 const CIUDADES_DE_PAIS: Record<string, string[]> = {
   "México": ["cancun"],
@@ -169,6 +177,21 @@ export default function GuiaVisaPagina({ guia }: { guia: GuiaVisa }) {
           {(CIUDADES_DE_PAIS[guia.pais] ?? []).map((c) => (
             <TodoElDestino key={c} ciudad={c} />
           ))}
+
+          {VIAJES_DE_PAIS[guia.pais] && (
+            <nav aria-label={`Viajes a ${guia.pais}`} className="rounded-[24px] bg-white p-5 sm:p-6 shadow-sm ring-1 ring-slate-200">
+              <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">Viaja a {guia.pais} con Cityland</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {VIAJES_DE_PAIS[guia.pais].map((v) => (
+                  <li key={v.href}>
+                    <Link href={v.href} className="inline-flex min-h-[44px] items-center rounded-full bg-slate-100 px-4 text-sm font-bold text-slate-800 hover:bg-slate-200">
+                      {v.texto}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           <section className="space-y-3">
             <h2 className="text-lg font-extrabold text-[#0a1628]">Otras visas</h2>

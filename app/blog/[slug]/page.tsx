@@ -19,6 +19,7 @@ import AnimateOnScroll from "@/components/AnimateOnScroll";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import FlagIcon from "@/components/icons/FlagIcon";
 import NotaPrecio from "@/components/NotaPrecio";
+import TodoElDestino from "@/components/TodoElDestino";
 import { textoPrecio } from "@/lib/formato-precio";
 
 const ALL_BLOG_POSTS = [...BLOG_POSTS, ...BLOG_POSTS_MASIVOS];
@@ -217,6 +218,13 @@ export default async function BlogArticlePage({
               />
               {/\$\s?\d/.test(post.contenido) && <NotaPrecio className="mt-6" />}
             </AnimateOnScroll>
+
+            {esDeEspana && (
+              <div className="mt-8 space-y-4">
+                <TodoElDestino ciudad="madrid" />
+                <TodoElDestino ciudad="barcelona" />
+              </div>
+            )}
 
             <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50 rounded-xl p-5">
               <div>
