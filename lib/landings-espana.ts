@@ -1,3 +1,4 @@
+import { formatoUSD } from "@/lib/formato-precio";
 import {
   DETALLE_IDA_VUELTA,
   PRECIO_IDA_VUELTA_MADRID,
@@ -372,7 +373,7 @@ const REAGRUPACION: LandingEspana = {
 
 const MAS_BARATO: LandingEspana = {
   slug: "pasajes-baratos-lima-madrid",
-  tituloSeo: "Pasajes baratos Lima Madrid: cuándo comprar",
+  tituloSeo: `Pasajes baratos Lima Madrid desde ${formatoUSD(PRECIO_IDA_VUELTA_MADRID)}`,
   descripcion:
     "Cuándo están más baratos los pasajes Lima–Madrid: meses de temporada baja, alta y media, con cuánta anticipación comprar y cómo separar con un adelanto.",
   migas: "Pasajes baratos",
