@@ -1786,7 +1786,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cuanto-cuesta-viajar-a-espana-desde-peru",
     titulo: "¿Cuánto cuesta viajar a España desde Perú en 2026?",
-    tituloSeo: "Cuánto cuesta viajar a España desde Perú 2026",
+    tituloSeo: `Cuánto cuesta viajar a España: vuelo desde ${formatoUSD(PRECIO_IDA_VUELTA_MADRID_DESDE)}`,
     desc: "Pasaje, bolsa de viaje, alojamiento, seguro, pasaporte y ETIAS: lo que cuesta viajar a España desde Perú en 2026, con montos oficiales y precios de referencia.",
     categoria: "Europa",
     catColor: "bg-red-500",
