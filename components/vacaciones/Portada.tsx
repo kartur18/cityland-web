@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Check, MessageCircle } from "lucide-react";
+import { Check, Clock, MessageCircle, ShieldCheck } from "lucide-react";
 import { Migas } from "@/components/paquetes-armados/Bloques";
 import { formatoUSD } from "@/lib/formato-precio";
 import type { Foto } from "@/lib/vacaciones/tipos";
@@ -65,9 +65,20 @@ export default function Portada({ migas, etiqueta, h1, intro, desde, detallePrec
                 Ver hoteles y precios
               </a>
             </div>
+            {/* Lo que destraba la consulta: respuesta rápida y precio confirmado antes de pagar. */}
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] font-semibold text-slate-600">
+              <li className="inline-flex items-center gap-1.5">
+                <Clock aria-hidden="true" className="h-4 w-4 text-[#2563eb]" />
+                Lunes a sábado, de 9:00 a. m. a 7:00 p. m.
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <ShieldCheck aria-hidden="true" className="h-4 w-4 text-[#2563eb]" />
+                Precio final por escrito antes de pagar
+              </li>
+            </ul>
           </div>
           <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-3xl bg-slate-300 shadow-[0_34px_60px_-32px_rgba(10,22,40,0.6)] md:order-2 md:aspect-auto md:h-[400px]">
-            <Image src={foto.src} alt={foto.alt} fill priority sizes="(min-width: 768px) 50vw, 92vw" className="object-cover" />
+            <Image src={foto.src} alt={foto.alt} fill preload sizes="(min-width: 768px) 50vw, 92vw" className="object-cover" />
             <span className="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1.5 text-[13px] font-bold text-[#0a1628]">{foto.alt}</span>
           </div>
         </div>
