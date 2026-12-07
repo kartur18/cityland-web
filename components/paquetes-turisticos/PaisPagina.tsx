@@ -20,16 +20,15 @@ export function metadataPais(x: PaisTuristico): Metadata {
   const ps = paquetesDePais(x.slug);
   const url = `${URL_BASE_SEO}${ruta(x)}`;
   const desde = precioPaquete(ps[0]);
-  const desc = `${ps.length} paquetes turísticos a ${x.nombre} en destino (sin vuelo) desde ${formatoUSD(desde)} por persona. ${x.intro} Separa con un adelanto.`;
+  const desc = `${ps.length} paquetes a ${x.nombre} con vuelo desde Lima, hotel con desayuno y traslados, desde ${formatoUSD(desde)} por persona. ${x.intro} Separa con un adelanto.`;
   return {
-    // «sin vuelo»: el precio es solo la parte en destino; sin aclararlo parece el paquete completo (6-dic-2026).
-    title: tituloSeo(`Paquetes turísticos a ${x.nombre}`, `sin vuelo desde ${formatoUSD(desde)}`),
+    title: tituloSeo(`Paquetes a ${x.nombre} con vuelo`, `desde ${formatoUSD(desde)}`),
     description: optimizarMetaDescriptionSEO(desc),
     alternates: { canonical: url },
     openGraph: {
       type: "website",
       url,
-      title: `Paquetes turísticos a ${x.nombre}`,
+      title: `Paquetes a ${x.nombre} con vuelo desde Lima`,
       description: desc,
       siteName: "Cityland Travel",
       locale: "es_PE",
@@ -58,7 +57,7 @@ export default function PaisPagina({ pais: x }: { pais: PaisTuristico }) {
     { q: `¿Cuál es la mejor época para viajar a ${x.nombre}?`, a: x.epoca },
     {
       q: "¿Incluyen el vuelo desde Lima?",
-      a: "El precio es del paquete en destino; el boleto desde Lima te lo cotizamos aparte en la misma reserva.",
+      a: "Sí. El precio ya incluye el vuelo ida y vuelta desde Lima, el hotel con desayuno y los traslados. Te confirmamos la tarifa aérea del día antes de que pagues.",
     },
   ];
   const schema = {
@@ -99,7 +98,7 @@ export default function PaisPagina({ pais: x }: { pais: PaisTuristico }) {
               bajada={x.intro}
               etiquetaPrecio="Por persona, desde"
               precio={desde}
-              nota="En habitación doble. Vuelo desde Lima cotizado aparte."
+              nota="En habitación doble. Incluye vuelo desde Lima, hotel con desayuno y traslados."
               wa={wa}
               boton="Cotizar por WhatsApp"
               ancla="Ver paquetes"

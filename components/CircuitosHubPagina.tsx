@@ -62,7 +62,7 @@ export default function CircuitosHubPagina({ hub: h }: { hub: HubCircuitos }) {
     },
     {
       q: "¿Los precios incluyen el vuelo?",
-      a: "Depende del programa: cada tarjeta dice «con vuelo desde Lima» o «solo terrestre». A los programas solo terrestres te sumamos el vuelo que más te convenga.",
+      a: "Sí. Todos los programas incluyen el vuelo ida y vuelta desde Lima, hoteles y traslados. Te confirmamos la tarifa aérea del día antes de que pagues.",
     },
     {
       q: "¿Qué documentos necesito?",
@@ -109,7 +109,7 @@ export default function CircuitosHubPagina({ hub: h }: { hub: HubCircuitos }) {
                 sello={`${items.length} programas con salida confirmada`}
                 titulo={h.h1}
                 bajada={h.intro}
-                chips={["Fecha fija", "Hotel + traslados", conVuelo.length ? "Con y sin vuelo" : "Te sumamos el vuelo"]}
+                chips={["Fecha fija", "Hotel + traslados", "Vuelo desde Lima"]}
                 etiquetaPrecio={desde > 0 ? "Con vuelo desde Lima, por persona" : "Desde, por persona"}
                 precio={desde > 0 ? desde : Math.min(...items.map(precioCityland))}
                 detallePrecio={`${items.length} programas para elegir`}

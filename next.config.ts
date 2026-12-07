@@ -84,6 +84,21 @@ const nextConfig: NextConfig = {
       { source: "/madrid-999", destination: "/viaja-a-madrid?utm_source=grupos_fb&utm_medium=grupo&utm_campaign=madrid-999", permanent: false },
       // /madrid y /espana vendían el mismo paquete y competían en Google: queda una sola página fuerte (24-oct-2026).
       { source: "/madrid", destination: "/espana", permanent: true },
+      // Paquetes de Perú del 2.º proveedor retirados (7-dic-2026): no se venden como paquete con vuelo desde Lima.
+      { source: "/paquetes-turisticos/peru", destination: "/peru", permanent: true },
+      // Los programas terrestres pasaron a «con vuelo desde Lima» y perdieron el sufijo (7-dic-2026).
+      { source: "/circuitos/:base(.+)-solo-terrestre", destination: "/circuitos/:base", permanent: true },
+      { source: "/salidas/:a(.+)-solo-terrestre-:b(.+)", destination: "/salidas/:a-:b", permanent: true },
+      // Nueva York y Washington quedaron con 2 programas (mínimo 3): sus páginas pasan a las de Estados Unidos.
+      { source: "/paquetes-armados/luna-de-miel-en-:c(nueva-york|washington)", destination: "/paquetes-armados/luna-de-miel-en-estados-unidos", permanent: true },
+      // Combinados de un solo programa: su única página ahora es la «con vuelo desde Lima».
+      { source: "/paquetes-armados/:c(turquia-y-tailandia|japon-y-tailandia|corea-y-tailandia|tailandia-y-india|india-y-nepal)-con-guia-en-espanol", destination: "/paquetes-armados/:c-con-vuelo-desde-lima", permanent: true },
+      { source: "/paquetes-armados/:c(nueva-york|washington)-sin-vuelo", destination: "/paquetes-armados/estados-unidos-con-vuelo-desde-lima", permanent: true },
+      { source: "/paquetes-armados/:c(nueva-york|washington)-:rest(.+)", destination: "/paquetes-armados/estados-unidos-:rest", permanent: true },
+      // Ya no hay paquetes armados «sin vuelo»: todos salen con vuelo desde Lima (7-dic-2026).
+      { source: "/paquetes-armados/:base(.+)-sin-vuelo", destination: "/paquetes-armados/:base-con-vuelo-desde-lima", permanent: true },
+      { source: "/paquetes-turisticos/lima-a-tu-ritmo-2-noches", destination: "/peru", permanent: true },
+      { source: "/paquetes-turisticos/paracas-escapada-de-playa-2-noches", destination: "/peru", permanent: true },
       // Páginas que Google conocía (con apariciones o clics) y ya no existen: van a la más parecida (24-oct-2026).
       { source: "/ofertas/paquetes-a-barcelona-desde-huancayo", destination: "/destinos/barcelona-espana", permanent: true },
       { source: "/ofertas/paquetes-a-cajamarca-inca-desde-chimbote", destination: "/destinos/cajamarca-banos-del-inca-cumbemayo", permanent: true },

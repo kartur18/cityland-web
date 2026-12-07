@@ -67,7 +67,7 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
 
   const tituloHoteles = p.hotel ? "Tu hotel y dos opciones parecidas" : p.perfil ? `Hoteles recomendados ${p.perfil.sufijo}` : `Hoteles en ${d.nombre}`;
   const etiqueta = p.especial ? `${p.especial.nombre} · ${p.especial.fechas}` : `${d.pais} · ${d.gancho}`;
-  const chips = [p.ciudad ? `Vuelo desde ${p.ciudad.nombre}` : "Vuelo desde Lima", hoteles.every((h) => h.todoIncluido) ? "Todo incluido" : "Hotel", "Traslados", "Asistencia"];
+  const chips = [p.ciudad ? `Vuelo desde ${p.ciudad.nombre}` : "Vuelo desde Lima", hoteles.every((h) => h.todoIncluido) ? "Todo incluido" : "Hotel con desayuno", "Traslados", "Asistencia"];
 
   const foto = fotoPorIndice(d.fotos, indiceFoto(p));
   const precios = hoteles.map((h) => precioHotel(h, d, consulta));

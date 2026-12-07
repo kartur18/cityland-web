@@ -73,7 +73,9 @@ export function salidasVigentes(): Salida[] {
   for (const s of DATOS as SalidaBloqueo[]) {
     const circuito = porMt.get(s.mt);
     if (!circuito || s.fecha < hoy) continue;
-    lista.push({ ...s, slug: slugSalida(circuito, s.fecha), circuito });
+    // Si al programa le sumamos el vuelo desde Lima, cada fecha también lo lleva en su precio.
+    const v = circuito.vueloSumado ?? 0;
+    lista.push({ ...s, precio: s.precio + v, origen: v ? "Lima" : s.origen, slug: slugSalida(circuito, s.fecha), circuito });
   }
   cache = { dia: hoy, lista };
   return lista;

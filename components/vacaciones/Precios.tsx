@@ -61,7 +61,7 @@ export function Hoteles({ destino, hoteles, consulta, titulo, rutaHotel, waHotel
                   <p className="mt-2 flex-1 text-sm text-slate-600">{h.nota.charAt(0).toUpperCase() + h.nota.slice(1)}.</p>
                   <div className="mt-4 flex items-end justify-between gap-3">
                     <p className="leading-tight">
-                      <small className="block text-xs font-semibold text-slate-500">Desde, por persona</small>
+                      <small className="block text-xs font-semibold text-slate-500">Con vuelo y traslados, desde</small>
                       <b className="text-2xl font-extrabold text-[#0a1628]">{formatoUSD(precio)}</b>
                     </p>
                     <a
@@ -79,7 +79,7 @@ export function Hoteles({ destino, hoteles, consulta, titulo, rutaHotel, waHotel
             );
           })}
         </ul>
-        <p className="mt-4 text-xs text-slate-500">{NOTA_PRECIO_REFERENCIAL} Habitación doble, vuelo incluido.</p>
+        <p className="mt-4 text-xs text-slate-500">{NOTA_PRECIO_REFERENCIAL} Por persona en habitación doble: vuelo ida y vuelta desde Lima, hotel, traslados y asistencia.</p>
       </div>
     </section>
   );
