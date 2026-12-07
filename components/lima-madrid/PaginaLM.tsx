@@ -112,7 +112,7 @@ export default function PaginaLMVista({ p }: { p: PaginaLM }) {
         <Cierre titulo="Tu pasaje a Madrid, sin complicaciones" texto={`${h1.replace("Pasajes ", "")} desde ${formatoUSD(desde)} por persona. Te respondemos por WhatsApp con opciones y precio final.`} wa={wa} />
         <Enlaces grupos={gruposDe(p)} />
       </main>
-      <Footer />
+      <Footer sinCotizador />
       <WhatsAppFloat href={wa} titulo={`Desde ${formatoUSD(desde)} ida y vuelta`} subtitulo={h1} />
     </>
   );
