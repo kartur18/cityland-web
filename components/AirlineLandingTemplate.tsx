@@ -366,7 +366,7 @@ export default function AirlineLandingTemplate({
                           Desde
                         </span>
                         <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0a1628] leading-none">
-                          {config.vitrina.precio.replace(/(\$[\d,.]+)\s*USD\b/gi, "$1").replace(/^\s*(?:US)?\$\s*/, "US$ ")}
+                          {config.vitrina.precio.replace(/(\$[\d,.]+)\s*USD\b/gi, "$1").replace(/^\s*(?:US)?\$\s*/, "$")}
                         </span>
                         {config.vitrina.moneda &&
                           config.vitrina.moneda.replace(/\bUSD\b\s*[·•-]?\s*/gi, "").trim() !== "" && (

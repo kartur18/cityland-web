@@ -17,7 +17,7 @@ const SALVEDAD_MIGRATORIA =
 
 // Antes se cortaba a los 36 caracteres a mitad de palabra («Riviera Ma», «Playas Turque»): Google mostraba eso.
 function tituloConPrecio(nombre: string, precio: number): string {
-  const sufijo = ` desde US$${precio.toLocaleString("en-US")}`;
+  const sufijo = ` desde $${precio.toLocaleString("en-US")}`;
   const limpio = nombre.replace(/\s*\([^)]*\)/g, "").replace(/\s*·.*$/, "").replace(/\s+/g, " ").trim();
   const conMarca = `${limpio}${sufijo} | Cityland`;
   if (conMarca.length <= 60) return conMarca;
