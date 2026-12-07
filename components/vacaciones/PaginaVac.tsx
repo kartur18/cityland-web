@@ -4,7 +4,9 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import Portada from "@/components/vacaciones/Portada";
 import { Hoteles } from "@/components/vacaciones/Precios";
-import { Confianza } from "@/components/lima-madrid/BloquesLM";
+import { Confianza, PreciosPorMes } from "@/components/lima-madrid/BloquesLM";
+import { fotoRealHotel } from "@/lib/vacaciones/fotos-hotel";
+import { mesesVac } from "@/lib/vacaciones/meses";
 import { Cierre, Enlaces, Preguntas, Resumen } from "@/components/vacaciones/Detalles";
 import { buildWaUrl, EMPRESA_NOMBRE } from "@/components/constantes";
 import { formatoUSD } from "@/lib/formato-precio";
@@ -20,7 +22,8 @@ import type { Hotel, PaginaVacaciones } from "@/lib/vacaciones/tipos";
 
 export function metadataVac(p: PaginaVacaciones): Metadata {
   const url = `${URL_BASE_SEO}${rutaVac(p)}`;
-  const foto = fotoPorIndice(p.destino.fotos, indiceFoto(p));
+  // En la página de un hotel, la vista previa usa la foto real del hotel.
+  const foto = (p.hotel && fotoRealHotel(p.destino, p.hotel, 1600)) || fotoPorIndice(p.destino.fotos, indiceFoto(p));
   return {
     title: { absolute: tituloDe(p) },
     description: descripcionDe(p),
@@ -69,7 +72,7 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
   const etiqueta = p.especial ? `${p.especial.nombre} · ${p.especial.fechas}` : `${d.pais} · ${d.gancho}`;
   const chips = [p.ciudad ? `Vuelo desde ${p.ciudad.nombre}` : "Vuelo desde Lima", hoteles.every((h) => h.todoIncluido) ? "Todo incluido" : "Hotel con desayuno", "Traslados", "Asistencia"];
 
-  const foto = fotoPorIndice(d.fotos, indiceFoto(p));
+  const foto = (p.hotel && fotoRealHotel(d, p.hotel, 1600)) || fotoPorIndice(d.fotos, indiceFoto(p));
   const precios = hoteles.map((h) => precioHotel(h, d, consulta));
   const schema = {
     "@context": "https://schema.org",
@@ -144,6 +147,11 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
           titulo={tituloHoteles}
           rutaHotel={rutaHotel}
           waHotel={(h, precio) => wa(`Quiero cotizar ${h.nombre} en ${d.nombre}, ${textoNoches(noches)}, desde ${formatoUSD(precio)} por persona.`, ruta)}
+        />
+        <PreciosPorMes
+          meses={mesesVac(p)}
+          titulo={p.hotel ? `Precio de ${p.hotel.nombre} por mes` : `Precio del paquete a ${d.nombre} por mes`}
+          nota={`Por persona en habitación doble, ${textoNoches(noches)} con vuelo desde ${p.ciudad?.nombre ?? "Lima"}. Toca un mes para ver su oferta. Precios revisados en diciembre de 2026.`}
         />
         <Resumen destino={d} />
         <Preguntas preguntas={preguntas} titulo={`Preguntas sobre paquetes a ${d.nombre}`} />

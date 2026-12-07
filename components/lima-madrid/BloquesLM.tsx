@@ -13,13 +13,13 @@ export interface MesPrecio {
 }
 
 // Precio desde por mes con las mismas condiciones de la página: el cliente ve al toque cuándo le conviene viajar.
-export function PreciosPorMes({ meses, titulo, revisado }: { meses: MesPrecio[]; titulo: string; revisado: string }) {
+export function PreciosPorMes({ meses, titulo, nota }: { meses: MesPrecio[]; titulo: string; nota: string }) {
   const min = Math.min(...meses.map((m) => m.precio));
   return (
     <section id="meses" className="scroll-mt-20 py-10">
       <div className={CONTENEDOR_VAC}>
         <h2 className="text-2xl font-extrabold tracking-tight text-[#0a1628] sm:text-3xl">{titulo}</h2>
-        <p className="mt-1 text-sm text-slate-600">Ida y vuelta por persona, comprando con anticipación. Toca un mes para ver su oferta. Precios revisados en {revisado}.</p>
+        <p className="mt-1 text-sm text-slate-600">{nota}</p>
         <ul className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
           {meses.map((m) => {
             const barato = m.precio === min;
