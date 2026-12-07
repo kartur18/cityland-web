@@ -69,7 +69,7 @@ export default function AgenciaLosOlivosPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(SCHEMA_FAQ) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(SCHEMA_MIGAS) }} />
       <Navbar />
-      <main id="main-content" className="bg-white pt-24 sm:pt-28 pb-16">
+      <main id="main-content" className="bg-white pt-6 sm:pt-8 pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
           <header className="space-y-3 max-w-3xl">
             <nav aria-label="Migas de pan" className="text-xs text-slate-500">
