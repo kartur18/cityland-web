@@ -30,7 +30,43 @@ export interface PaisTuristico {
 // Fee elegido por Carlos para paquetes de este proveedor (US$ por persona).
 export const FEE_PAQUETE_TURISTICO = 150;
 
-export const precioPaquete = (p: Pick<PaqueteTuristico, "precio">) => p.precio + FEE_PAQUETE_TURISTICO;
+// Gerencia vende el paquete COMPLETO (7-dic-2026): al precio en destino se suma el vuelo ida y vuelta desde Lima y el
+// desayuno. Vuelo = tarifa media de mercado en económica con impuestos (Copa, LATAM, Avianca, agencias de Lima), no la
+// más barata; la asesora confirma la tarifa del día al cotizar.
+export const VUELO_DESDE_LIMA: Record<string, number> = {
+  colombia: 399,
+  ecuador: 449,
+  panama: 449,
+  argentina: 499,
+  brasil: 499,
+  mexico: 549,
+  "republica-dominicana": 599,
+  "estados-unidos": 649,
+  canada: 999,
+  espana: 1099,
+  italia: 1199,
+  grecia: 1199,
+  europa: 1199,
+  turquia: 1399,
+  marruecos: 1499,
+  "emiratos-arabes": 1499,
+  oman: 1599,
+  "arabia-saudita": 1599,
+  jordania: 1599,
+  egipto: 1599,
+  tailandia: 1899,
+  china: 1899,
+  japon: 1999,
+};
+const VUELO_SIN_DATO = 1299;
+// Desayuno diario por persona cuando el hotel del programa no lo trae.
+const DESAYUNO_NOCHE = 12;
+
+// Precio público por persona en doble: termina en 9, como el resto de la web.
+export function precioPaquete(p: Pick<PaqueteTuristico, "precio" | "pais" | "noches">): number {
+  const total = p.precio + FEE_PAQUETE_TURISTICO + (VUELO_DESDE_LIMA[p.pais] ?? VUELO_SIN_DATO) + DESAYUNO_NOCHE * p.noches;
+  return Math.ceil((total + 1) / 10) * 10 - 1;
+}
 export const diasDe = (p: Pick<PaqueteTuristico, "noches">) => p.noches + 1;
 
 const PASAPORTE = "Pasaporte con al menos 6 meses de vigencia. Te confirmamos visa y requisitos vigentes para peruanos al cotizar.";
@@ -257,7 +293,8 @@ const limpiarLugar = (x: string) =>
     .replace(/, (Friuli-Venezia Giulia|South Sardinia)$/, "")
     .replace(/^Pula$/, "Pula (Cerdeña)");
 
-const BASE = (DATOS as PaqueteTuristico[]).map((p) => ({ ...p, lugares: [...new Set(p.lugares.map(limpiarLugar))] }));
+// Perú no va: Lima o Paracas no son paquete con vuelo desde Lima (7-dic-2026).
+const BASE = (DATOS as PaqueteTuristico[]).filter((p) => p.pais !== "peru").map((p) => ({ ...p, lugares: [...new Set(p.lugares.map(limpiarLugar))] }));
 
 // Dos programas con el mismo nombre y noches (rutas inversas, otra ciudad de inicio) llevan «desde <ciudad>» para que
 // cada página tenga título propio.
@@ -266,7 +303,7 @@ const LISTA = BASE.map((p) => (REPETIDOS.has(`${p.nombre}|${p.noches}`) ? { ...p
 
 export const paquetesTuristicos = (): PaqueteTuristico[] => LISTA;
 export const buscarPaqueteTuristico = (slug: string) => LISTA.find((p) => p.slug === slug);
-export const paquetesDePais = (pais: string) => LISTA.filter((p) => p.pais === pais).sort((a, b) => a.precio - b.precio);
+export const paquetesDePais = (pais: string) => LISTA.filter((p) => p.pais === pais).sort((a, b) => precioPaquete(a) - precioPaquete(b));
 
 export function paisesConPaquetes(): (PaisTuristico & { total: number; desde: number; foto: string })[] {
   return Object.values(PAISES)

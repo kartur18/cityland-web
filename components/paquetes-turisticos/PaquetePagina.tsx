@@ -17,7 +17,7 @@ const ruta = (p: PaqueteTuristico) => `/paquetes-turisticos/${p.slug}`;
 
 function resumen(p: PaqueteTuristico): string {
   const lugares = listaY(p.lugares.slice(0, 5));
-  return `${p.noches} ${p.noches === 1 ? "noche" : "noches"} y ${diasDe(p)} días en ${lugares}, ${p.traslados ? "con alojamiento y traslados incluidos" : "con alojamiento incluido"}.`;
+  return `${p.noches} ${p.noches === 1 ? "noche" : "noches"} y ${diasDe(p)} días en ${lugares}, ${"con vuelo desde Lima, hotel con desayuno y traslados"}.`;
 }
 
 // Título que entra en ~60 caracteres: con las noches si cabe; si no, el nombre recortado en una palabra.
@@ -27,15 +27,15 @@ function tituloCorto(p: PaqueteTuristico): string {
   if (p.nombre.length <= 62) return p.nombre;
   return p.nombre
     .slice(0, 60)
-    .replace(/s+S*$/, "")
-    .replace(/[s:,+-]+$/, "");
+    .replace(/\s+\S*$/, "")
+    .replace(/[\s:,+-]+$/, "");
 }
 
 export function metadataPaqueteTuristico(p: PaqueteTuristico): Metadata {
   const url = `${URL_BASE_SEO}${ruta(p)}`;
-  const desc = `Paquete turístico ${p.nombre}: ${resumen(p)} En destino, sin vuelo, desde ${formatoUSD(precioPaquete(p))} por persona. Separa con un adelanto y recibe el itinerario por WhatsApp.`;
+  const desc = `Paquete turístico ${p.nombre}: ${resumen(p)} Desde ${formatoUSD(precioPaquete(p))} por persona. Separa con un adelanto y recibe el itinerario por WhatsApp.`;
   return {
-    title: tituloSeo(tituloCorto(p), `sin vuelo desde ${formatoUSD(precioPaquete(p))}`),
+    title: tituloSeo(tituloCorto(p), `con vuelo desde ${formatoUSD(precioPaquete(p))}`),
     description: optimizarMetaDescriptionSEO(desc),
     alternates: { canonical: url },
     openGraph: {
@@ -77,7 +77,7 @@ export default function PaquetePagina({ paquete: p }: { paquete: PaqueteTuristic
     },
     {
       q: "¿Incluye el vuelo desde Lima?",
-      a: "El precio publicado es del paquete en destino. El boleto desde Lima te lo cotizamos aparte, en la misma reserva, para que llegues a tiempo al inicio del programa.",
+      a: "Sí. El precio ya incluye el vuelo ida y vuelta desde Lima, coordinado con las fechas del programa, más el hotel con desayuno y los traslados. Te confirmamos la tarifa aérea del día antes de que pagues.",
     },
     {
       q: "¿Dónde veo el itinerario día por día?",
@@ -134,7 +134,7 @@ export default function PaquetePagina({ paquete: p }: { paquete: PaqueteTuristic
               ruta={p.lugares.slice(0, 8)}
               etiquetaPrecio="Por persona, desde"
               precio={precio}
-              nota="En habitación doble. Vuelo desde Lima cotizado aparte."
+              nota="En habitación doble. Incluye vuelo desde Lima, hotel con desayuno y traslados."
               wa={wa}
               boton="Pedir itinerario"
               ancla="Qué incluye"
@@ -145,16 +145,16 @@ export default function PaquetePagina({ paquete: p }: { paquete: PaqueteTuristic
           <section className="space-y-5">
             <h2 className="text-2xl font-extrabold text-[#10302e] sm:text-3xl">Qué incluye</h2>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <Dato titulo="Vuelo ida y vuelta" texto="Desde Lima, coordinado con las fechas del programa." />
               <Dato
-                titulo={`Alojamiento ${p.noches} ${p.noches === 1 ? "noche" : "noches"}`}
+                titulo={`Hotel ${p.noches} ${p.noches === 1 ? "noche" : "noches"} con desayuno`}
                 texto={`En ${listaY(p.lugares.slice(0, 3))}, en habitación doble.`}
               />
               <Dato
                 titulo={p.traslados ? `${p.traslados} traslados` : "Traslados"}
-                texto={p.traslados ? "Aeropuerto y hotel, según el programa." : "Te confirmamos los traslados del programa al cotizar."}
+                texto="Aeropuerto, hotel y aeropuerto."
               />
-              <Dato titulo={`${p.lugares.length} ${p.lugares.length === 1 ? "destino" : "destinos"}`} texto={listaY(p.lugares.slice(0, 4))} />
-              <Dato titulo="Vuelo desde Lima" texto="Te lo cotizamos aparte y lo coordinamos con las fechas del paquete." />
+              <Dato titulo="Asistencia" texto="Tu asesora te acompaña antes y durante el viaje por WhatsApp." />
             </ul>
             <p className="text-base text-slate-600">
               El itinerario día por día, los hoteles y lo que incluye cada día te lo manda tu asesora por WhatsApp antes de separar.

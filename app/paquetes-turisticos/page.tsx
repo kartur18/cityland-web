@@ -17,12 +17,12 @@ export const revalidate = 86400;
 
 const URL = `${URL_BASE_SEO}/paquetes-turisticos`;
 const DESC =
-  "Paquetes turísticos a Colombia, Ecuador y Galápagos, Italia, Turquía, Dubái, México, Argentina y más, con alojamiento y precio por persona. Separa con un adelanto.";
+  "Paquetes turísticos a Colombia, Ecuador y Galápagos, Italia, Turquía, Dubái, México, Argentina y más, con vuelo desde Lima, hotel con desayuno y traslados, precio por persona. Separa con un adelanto.";
 
 export function generateMetadata(): Metadata {
   const paises = paisesConPaquetes();
   return {
-    title: optimizarMetaTitleSEO("Paquetes turísticos desde Lima: Colombia, Turquía, Italia y más | Cityland"),
+    title: optimizarMetaTitleSEO("Paquetes con vuelo desde Lima: Colombia, Turquía, Italia y más | Cityland"),
     description: DESC,
     alternates: { canonical: URL },
     openGraph: {
@@ -83,10 +83,10 @@ export default function PaquetesTuristicosPage() {
               alt="Paquetes turísticos desde Lima"
               sello={`${total} paquetes en ${paises.length} países`}
               titulo="Paquetes turísticos para viajar a tu manera"
-              bajada="Alojamiento, traslados y tours ya armados en Colombia, Galápagos, Italia, Turquía, Dubái, México, Argentina y más. Tú eliges el paquete; nosotros te sumamos el vuelo desde Lima."
+              bajada="Paquetes completos con vuelo desde Lima, hotel con desayuno y traslados a Colombia, Galápagos, Italia, Turquía, Dubái, México, Argentina y más."
               etiquetaPrecio="Por persona, desde"
               precio={desde}
-              nota="En habitación doble. Vuelo desde Lima cotizado aparte."
+              nota="En habitación doble. Incluye vuelo desde Lima, hotel con desayuno y traslados."
               wa={wa}
               boton="Cotizar por WhatsApp"
               ancla="Ver países"

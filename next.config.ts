@@ -84,6 +84,10 @@ const nextConfig: NextConfig = {
       { source: "/madrid-999", destination: "/viaja-a-madrid?utm_source=grupos_fb&utm_medium=grupo&utm_campaign=madrid-999", permanent: false },
       // /madrid y /espana vendían el mismo paquete y competían en Google: queda una sola página fuerte (24-oct-2026).
       { source: "/madrid", destination: "/espana", permanent: true },
+      // Paquetes de Perú del 2.º proveedor retirados (7-dic-2026): no se venden como paquete con vuelo desde Lima.
+      { source: "/paquetes-turisticos/peru", destination: "/peru", permanent: true },
+      { source: "/paquetes-turisticos/lima-a-tu-ritmo-2-noches", destination: "/peru", permanent: true },
+      { source: "/paquetes-turisticos/paracas-escapada-de-playa-2-noches", destination: "/peru", permanent: true },
       // Páginas que Google conocía (con apariciones o clics) y ya no existen: van a la más parecida (24-oct-2026).
       { source: "/ofertas/paquetes-a-barcelona-desde-huancayo", destination: "/destinos/barcelona-espana", permanent: true },
       { source: "/ofertas/paquetes-a-cajamarca-inca-desde-chimbote", destination: "/destinos/cajamarca-banos-del-inca-cumbemayo", permanent: true },

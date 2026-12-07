@@ -151,7 +151,7 @@ export const ARUBA: Destino = {
     { nombre: "Flamingo Beach", texto: "Playa con flamencos en Renaissance Island (acceso según hotel)." },
     { nombre: "Oranjestad", texto: "Casas de colores, tiendas y el tranvía gratuito del centro." },
   ],
-  incluye: ["Vuelo ida y vuelta desde Lima", "Traslados aeropuerto – hotel – aeropuerto", "Hotel (con o sin todo incluido)", ASISTENCIA],
+  incluye: ["Vuelo ida y vuelta desde Lima", "Traslados aeropuerto – hotel – aeropuerto", "Hotel con desayuno o todo incluido", ASISTENCIA],
   noIncluye: ["Tasa de sostenibilidad de US$ 20", "Excursiones opcionales", "Propinas"],
   requisitos: [
     "Los peruanos no necesitan visa.",
