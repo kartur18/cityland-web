@@ -1,5 +1,6 @@
 import { formatoUSD } from "@/lib/formato-precio";
 import { MESES } from "@/lib/lima-madrid/datos";
+import { PROVINCIAS } from "@/lib/landings-espana-provincias";
 import { mesDe, precioLM } from "@/lib/lima-madrid/precios";
 import type { Estilo, PaginaLM, TemaFoto } from "@/lib/lima-madrid/tipos";
 
@@ -31,18 +32,24 @@ export function h1LM(p: PaginaLM, corto = false): string {
   return partes.filter(Boolean).join(" ");
 }
 
-// Título SEO (≤ 70): búsqueda + precio. Se acorta en orden: sin «Pasajes», versión corta y, si no entra, sin precio.
+// Título SEO (≤ 66): búsqueda + precio. Se acorta en orden: sin «Pasajes», versión corta y, si no entra, sin precio.
 export function tituloLM(p: PaginaLM): string {
   const precio = ` desde ${formatoUSD(desdeLM(p))}`;
   const largo = h1LM(p).replace(/^Pasajes /, "");
   const corto = h1LM(p, true).replace(/^Pasajes /, "");
   const conPrecio = [h1LM(p) + precio, largo + precio, corto + precio];
-  const base = conPrecio.find((t) => t.length <= 62) ?? conPrecio.find((t) => t.length <= 70) ?? corto;
+  // Google muestra unos 60 caracteres: se busca primero la versión con precio que entre completa.
+  const base = conPrecio.find((t) => t.length <= 60) ?? conPrecio.find((t) => t.length <= 66) ?? corto;
   return base.length <= 44 ? `${base} | Cityland Travel` : base;
 }
 
+const provinciaDe = (slug: string) => PROVINCIAS.find((x) => x.slug === slug);
+
 export function descripcionLM(p: PaginaLM): string {
-  return `${h1LM(p)}: desde ${formatoUSD(desdeLM(p))} por persona en económica, tarifa referencial. Cotiza gratis por WhatsApp.`;
+  const base = `${h1LM(p)}: desde ${formatoUSD(desdeLM(p))} por persona en económica`;
+  // Google corta cerca de 155 caracteres: se quitan primero los agregados menos útiles.
+  const opciones = [`${base}, tarifa referencial. Cotiza gratis por WhatsApp.`, `${base}, tarifa referencial. Cotiza por WhatsApp.`, `${base}. Cotiza por WhatsApp.`, `${base}.`];
+  return opciones.find((x) => x.length <= 158) ?? opciones[opciones.length - 1];
 }
 
 // Frases que cambian de verdad en cada página: lo que aporta cada parte de la combinación.
@@ -50,7 +57,11 @@ export function frasesLM(p: PaginaLM): string[] {
   const f: string[] = [];
   if (p.especial) f.push(`Viaja ${p.especial.fechas}. ${p.especial.consejo}`);
   else if (p.mes) f.push(`En ${p.mes.nombre}, Madrid está en ${p.mes.clima}. ${p.mes.nota}`);
-  if (p.ciudad) f.push(`Sales de ${p.ciudad.nombre} con un ${p.ciudad.conexion} y conectas con Madrid en el mismo boleto: el tramo nacional ya va en el precio.`);
+  if (p.ciudad) {
+    // Lo propio de cada ciudad sale de /espana/pasajes-*. En las de 3 partes el consejo se omite: es igual en todas sus hermanas.
+    const pr = provinciaDe(p.ciudad.slug);
+    f.push(pr ? `Sales del ${pr.aeropuerto} (${pr.codigo}) con un ${p.ciudad.conexion} y conectas con Madrid en el mismo boleto: el tramo nacional ya va en el precio.${p.clase.split("-").length < 3 ? ` ${pr.consejo.d}` : ""}` : `Sales de ${p.ciudad.nombre} con un ${p.ciudad.conexion} y conectas con Madrid en el mismo boleto: el tramo nacional ya va en el precio.`);
+  }
   if (p.aerolinea) f.push(`${p.aerolinea.nombre}: ${p.aerolinea.ruta}. ${p.aerolinea.nota}`);
   if (p.promo) f.push(p.promo.gancho);
   if (p.perfil) f.push(p.perfil.consejo);
@@ -81,7 +92,10 @@ function preguntasPropias(p: PaginaLM): { q: string; a: string }[] {
   const l: { q: string; a: string }[] = [];
   if (p.perfil) l.push(p.perfil.pregunta);
   if (p.especial) l.push({ q: `¿Con cuánta anticipación compro para ${p.especial.nombre}?`, a: `${p.especial.consejo} Lo ideal es comprar con 3 a 6 meses de anticipación.` });
-  if (p.ciudad) l.push({ q: `¿Hay vuelos directos de ${p.ciudad.nombre} a Madrid?`, a: `No. Todos los vuelos a España salen de Lima: desde ${p.ciudad.nombre} tomas un ${p.ciudad.conexion} y sigues a Madrid en el mismo boleto, con la conexión protegida.` });
+  if (p.ciudad) {
+    const pr = provinciaDe(p.ciudad.slug);
+    l.push(pr?.faqExtra ?? { q: `¿Hay vuelos directos de ${p.ciudad.nombre} a Madrid?`, a: `No. Todos los vuelos a España salen de Lima: desde ${p.ciudad.nombre} tomas un ${p.ciudad.conexion} y sigues a Madrid en el mismo boleto, con la conexión protegida.` });
+  }
   if (p.aerolinea) l.push({ q: `¿${p.aerolinea.nombre} vuela directo de Lima a Madrid?`, a: `${p.aerolinea.directo ? "Sí" : "No"}: ${p.aerolinea.ruta}. ${p.aerolinea.nota}` });
   if (p.duracion) l.push({ q: `¿Qué conviene para ${p.duracion.frase}?`, a: `${p.duracion.consejo} Sin visa puedes quedarte hasta 90 días dentro de cualquier período de 180.` });
   if (p.promo) l.push({ q: `¿Qué tiene la tarifa «${p.promo.nombre}»?`, a: p.promo.gancho });
