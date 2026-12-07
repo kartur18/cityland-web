@@ -28,12 +28,21 @@ const ruta = (p: PaginaCaribe) => `/paquetes-armados/${p.slug}`;
 
 const desdeDe = desdePagina;
 
+// Prueba versiones más cortas del título para no perder el precio en Google.
+function tituloConPrecio(t: string, precio: string): string {
+  const corto = t.replace(/^Paquete armado /, "Paquete ");
+  const bases = [t, corto, corto.replace(" con vuelo desde Lima", " con vuelo"), t.replace(/^Paquete armado a (.+) con hotel (.+)$/, "Paquete en $2, $1")];
+  for (const b of bases) if (`${b} desde ${precio} | Cityland`.length <= 62) return `${b} desde ${precio} | Cityland`;
+  for (const b of bases) if (`${b} desde ${precio}`.length <= 62) return `${b} desde ${precio}`;
+  return tituloSeo(t);
+}
+
 export function metadataCaribe(p: PaginaCaribe): Metadata {
   const url = `${URL_BASE_SEO}${ruta(p)}`;
   const desde = desdeDe(p);
   const desc = `${p.intro} ${p.programas.length} ${p.programas.length === 1 ? "paquete" : "paquetes"} desde ${formatoUSD(desde)} por persona. Separa con un adelanto.`;
   return {
-    title: tituloSeo(p.titulo, `desde ${formatoUSD(desde)}`),
+    title: tituloConPrecio(p.titulo, formatoUSD(desde)),
     description: optimizarMetaDescriptionSEO(desc),
     alternates: { canonical: url },
     openGraph: {
