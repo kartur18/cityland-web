@@ -22,9 +22,15 @@ function tituloConPrecio(nombre: string, precio: number): string {
   const conMarca = `${limpio}${sufijo} | Cityland`;
   if (conMarca.length <= 60) return conMarca;
   if (`${limpio}${sufijo}`.length <= 60) return `${limpio}${sufijo}`;
+  // Antes de cortar palabras, probar solo lo que va antes de «:» («Santiago de Chile: Programa Especial Luna» salía cortado).
+  const antesDosPuntos = limpio.split(":")[0].trim();
+  if (antesDosPuntos !== limpio && antesDosPuntos.length >= 8) {
+    if (`${antesDosPuntos}${sufijo} | Cityland`.length <= 60) return `${antesDosPuntos}${sufijo} | Cityland`;
+    if (`${antesDosPuntos}${sufijo}`.length <= 60) return `${antesDosPuntos}${sufijo}`;
+  }
   const palabras = limpio.split(" ");
   while (palabras.length > 2 && `${palabras.join(" ")}${sufijo}`.length > 60) palabras.pop();
-  while (palabras.length > 2 && /^(y|e|de|del|la|el|en|a|con|por|para|los|las|&)$/i.test(palabras[palabras.length - 1])) palabras.pop();
+  while (palabras.length > 2 && /^(y|e|o|u|de|del|al|la|el|en|a|con|sin|por|para|los|las|frente|junto|cerca|solo|todo|&|\/|\d+)$/i.test(palabras[palabras.length - 1])) palabras.pop();
   return `${palabras.join(" ").replace(/[,;:·\/–-]+$/, "")}${sufijo}`;
 }
 
