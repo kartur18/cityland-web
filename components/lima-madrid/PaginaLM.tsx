@@ -105,7 +105,7 @@ export default function PaginaLMVista({ p }: { p: PaginaLM }) {
         <Confianza />
         <CotizaRapido producto={producto} mesInicial={mes?.nombre} ruta={ruta} />
         {!p.variante && <Vitrina grupos={vitrinaDe()} />}
-        <PreciosPorMes meses={mesesDe(p)} revisado={PRECIOS_REVISADOS} titulo={`Precio del pasaje ${origenDe(p)}–Madrid ida y vuelta por mes`} />
+        <PreciosPorMes meses={mesesDe(p)} nota={`Ida y vuelta por persona, comprando con anticipación. Toca un mes para ver su oferta. Precios revisados en ${PRECIOS_REVISADOS}.`} titulo={`Precio del pasaje ${origenDe(p)}–Madrid ida y vuelta por mes`} />
         <FranjaLM incluye={incluyeDe(p)} />
         {p.variante && <OtrasOfertas ofertas={ofertasDe(p)} />}
         <Preguntas preguntas={preguntas} titulo={`Preguntas sobre pasajes ${origenDe(p)} Madrid ida y vuelta`} />

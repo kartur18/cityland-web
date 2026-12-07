@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Star } from "lucide-react";
 import { CONTENEDOR_VAC, Titulo } from "@/components/vacaciones/Portada";
+import { fotoRealHotel } from "@/lib/vacaciones/fotos-hotel";
 import { formatoUSD, NOTA_PRECIO_REFERENCIAL } from "@/lib/formato-precio";
 import { fotoPorIndice } from "@/lib/vacaciones/fotos";
 import { precioHotel, type Consulta } from "@/lib/vacaciones/precios";
@@ -34,7 +35,7 @@ export function Hoteles({ destino, hoteles, consulta, titulo, rutaHotel, waHotel
           {hoteles.map((h, i) => {
             const precio = precioHotel(h, destino, consulta);
             const ruta = rutaHotel(h);
-            const foto = fotoPorIndice(destino.fotos, i + 1);
+            const foto = fotoRealHotel(destino, h) ?? fotoPorIndice(destino.fotos, i + 1);
             return (
               <li key={h.slug} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="relative aspect-[16/10] bg-slate-200">
