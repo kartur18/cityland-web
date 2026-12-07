@@ -162,6 +162,12 @@ export default function Footer() {
               <Link href="/circuitos" className="block text-slate-300 hover:text-white transition-colors">
                 Circuitos por el mundo (+200 programas)
               </Link>
+              <Link href="/vacaciones" className="block text-emerald-300 hover:text-white font-semibold transition-colors">
+                Vacaciones con vuelo: Punta Cana, Aruba, Cartagena y más
+              </Link>
+              <Link href="/vacaciones/todo-incluido" className="block text-slate-300 hover:text-white transition-colors">
+                Paquetes todo incluido con vuelo desde Lima
+              </Link>
               <Link href="/caribe" className="block text-slate-300 hover:text-white transition-colors">
                 Caribe Todo Incluido (Punta Cana & Cancún)
               </Link>

@@ -74,7 +74,11 @@ export function tituloDe(p: PaginaVacaciones): string {
   let h = h1De(p);
   if (h.length + precio.length > 62) h = h.replace(" todo incluido", "");
   if (h.length + precio.length > 62) h = h.replace(/^Paquetes? a /, "");
-  const base = h + precio;
+  // Hoteles de nombre largo: el destino ya va en el H1 y la descripción; el precio no se debe cortar.
+  if (h.length + precio.length > 62) h = h.replace(`, ${p.destino.nombre}`, "");
+  if (h.length + precio.length > 62) h = h.replace(/ \d+ días y (\d+ noches)/, " $1");
+  // «con vuelo» separa estas páginas de los paquetes solo en destino y es como busca la gente.
+  const base = h + (h.length + precio.length + 10 <= 60 ? " con vuelo" : "") + precio;
   return base.length <= 44 ? `${base} | Cityland Travel` : base;
 }
 

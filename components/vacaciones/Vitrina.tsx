@@ -47,7 +47,7 @@ export default function Vitrina({ ruta, migas, etiqueta, h1, bajada, destinos, s
                 <li key={d.slug}>
                   <Link href={`/vacaciones/${d.slug}`} className="group block h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
                     <div className="relative aspect-[16/10] bg-slate-200">
-                      <Image src={d.fotos[0].src} alt={d.fotos[0].alt} fill priority={i < 3} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <Image src={d.fotos[0].src} alt={d.fotos[0].alt} fill loading={i < 3 ? "eager" : undefined} fetchPriority={i === 0 ? "high" : undefined} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
                     <div className="p-5">
                       <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{d.pais}</p>

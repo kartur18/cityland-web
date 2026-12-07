@@ -12,6 +12,7 @@ import { safeJsonLd } from "@/lib/seguridad-http";
 import { ROBOTS_INDEXABLE } from "@/lib/indexacion";
 import { textoNoches } from "@/lib/vacaciones/comun";
 import { fotoPorIndice } from "@/lib/vacaciones/fotos";
+import { precioHotel } from "@/lib/vacaciones/precios";
 import { paginasLiberadas, rutaVac } from "@/lib/vacaciones/paginas";
 import { descripcionDe, desdePagina, h1De, hotelesDe, introDe, nochesDe, nombreMes, nombreProducto, preguntasDe, temporadaDe, tituloDe } from "@/lib/vacaciones/textos";
 import type { Hotel, PaginaVacaciones } from "@/lib/vacaciones/tipos";
@@ -24,7 +25,8 @@ export function metadataVac(p: PaginaVacaciones): Metadata {
     description: descripcionDe(p),
     alternates: { canonical: url },
     robots: ROBOTS_INDEXABLE,
-    openGraph: { type: "website", url, title: h1De(p), description: descripcionDe(p), siteName: EMPRESA_NOMBRE, locale: "es_PE", images: [foto.src] },
+    openGraph: { type: "website", url, title: tituloDe(p), description: descripcionDe(p), siteName: EMPRESA_NOMBRE, locale: "es_PE", images: [{ url: foto.src, alt: foto.alt }] },
+    twitter: { card: "summary_large_image", title: tituloDe(p), description: descripcionDe(p), images: [foto.src] },
   };
 }
 
@@ -66,6 +68,8 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
   const etiqueta = p.especial ? `${p.especial.nombre} · ${p.especial.fechas}` : `${d.pais} · ${d.gancho}`;
   const chips = [p.ciudad ? `Vuelo desde ${p.ciudad.nombre}` : "Vuelo desde Lima", hoteles.every((h) => h.todoIncluido) ? "Todo incluido" : "Hotel", "Traslados", "Asistencia"];
 
+  const foto = fotoPorIndice(d.fotos, indiceFoto(p));
+  const precios = hoteles.map((h) => precioHotel(h, d, consulta));
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -74,9 +78,20 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
         name: h1,
         description: descripcionDe(p),
         url: `${URL_BASE_SEO}${ruta}`,
+        image: foto.src,
         touristType: p.perfil?.nombre,
+        provider: { "@type": "TravelAgency", name: EMPRESA_NOMBRE, url: URL_BASE_SEO },
         itinerary: { "@type": "Place", name: d.nombre, address: { "@type": "PostalAddress", addressCountry: d.pais } },
-        offers: { "@type": "Offer", price: desde, priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${URL_BASE_SEO}${ruta}`, seller: { "@type": "TravelAgency", name: EMPRESA_NOMBRE } },
+        offers: {
+          "@type": "AggregateOffer",
+          lowPrice: Math.min(desde, ...precios),
+          highPrice: Math.max(desde, ...precios),
+          offerCount: Math.max(precios.length, 1),
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: `${URL_BASE_SEO}${ruta}`,
+          seller: { "@type": "TravelAgency", name: EMPRESA_NOMBRE },
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -117,7 +132,7 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
           desde={desde}
           detallePrecio={`Por persona en habitación doble · ${textoNoches(noches)}`}
           incluye={chips}
-          foto={fotoPorIndice(d.fotos, indiceFoto(p))}
+          foto={foto}
           wa={waGeneral}
         />
         <Hoteles
