@@ -79,7 +79,7 @@ export default function CircuitosPage() {
               sello="Europa, Asia, América y cruceros"
               marca="Circuitos del mayorista"
               titulo="Circuitos y paquetes por el mundo desde Lima"
-              bajada="Viajes ya organizados con salidas confirmadas: con vuelo desde Lima o solo terrestres para armar a tu medida. El precio es por persona en habitación doble."
+              bajada="Viajes ya organizados con salidas confirmadas: con vuelo desde Lima, hoteles y traslados. El precio es por persona en habitación doble."
               chips={["Salidas confirmadas", `${todos.length} circuitos`, `${grupos.length} regiones`]}
               etiquetaPrecio="Circuitos desde, por persona en doble"
               precio={precioCityland(masBarato)}

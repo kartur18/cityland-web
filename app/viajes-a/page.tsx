@@ -61,7 +61,7 @@ export default function ViajesAPage() {
               sello={`${ciudades.length} ciudades`}
               titulo="Viajes desde Lima por ciudad"
               bajada={DESCRIPCION}
-              chips={["Programas reales", "Salidas confirmadas", "Con y sin vuelo"]}
+              chips={["Programas reales", "Salidas confirmadas", "Vuelo desde Lima"]}
               etiquetaPrecio="Con vuelo desde Lima, por persona"
               precio={desde}
               detallePrecio={`${todos.length} programas en ${ciudades.length} ciudades`}

@@ -8,8 +8,6 @@ import type { LandingItalia, PaqueteEnlace } from "@/lib/italia/tipos";
 
 type Circuito = ReturnType<typeof circuitosVigentes>[number];
 
-const conVuelo = (c: Circuito) => !c.slug.endsWith("solo-terrestre");
-
 // `ciudad` deja solo los que pasan por esa ciudad (Italia y Grecia: los que pasan por Atenas).
 function circuitosCon(paises: string[], maximo = 6, ciudad?: string): Circuito[] {
   return circuitosVigentes()
@@ -21,7 +19,7 @@ function circuitosCon(paises: string[], maximo = 6, ciudad?: string): Circuito[]
 
 function enlace(c: Circuito): PaqueteEnlace {
   const ciudades = c.ciudades.map((x) => x.trim()).slice(0, 5).join(", ");
-  return { nombre: c.nombre, href: `/circuitos/${c.slug}`, detalle: `${c.dias} días · ${conVuelo(c) ? "con vuelo" : "solo terrestre"} · ${ciudades}`, precio: c.desde };
+  return { nombre: c.nombre, href: `/circuitos/${c.slug}`, detalle: `${c.dias} días · con vuelo desde Lima · ${ciudades}`, precio: c.desde };
 }
 
 const ENLACES = [
@@ -33,9 +31,9 @@ const ENLACES = [
 ];
 
 const PAGO = { q: "¿Se puede pagar en partes?", a: "Sí. Separas con un adelanto y pagas el saldo antes de viajar, por transferencia, Yape, Plin o tarjeta." };
-const TERRESTRE = {
-  q: "¿Qué quiere decir «solo terrestre»?",
-  a: "Que el precio incluye hoteles, bus, guía y las visitas del programa, pero no el vuelo desde Lima. Te cotizamos el pasaje aparte o el programa con vuelo incluido.",
+const VUELO = {
+  q: "¿El precio incluye el vuelo?",
+  a: "Sí. Incluye el vuelo ida y vuelta desde Lima, hoteles, bus, guía y las visitas del programa. Te confirmamos la tarifa aérea del día antes de que pagues.",
 };
 
 interface Combo {
@@ -154,7 +152,7 @@ function landingCombo(c: Combo): LandingItalia | null {
     ],
     paquetes,
     pregunta: `¿Qué programa de ${nombre} me recomiendas para viajar en pareja?`,
-    faqs: [c.faq, TERRESTRE, PAGO],
+    faqs: [c.faq, VUELO, PAGO],
     enlaces: ENLACES,
   };
 }

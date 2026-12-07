@@ -117,17 +117,6 @@ export const GUIAS_ESTILO: Record<string, GuiaEstilo> = {
       "Las excursiones opcionales se contratan con el mismo guía para no chocar con el itinerario.",
     ],
   },
-  "sin-vuelo": {
-    titulo: (d) => `Paquete armado a ${d} sin vuelo: cuándo conviene`,
-    intro: (d) =>
-      `Los programas solo terrestres a ${d} incluyen hotel, traslados y visitas, pero no el boleto aéreo: convienen si ya tienes pasaje, usas millas o vuelas desde otro país.`,
-    puntos: [
-      "Tu vuelo debe llegar el mismo día que empieza el programa para no perder el traslado de llegada.",
-      "Si quieres, te cotizamos el vuelo desde Lima aparte y lo coordinamos con las fechas del programa.",
-      "Revisa el mínimo de pasajeros: algunos programas terrestres operan desde 2 personas.",
-      "Muchos salen a diario o varias veces por semana: tienes más flexibilidad de fechas.",
-    ],
-  },
   barato: {
     titulo: (d) => `Cómo pagar menos por tu viaje a ${d}`,
     intro: (d) =>

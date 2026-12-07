@@ -25,6 +25,38 @@ export interface Circuito {
   incluye: string[];
   noIncluye: string[];
   hoteles: string[][];
+  // Vuelo desde Lima que sumamos a un programa que el mayorista vende solo terrestre (0 si ya lo traía).
+  vueloSumado?: number;
+}
+
+// Gerencia vende paquetes completos (7-dic-2026): a los programas solo terrestres o solo crucero se les suma el vuelo
+// ida y vuelta desde Lima con la tarifa media de mercado de su región; la asesora confirma la tarifa del día.
+export const VUELO_POR_REGION: Record<string, number> = {
+  europa: 1199,
+  "medio-oriente": 1499,
+  asia: 1899,
+  marruecos: 1499,
+  "estados-unidos-canada": 799,
+  mexico: 549,
+  centroamerica: 449,
+  caribe: 599,
+  sudamerica: 499,
+  cruceros: 799,
+};
+const VUELO_INCLUIDO = "Vuelo ida y vuelta desde Lima";
+const VUELO_INTERNO = "Vuelos internos del recorrido, si el programa los tiene (te los cotizamos)";
+
+// El terrestre pasa a «con vuelo desde Lima»: precio con vuelo y el «no incluye» sin el boleto internacional.
+function conVueloDesdeLima(c: Circuito): Circuito {
+  if (c.tipo === "vuelo") return c;
+  const v = VUELO_POR_REGION[c.region] ?? 1199;
+  const noIncluye: string[] = [];
+  for (const n of c.noIncluye) {
+    if (!/(boleto|tiquete|vuelo|billete)s?[^.]{0,20}(a[ée]reo|internacional|nacional|dom[ée]stico)/i.test(n)) noIncluye.push(n);
+    else if (/dom[ée]stic|nacional|regional/i.test(n) && !noIncluye.includes(VUELO_INTERNO)) noIncluye.push(VUELO_INTERNO);
+  }
+  const slug = c.slug.replace(/-solo-terrestre$/, "");
+  return { ...c, slug, tipo: "vuelo", origen: "Lima", desde: c.desde + v, vueloSumado: v, incluye: [VUELO_INCLUIDO, ...c.incluye], noIncluye };
 }
 
 export const REGIONES_CIRCUITOS: { id: string; nombre: string }[] = [
@@ -65,9 +97,12 @@ export function circuitosVigentes(): Circuito[] {
   const hoy = hoyLima();
   if (cache?.dia === hoy) return cache.lista;
   const minimos = minimoPorPrograma(hoy);
-  const lista = (DATOS as Circuito[])
+  const base = (DATOS as Circuito[])
     .filter((c) => !c.vigencia || c.vigencia >= hoy)
-    .map((c) => (minimos.has(c.mt) ? { ...c, desde: minimos.get(c.mt)! } : c));
+    .map((c) => conVueloDesdeLima(minimos.has(c.mt) ? { ...c, desde: minimos.get(c.mt)! } : c));
+  // Si el mayorista ya vende el mismo programa con vuelo, el terrestre convertido sobra (mismo slug al quitar el sufijo).
+  const conVueloPropio = new Set(base.filter((c) => !c.vueloSumado).map((c) => c.slug));
+  const lista = base.filter((c) => !c.vueloSumado || !conVueloPropio.has(c.slug));
   cache = { dia: hoy, lista };
   return lista;
 }
@@ -77,7 +112,7 @@ export function buscarCircuito(slug: string): Circuito | undefined {
 }
 
 export function todosLosSlugsCircuitos(): string[] {
-  return (DATOS as Circuito[]).map((c) => c.slug);
+  return [...new Set((DATOS as Circuito[]).map((c) => c.slug.replace(/-solo-terrestre$/, "")))];
 }
 
 export function textoTipo(c: Circuito): string {

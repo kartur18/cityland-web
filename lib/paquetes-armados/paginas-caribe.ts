@@ -175,14 +175,6 @@ export const ESTILOS: Estilo[] = [
     filtra: (c) => /gu[ií]a.{0,40}(habla hispana|espa[nñ]ol)|habla hispana/i.test(c.incluye.join(" ")),
   },
   {
-    id: "sin-vuelo",
-    nombre: "sin vuelo (solo terrestre)",
-    titulo: (d) => `Paquete armado a ${d} sin vuelo`,
-    intro: (d) => `Paquetes armados a ${d} solo terrestres: hotel, traslados y visitas, para quienes ya tienen su pasaje o usan millas.`,
-    consejo: "Si compras el vuelo por tu cuenta, que llegue el mismo día que empieza el programa para no perder el traslado.",
-    filtra: (c) => c.tipo === "terrestre",
-  },
-  {
     id: "barato",
     nombre: "barato",
     titulo: (d) => `Paquete armado barato a ${d}`,
