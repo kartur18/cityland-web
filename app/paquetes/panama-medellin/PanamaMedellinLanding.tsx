@@ -75,7 +75,7 @@ export default function PanamaMedellinLanding() {
                 href={WA}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1fb855] text-white font-bold text-base w-full py-4 rounded-xl transition-all shadow-lg"
+                className="flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-bold text-base w-full py-4 rounded-xl transition-all shadow-lg"
               >
                 <WaIcon s={20} />
                 Cotizar por WhatsApp Oficial
@@ -199,7 +199,7 @@ export default function PanamaMedellinLanding() {
               href={WA}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1fb855] text-white font-bold text-sm w-full py-3.5 rounded-xl transition-all shadow-lg"
+              className="flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-bold text-sm w-full py-3.5 rounded-xl transition-all shadow-lg"
             >
               <WaIcon s={18} />
               Consultar disponibilidad por WhatsApp
@@ -216,7 +216,7 @@ export default function PanamaMedellinLanding() {
           href={WA}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-3 rounded-xl text-[15px] shadow-[0_4px_15px_rgba(37,211,102,0.3)]"
+          className="flex items-center justify-center gap-2 bg-[#15803d] text-white font-bold py-3 rounded-xl text-[15px] shadow-[0_4px_15px_rgba(37,211,102,0.3)]"
         >
           <WaIcon s={18} />
           Cotizar Panamá + Medellín — Desde $799

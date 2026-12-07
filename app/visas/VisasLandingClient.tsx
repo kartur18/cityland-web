@@ -60,7 +60,7 @@ export default function VisasLandingClient({ children }: { children?: React.Reac
                   href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo evaluar mi perfil por WhatsApp para tramitar mi Visa.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-bold shadow-md cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-bold shadow-md cursor-pointer"
                 >
                   <WhatsAppIcon size={20} />
                   <span>Evaluar mi Caso por WhatsApp</span>
@@ -144,7 +144,7 @@ export default function VisasLandingClient({ children }: { children?: React.Reac
                     href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo iniciar mi trámite de Visa Americana B1/B2 desde $120 USD con asesoría completa.")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
                   >
                     <WhatsAppIcon size={16} />
                     <span>Iniciar Trámite</span>
@@ -264,7 +264,7 @@ export default function VisasLandingClient({ children }: { children?: React.Reac
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-wa-pulse inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                        className="btn-wa-pulse inline-flex items-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
                       >
                         <WhatsAppIcon size={15} />
                         <span>Cotizar</span>
@@ -331,7 +331,7 @@ export default function VisasLandingClient({ children }: { children?: React.Reac
                   href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Quisiera saber si califico para tramitar mi visa. ¿Me ayudan con una evaluación?")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
                 >
                   <WhatsAppIcon size={18} />
                   <span>Consultar con Especialista en Visas</span>
@@ -362,7 +362,7 @@ export default function VisasLandingClient({ children }: { children?: React.Reac
           href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo asesoría para tramitar mi visa.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-wa-pulse flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
+          className="btn-wa-pulse flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
           aria-label="Asesoría de Visas por WhatsApp"
         >
           <WhatsAppIcon size={22} />

@@ -119,7 +119,7 @@ export default function CotizadorWhatsApp({
         target="_blank"
         rel="noopener noreferrer"
         onClick={alCotizar}
-        className="mt-3.5 w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white min-h-[52px] px-6 rounded-xl text-base font-extrabold shadow-md transition-colors"
+        className="mt-3.5 w-full inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white min-h-[52px] px-6 rounded-xl text-base font-extrabold shadow-md transition-colors"
       >
         <WhatsAppIcon size={20} />
         <span>Cotizar por WhatsApp</span>

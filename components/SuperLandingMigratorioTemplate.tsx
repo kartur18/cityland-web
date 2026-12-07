@@ -130,7 +130,7 @@ export default function SuperLandingMigratorioTemplate({
                     href={waCotizarGeneral}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1fb858] text-white font-extrabold px-7 py-4 rounded-2xl shadow-xl text-sm sm:text-base whitespace-nowrap transition-all cursor-pointer"
+                    className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold px-7 py-4 rounded-2xl shadow-xl text-sm sm:text-base whitespace-nowrap transition-all cursor-pointer"
                   >
                     <WhatsAppIcon className="w-5 h-5" />
                     <span>Cotizar por WhatsApp</span>
@@ -274,7 +274,7 @@ export default function SuperLandingMigratorioTemplate({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Elegir ${nombreLimpio} por WhatsApp`}
-                      className="w-full inline-flex items-center justify-center gap-2 font-extrabold py-3.5 px-4 min-h-[44px] rounded-xl text-sm transition-colors cursor-pointer bg-[#25D366] hover:bg-[#1fb858] text-white"
+                      className="w-full inline-flex items-center justify-center gap-2 font-extrabold py-3.5 px-4 min-h-[44px] rounded-xl text-sm transition-colors cursor-pointer bg-[#15803d] hover:bg-[#166534] text-white"
                     >
                       <WhatsAppIcon className="w-4 h-4" />
                       <span>Elegir este plan</span>
@@ -433,7 +433,7 @@ export default function SuperLandingMigratorioTemplate({
           href={waCotizarGeneral}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 bg-[#25D366] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 bg-[#15803d] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md whitespace-nowrap"
         >
           <WhatsAppIcon className="w-4 h-4" />
           <span>Cotizar</span>

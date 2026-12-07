@@ -171,7 +171,7 @@ export default function Destinos() {
                         href={waHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-wa-pulse inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-xs"
+                        className="btn-wa-pulse inline-flex items-center justify-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-xs"
                       >
                         <WhatsAppIcon size={15} />
                         <span>Cotizar</span>

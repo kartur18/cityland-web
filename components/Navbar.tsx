@@ -179,7 +179,7 @@ export default function Navbar() {
                 href={WA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-wa-pulse inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs font-bold shadow-md cursor-pointer whitespace-nowrap"
+                className="btn-wa-pulse inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs font-bold shadow-md cursor-pointer whitespace-nowrap"
               >
                 <WhatsAppIcon size={15} />
                 <span className="2xl:hidden">Cotizar</span>
@@ -208,7 +208,7 @@ export default function Navbar() {
                 href={WA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-wa-pulse inline-flex items-center gap-1.5 bg-[#25D366] text-white px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                className="btn-wa-pulse inline-flex items-center gap-1.5 bg-[#15803d] text-white px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer"
                 aria-label="WhatsApp"
               >
                 <WhatsAppIcon size={14} />
@@ -274,7 +274,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setAbierto(false)}
-              className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white px-6 py-3.5 rounded-full text-sm font-bold shadow-md"
+              className="inline-flex items-center justify-center gap-2 bg-[#15803d] text-white px-6 py-3.5 rounded-full text-sm font-bold shadow-md"
             >
               <WhatsAppIcon size={18} />
               <span>Cotizar por WhatsApp</span>

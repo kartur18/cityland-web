@@ -209,7 +209,7 @@ export default function ItaliaLandingPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1fb858] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-extrabold shadow-lg whitespace-nowrap cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-extrabold shadow-lg whitespace-nowrap cursor-pointer"
                 >
                   <WhatsAppIcon size={18} />
                   <span>Cotizar por WhatsApp</span>
@@ -374,7 +374,7 @@ export default function ItaliaLandingPage() {
                     href={waItalia(p.waMsg, p.nombre)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb858] text-white py-3.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white py-3.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-colors"
                   >
                     <WhatsAppIcon size={16} />
                     <span>{p.waTexto}</span>
@@ -452,7 +452,7 @@ export default function ItaliaLandingPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1fb858] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-4 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap"
                   >
                     <WhatsAppIcon size={14} />
                     <span>Cotizar {c.ciudad}</span>

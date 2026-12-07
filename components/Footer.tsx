@@ -303,7 +303,7 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
               href={WA_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-xl text-xs font-bold shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 rounded-xl text-xs font-bold shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
             >
               <WhatsAppIcon size={16} />
               <span>Escribir al WhatsApp Oficial</span>

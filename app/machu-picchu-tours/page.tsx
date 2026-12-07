@@ -118,7 +118,7 @@ export default function MachuPicchuToursPage() {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-extrabold"
               >
                 <WhatsAppIcon size={18} />
                 Get a quote on WhatsApp

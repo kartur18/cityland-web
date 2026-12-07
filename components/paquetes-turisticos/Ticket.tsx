@@ -137,7 +137,7 @@ export function PortadaTicket({
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/25 hover:bg-[#20ba5a]"
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#15803d] px-5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/25 hover:bg-[#166534]"
               >
                 <WhatsAppIcon size={20} />
                 {boton}
@@ -198,7 +198,7 @@ export function CierreTicket({ titulo, precio, wa }: { titulo: string; precio: n
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 text-base font-extrabold text-white shadow-lg hover:bg-[#20ba5a]"
+          className="flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#15803d] px-8 text-base font-extrabold text-white shadow-lg hover:bg-[#166534]"
         >
           <WhatsAppIcon size={20} />
           Cotizar por WhatsApp

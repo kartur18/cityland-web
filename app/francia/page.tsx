@@ -207,7 +207,7 @@ export default function FranciaPage() {
                   href={buildWhatsAppHref(msgHero)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold px-7 py-4 rounded-2xl text-sm sm:text-base shadow-xl whitespace-nowrap transition-all"
+                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold px-7 py-4 rounded-2xl text-sm sm:text-base shadow-xl whitespace-nowrap transition-all"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
                   <span>Cotizar por WhatsApp</span>
@@ -374,7 +374,7 @@ export default function FranciaPage() {
                       href={buildWhatsAppHref(msg)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs sm:text-sm whitespace-nowrap transition-all"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm whitespace-nowrap transition-all"
                     >
                       <WhatsAppIcon className="w-4 h-4" />
                       <span>{plan.waTexto}</span>
@@ -460,7 +460,7 @@ export default function FranciaPage() {
                       href={buildWhatsAppHref(msgCiudad)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-extrabold whitespace-nowrap"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5" />
                       <span>Cotizar {c.ciudad}</span>

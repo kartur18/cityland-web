@@ -172,7 +172,7 @@ export default function PaquetesMigratoriosHubPage() {
                   href={buildWhatsAppHref(msgHero)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold px-6 py-4 rounded-2xl text-sm sm:text-base shadow-xl whitespace-nowrap transition-all"
+                  className="inline-flex items-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold px-6 py-4 rounded-2xl text-sm sm:text-base shadow-xl whitespace-nowrap transition-all"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
                   <span>Cotizar por WhatsApp</span>

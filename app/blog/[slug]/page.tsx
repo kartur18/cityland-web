@@ -239,7 +239,7 @@ export default async function BlogArticlePage({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[13px] px-5 py-3 rounded-xl transition-all shrink-0 shadow-sm"
+                className="inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-[13px] px-5 py-3 rounded-xl transition-all shrink-0 shadow-sm"
               >
                 <WhatsAppIcon size={16} />
                 Consultar al +51 944 103 890
@@ -356,7 +356,7 @@ export default async function BlogArticlePage({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-[14px] px-4 py-3.5 rounded-xl transition-colors shadow-sm"
+                className="inline-flex items-center justify-center gap-2 w-full bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-[14px] px-4 py-3.5 rounded-xl transition-colors shadow-sm"
               >
                 <WhatsAppIcon size={18} />
                 Cotizar por WhatsApp Oficial

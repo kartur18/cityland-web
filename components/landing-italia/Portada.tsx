@@ -79,7 +79,7 @@ function PortadaBoleto({ l, wa }: { l: LandingItalia; wa: string }) {
         )}
         <div className="space-y-3 p-5">
           <Precio l={l} />
-          <a href={wa} {...EXTERNO} className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/30 hover:bg-[#20ba5a]">
+          <a href={wa} {...EXTERNO} className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#15803d] px-5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/30 hover:bg-[#166534]">
             <WhatsAppIcon size={20} />
             {l.boton}
           </a>
@@ -123,7 +123,7 @@ function PortadaGuia({ l, wa }: { l: LandingItalia; wa: string }) {
       <div className="grid gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
         <div className="space-y-4 border-l-4 border-emerald-600 pl-4 sm:pl-6">
           <Titulo l={l} />
-          <a href={wa} {...EXTERNO} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] px-6 text-base font-extrabold text-white hover:bg-[#20ba5a]">
+          <a href={wa} {...EXTERNO} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#15803d] px-6 text-base font-extrabold text-white hover:bg-[#166534]">
             <WhatsAppIcon size={18} />
             {l.boton}
           </a>
@@ -161,7 +161,7 @@ function PortadaRevista({ l, wa }: { l: LandingItalia; wa: string }) {
         </div>
         <div className="space-y-3">
           <Precio l={l} />
-          <a href={wa} {...EXTERNO} className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-6 text-base font-extrabold text-white hover:bg-[#20ba5a]">
+          <a href={wa} {...EXTERNO} className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#15803d] px-6 text-base font-extrabold text-white hover:bg-[#166534]">
             <WhatsAppIcon size={20} />
             {l.boton}
           </a>

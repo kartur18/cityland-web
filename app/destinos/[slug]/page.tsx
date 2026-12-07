@@ -289,7 +289,7 @@ export default async function DestinoPage({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-md cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-md cursor-pointer"
                 >
                   <WhatsAppIcon size={18} />
                   <span>
@@ -367,7 +367,7 @@ export default async function DestinoPage({
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                      className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-4 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
                     >
                       <WhatsAppIcon size={16} />
                       <span>Reservar</span>
@@ -500,7 +500,7 @@ export default async function DestinoPage({
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-colors"
                     >
                       <WhatsAppIcon size={14} />
                       <span>Cotizar</span>
@@ -637,7 +637,7 @@ export default async function DestinoPage({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-wa-pulse w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white py-3.5 px-5 rounded-xl font-bold text-sm shadow-lg cursor-pointer mb-3"
+                className="btn-wa-pulse w-full inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white py-3.5 px-5 rounded-xl font-bold text-sm shadow-lg cursor-pointer mb-3"
               >
                 <WhatsAppIcon size={18} />
                 <span>Hablar con un Asesor Ahora</span>

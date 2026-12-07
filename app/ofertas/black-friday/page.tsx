@@ -131,7 +131,7 @@ export default function CyberWowPage() {
                         href={wa}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-wa-pulse flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-2 text-[13px] font-extrabold text-white"
+                        className="btn-wa-pulse flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#15803d] px-2 text-[13px] font-extrabold text-white"
                       >
                         <WhatsAppIcon size={16} />
                         Reservar

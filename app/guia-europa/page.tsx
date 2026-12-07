@@ -112,7 +112,7 @@ export default function GuiaEuropaPage() {
                     href={waGeneral}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold px-6 py-3.5 rounded-xl text-sm shadow-lg whitespace-nowrap"
+                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold px-6 py-3.5 rounded-xl text-sm shadow-lg whitespace-nowrap"
                   >
                     <WhatsAppIcon className="w-5 h-5 shrink-0" />
                     <span>Cotizar por WhatsApp</span>
@@ -229,7 +229,7 @@ export default function GuiaEuropaPage() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-xs transition-all whitespace-nowrap"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-xs transition-all whitespace-nowrap"
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>Cotizar este plan</span>

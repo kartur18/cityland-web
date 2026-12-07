@@ -125,7 +125,7 @@ export default function CanalesOficialesPage() {
               href={WA_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-extrabold"
             >
               Escribir al WhatsApp oficial
             </a>

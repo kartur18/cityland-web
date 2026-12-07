@@ -147,7 +147,7 @@ export default function HubPaisPagina({ hub: h, extra }: { hub: HubPais; extra?:
                         <span>
                           desde <strong className="block text-2xl text-[#0a1628]">{formatoUSD(d.turistico)}</strong>
                         </span>
-                        <span className="rounded-xl bg-[#25D366] px-3 py-2 text-sm font-extrabold text-white">Ver paquete</span>
+                        <span className="rounded-xl bg-[#15803d] px-3 py-2 text-sm font-extrabold text-white">Ver paquete</span>
                       </p>
                     </div>
                   </Link>

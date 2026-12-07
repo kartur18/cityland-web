@@ -59,7 +59,7 @@ export default function CaribeLandingClient() {
                   href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo cotizar un paquete turístico (Punta Cana, Cancún, Cartagena, Medellín, Río o Miami) separando con un adelanto.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-bold shadow-md cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-bold shadow-md cursor-pointer"
                 >
                   <WhatsAppIcon size={20} />
                   <span>Cotizar mi Viaje por WhatsApp</span>
@@ -144,7 +144,7 @@ export default function CaribeLandingClient() {
                     href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Vi en su web el paquete Todo Incluido a Punta Cana (5 Días / 4 Noches) desde $1,049 USD. Deseo cotizar separando con un adelanto.\n\n📍 Ref Web: citylandtravel.com/caribe")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
                   >
                     <WhatsAppIcon size={16} />
                     <span>Cotizar Ahora</span>
@@ -274,7 +274,7 @@ export default function CaribeLandingClient() {
                           href={waUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-wa-pulse inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+                          className="btn-wa-pulse inline-flex items-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
                         >
                           <WhatsAppIcon size={15} />
                           <span>Cotizar</span>
@@ -350,7 +350,7 @@ export default function CaribeLandingClient() {
                   href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo una cotización personalizada para viajar en familia/pareja.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
                 >
                   <WhatsAppIcon size={18} />
                   <span>Hablar con un Asesor Ahora</span>
@@ -385,7 +385,7 @@ export default function CaribeLandingClient() {
           href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Vi su landing de Caribe y América y deseo cotizar mi viaje.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-wa-pulse flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
+          className="btn-wa-pulse flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
           aria-label="Cotizar por WhatsApp"
         >
           <WhatsAppIcon size={22} />

@@ -44,7 +44,7 @@ export default function CuscoLandingClient() {
                   href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo cotizar un paquete turístico a Cusco y Machu Picchu.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-bold shadow-md cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-bold shadow-md cursor-pointer"
                 >
                   <WhatsAppIcon size={20} />
                   <span>Cotizar Cusco por WhatsApp</span>
@@ -128,7 +128,7 @@ export default function CuscoLandingClient() {
                     href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Vi el paquete Cusco Clásico (4 Días / 3 Noches) desde $549 USD. Quisiera cotizar para mis fechas.\n\n📍 Ref Web: citylandtravel.com/cusco")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0"
                   >
                     <WhatsAppIcon size={16} />
                     <span>Cotizar Ahora</span>
@@ -230,7 +230,7 @@ export default function CuscoLandingClient() {
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-wa-pulse w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+                        className="btn-wa-pulse w-full inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
                       >
                         <WhatsAppIcon size={16} />
                         <span>Cotizar por WhatsApp</span>
@@ -265,7 +265,7 @@ export default function CuscoLandingClient() {
                   href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Quisiera que me armen un paquete a Cusco a medida.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+                  className="btn-wa-pulse inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
                 >
                   <WhatsAppIcon size={18} />
                   <span>Cotizar Paquete a Medida</span>
@@ -314,7 +314,7 @@ export default function CuscoLandingClient() {
           href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo cotizar mi viaje a Cusco y Machu Picchu.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-wa-pulse flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
+          className="btn-wa-pulse flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
           aria-label="Cotizar Cusco por WhatsApp"
         >
           <WhatsAppIcon size={22} />

@@ -181,7 +181,7 @@ export function VistaCatalogoHub({ modoHub = "directorio" }: { modoHub?: ModoCat
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-wa-pulse inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold px-7 py-4 rounded-2xl shadow-xl text-sm sm:text-base whitespace-nowrap"
+                className="btn-wa-pulse inline-flex items-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold px-7 py-4 rounded-2xl shadow-xl text-sm sm:text-base whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Cotizar por WhatsApp</span>

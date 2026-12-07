@@ -37,7 +37,7 @@ export default function BarraConversionMovil({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold px-4 py-2.5 min-h-[44px] rounded-xl text-xs shadow-md shrink-0"
+          className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold px-4 py-2.5 min-h-[44px] rounded-xl text-xs shadow-md shrink-0"
         >
           <WhatsAppIcon size={16} />
           <span>{etiqueta}</span>

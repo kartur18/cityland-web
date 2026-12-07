@@ -215,7 +215,7 @@ export default function AdminTarifasPage() {
             <button
               onClick={guardarCambios}
               disabled={guardando}
-              className="bg-[#25D366] hover:bg-[#1fb855] text-white text-xs font-extrabold px-5 py-2.5 rounded-xl shadow-md cursor-pointer"
+              className="bg-[#15803d] hover:bg-[#166534] text-white text-xs font-extrabold px-5 py-2.5 rounded-xl shadow-md cursor-pointer"
             >
               {guardando ? "Guardando..." : "Guardar Cambios"}
             </button>
