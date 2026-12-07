@@ -1,6 +1,7 @@
 import { buscarPaginaLM, paginasLiberadasLM, rutaLM, slugLM, type Partes } from "@/lib/lima-madrid/paginas";
 import { preciosPorMes } from "@/lib/lima-madrid/precios";
 import { desdeLM, h1LM } from "@/lib/lima-madrid/textos";
+import { CIUDADES } from "@/lib/lima-madrid/datos";
 import type { PaginaLM } from "@/lib/lima-madrid/tipos";
 import type { MesPrecio, Oferta } from "@/components/lima-madrid/BloquesLM";
 
@@ -50,6 +51,19 @@ export function ofertasDe(p: PaginaLM): Oferta[] {
     }
   }
   return elegidas.map(oferta);
+}
+
+// Tres ofertas para las páginas de /espana: si la página es de una provincia, primero la salida desde ahí.
+export function ofertasParaEspana(slugLanding: string): Oferta[] {
+  const ciudad = CIUDADES.find((c) => slugLanding.split("-").includes(c.slug));
+  // La de provincia va en compra anticipada para que el sello explique por qué es más barata que el precio general.
+  const variantes = [ciudad ? `${slugLM({ ciudad })}-compra-anticipada` : "", ciudad ? slugLM({ ciudad }) : "", ciudad ? "" : "compra-anticipada", "en-abril", "con-maleta"];
+  return variantes
+    .map((v) => (v ? buscarPaginaLM(v) : undefined))
+    .filter((x): x is PaginaLM => Boolean(x))
+    .filter((x, i, todas) => !(x.clase === "ciudad" && todas.some((y) => y.ciudad === x.ciudad && y !== x)))
+    .slice(0, 3)
+    .map(oferta);
 }
 
 function oferta(x: PaginaLM): Oferta {

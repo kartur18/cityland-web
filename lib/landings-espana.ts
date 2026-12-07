@@ -424,6 +424,10 @@ const MAS_BARATO: LandingEspana = {
   ],
 };
 
+// Sin ofertas Lima–Madrid: trámites de residentes en España, viajes de España a Perú y rutas que no salen de Lima a Madrid.
+const SIN_OFERTAS_LIMA_MADRID = new Set([...LANDINGS_TRAMITES, ...LANDINGS_PERU, ...LANDINGS_RUTAS_BARCELONA, ...LANDINGS_RUTAS_PERU].map((l) => l.slug));
+export const muestraOfertasLimaMadrid = (l: LandingEspana) => !SIN_OFERTAS_LIMA_MADRID.has(l.slug);
+
 export const LANDINGS_ESPANA: readonly LandingEspana[] = [
   HUB_PROVINCIAS,
   ...LANDINGS_PROVINCIAS,
