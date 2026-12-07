@@ -43,7 +43,7 @@ export default function Portada({ migas, etiqueta, h1, intro, desde, detallePrec
         <Migas items={migas} />
         <div className="mt-4 grid items-center gap-6 md:grid-cols-[1fr_1.05fr] md:gap-10">
           <div className="order-2 md:order-1">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#e30613]">{etiqueta}</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#b80510]">{etiqueta}</p>
             <h1 className="mt-2 text-balance text-[clamp(28px,4.4vw,44px)] font-extrabold leading-[1.06] tracking-tight text-[#0a1628]">{h1}</h1>
             <p className="mt-4 flex items-baseline gap-2">
               <small className="text-base font-bold text-[#0a1628]">Desde</small>
