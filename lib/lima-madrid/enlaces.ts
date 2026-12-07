@@ -21,7 +21,7 @@ export function mesesDe(p: PaginaLM): MesPrecio[] {
     nombre: mes.nombre,
     precio,
     temporada: mes.temporada,
-    actual: mes.n === mesPagina && !p.especial,
+    actual: mes.n === mesPagina,
     href: rutaSiExiste({ ...base, especial: undefined, mes }) ?? rutaSiExiste({ mes }),
   }));
 }

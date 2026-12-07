@@ -30,7 +30,7 @@ export function PreciosPorMes({ meses, titulo, revisado }: { meses: MesPrecio[];
               <>
                 <span className={`block text-sm font-bold capitalize ${m.actual ? "text-white" : "text-slate-600"}`}>{m.nombre}</span>
                 <span className={`block text-lg font-extrabold ${m.actual ? "text-white" : barato ? "text-[#15803d]" : "text-[#0a1628]"}`}>{formatoUSD(m.precio)}</span>
-                <span className={`block text-[11px] font-semibold ${m.actual ? "text-white/70" : "text-slate-400"}`}>{barato ? "Más barato" : `Temp. ${m.temporada}`}</span>
+                <span className={`block text-[11px] font-semibold ${m.actual ? "text-white/80" : "text-slate-500"}`}>{m.actual ? "Tu fecha" : barato ? "Más barato" : `Temp. ${m.temporada}`}</span>
               </>
             );
             return (
@@ -117,12 +117,13 @@ export function OtrasOfertas({ ofertas }: { ofertas: Oferta[] }) {
 }
 
 // Datos concretos que dan confianza antes de escribir: empresa formal, oficinas reales y cómo se paga.
-export function Confianza() {
+// El cuarto dato cambia según lo que se vende (aerolíneas en pasajes, hotel y vuelo en paquetes).
+export function Confianza({ cuarto = { t: "7 aerolíneas", d: "Comparamos y te damos la mejor" } }: { cuarto?: { t: string; d: string } }) {
   const items = [
     { Icono: BadgeCheck, t: "Agencia formal", d: `RUC ${EMPRESA_RUC}` },
     { Icono: Building2, t: "2 oficinas en Los Olivos", d: "Te atendemos en persona" },
     { Icono: CreditCard, t: "Paga como prefieras", d: "BCP, BBVA, Interbank, Yape o tarjeta" },
-    { Icono: Plane, t: "7 aerolíneas", d: "Comparamos y te damos la mejor" },
+    { Icono: Plane, ...cuarto },
   ];
   return (
     <section aria-label="Por qué cotizar con nosotros" className="border-b border-slate-100 bg-white">

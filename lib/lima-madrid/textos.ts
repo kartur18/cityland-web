@@ -120,8 +120,9 @@ export function chipsLM(p: PaginaLM): string[] {
 
 export function etiquetaLM(p: PaginaLM): string {
   if (p.promo) return p.promo.sello;
-  if (p.especial) return `${p.especial.nombre} · ${p.especial.fechas}`;
-  if (p.mes) return `Temporada ${p.mes.temporada} · ${p.mes.nombre}`;
+  // El nombre de la fecha y el mes ya salen en la portada: la etiqueta suma un dato nuevo.
+  if (p.especial) return `Viaja ${p.especial.fechas}`;
+  if (p.mes) return p.mes.clima.charAt(0).toUpperCase() + p.mes.clima.slice(1);
   if (p.aerolinea) return p.aerolinea.directo ? "Vuelo directo" : p.aerolinea.ruta;
   return "Oferta ida y vuelta";
 }

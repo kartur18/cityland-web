@@ -14,7 +14,7 @@ export function BotonWhatsApp({ href, texto = "Cotizar por WhatsApp", claro = fa
       rel="noopener noreferrer"
       data-cta-wa=""
       className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 text-[15px] font-extrabold shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-        claro ? "bg-white text-[#0a1628] focus-visible:outline-white" : "bg-[#16a34a] text-white hover:bg-[#15803d] focus-visible:outline-[#0a1628]"
+        claro ? "bg-white text-[#0a1628] focus-visible:outline-white" : "bg-[#15803d] text-white hover:bg-[#166534] focus-visible:outline-[#0a1628]"
       } ${className}`}
     >
       <MessageCircle aria-hidden="true" className="h-5 w-5" />
@@ -78,7 +78,7 @@ export default function Portada({ migas, etiqueta, h1, intro, desde, detallePrec
             </ul>
           </div>
           <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-3xl bg-slate-300 shadow-[0_34px_60px_-32px_rgba(10,22,40,0.6)] md:order-2 md:aspect-auto md:h-[400px]">
-            <Image src={foto.src} alt={foto.alt} fill preload sizes="(min-width: 768px) 50vw, 92vw" className="object-cover" />
+            <Image src={foto.src} alt={foto.alt} fill preload fetchPriority="high" sizes="(min-width: 768px) 50vw, 92vw" className="object-cover" />
             <span className="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1.5 text-[13px] font-bold text-[#0a1628]">{foto.alt}</span>
           </div>
         </div>
