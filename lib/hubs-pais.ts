@@ -163,6 +163,7 @@ export const HUBS_PAIS: Readonly<Record<string, HubPais>> = {
       PAGO,
     ],
     enlaces: [
+      { texto: "Punta Cana con vuelo: hoteles y precios", href: "/vacaciones/punta-cana" },
       { texto: "Pasajes Lima–Punta Cana", href: "/vuelos/lima-punta-cana" },
       { texto: "Requisitos para viajar a Punta Cana", href: "/viajes/requisitos-viajar-a-punta-cana-desde-peru" },
       { texto: "Punta Cana o Cancún", href: "/blog/punta-cana-vs-cancun-cual-elegir-desde-lima" },

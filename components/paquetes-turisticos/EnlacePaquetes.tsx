@@ -42,7 +42,7 @@ export default function EnlacePaquetesTuristicos({ ruta }: { ruta: string }) {
           {pais.total} paquetes turísticos más a {pais.nombre}
         </strong>
         <span className="text-base text-slate-600">
-          Con alojamiento y precio por persona, desde <strong className="text-[#e4513f]">{formatoUSD(pais.desde)}</strong>.
+          Solo en destino (hotel y traslados, sin vuelo), desde <strong className="text-[#e4513f]">{formatoUSD(pais.desde)}</strong>.
         </span>
       </span>
       <span className="shrink-0 rounded-full bg-[#0f766e] px-5 py-3 text-base font-extrabold text-white">Ver paquetes →</span>
