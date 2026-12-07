@@ -12,6 +12,7 @@ import { obtenerGaleriaPorTexto } from "@/lib/imagenes-destinos";
 import { salidasDe } from "@/lib/salidas";
 import PorQueCityland from "@/components/PorQueCityland";
 import EnlacePaquetesTuristicos from "@/components/paquetes-turisticos/EnlacePaquetes";
+import EnlaceVacaciones from "@/components/vacaciones/EnlaceVacaciones";
 import TarjetaCircuito from "@/components/TarjetaCircuito";
 import OfertasDelPilar from "@/components/OfertasDelPilar";
 import { circuitosVigentes, precioCityland } from "@/lib/circuitos";
@@ -199,6 +200,7 @@ export default function HubPaisPagina({ hub: h, extra }: { hub: HubPais; extra?:
           <PasosSeparar />
           {desde !== undefined && <CtaFinal titulo={`Cotiza hoy tu viaje a ${h.nombre}`} precio={desde} wa={wa} boton="Cotizar por WhatsApp" />}
 
+          <EnlaceVacaciones ruta={h.ruta} />
           <EnlacePaquetesTuristicos ruta={h.ruta} />
 
           <section className="space-y-3">

@@ -33,9 +33,9 @@ function tituloCorto(p: PaqueteTuristico): string {
 
 export function metadataPaqueteTuristico(p: PaqueteTuristico): Metadata {
   const url = `${URL_BASE_SEO}${ruta(p)}`;
-  const desc = `Paquete turístico ${p.nombre}: ${resumen(p)} Desde ${formatoUSD(precioPaquete(p))} por persona. Separa con un adelanto y recibe el itinerario por WhatsApp.`;
+  const desc = `Paquete turístico ${p.nombre}: ${resumen(p)} En destino, sin vuelo, desde ${formatoUSD(precioPaquete(p))} por persona. Separa con un adelanto y recibe el itinerario por WhatsApp.`;
   return {
-    title: tituloSeo(tituloCorto(p), `desde ${formatoUSD(precioPaquete(p))}`),
+    title: tituloSeo(tituloCorto(p), `sin vuelo desde ${formatoUSD(precioPaquete(p))}`),
     description: optimizarMetaDescriptionSEO(desc),
     alternates: { canonical: url },
     openGraph: {
