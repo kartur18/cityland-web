@@ -54,7 +54,6 @@ function Texto({ p, claro = false }: { p: PropsPortadaLM; claro?: boolean }) {
           </li>
         ))}
       </ul>
-      <p className={`mt-4 max-w-xl text-[15px] leading-relaxed ${claro ? "text-white/85" : "text-slate-600"}`}>{p.intro}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
         <BotonWhatsApp href={p.wa} texto="Cotizar mi pasaje" />
         <a href="#meses" className={`inline-flex min-h-[44px] items-center text-sm font-bold underline underline-offset-4 ${tinta}`}>
@@ -65,6 +64,8 @@ function Texto({ p, claro = false }: { p: PropsPortadaLM; claro?: boolean }) {
         <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
         {p.urgencia}
       </p>
+      {/* El detalle va después del botón: en celular se ven precio y botón sin bajar. */}
+      <p className={`mt-4 max-w-xl text-[15px] leading-relaxed ${claro ? "text-white/85" : "text-slate-600"}`}>{p.intro}</p>
     </>
   );
 }
@@ -72,7 +73,7 @@ function Texto({ p, claro = false }: { p: PropsPortadaLM; claro?: boolean }) {
 function Foto({ foto, className }: { foto: FotoLM; className: string }) {
   return (
     <div className={`relative overflow-hidden bg-slate-300 ${className}`}>
-      <Image src={foto.src} alt={foto.alt} fill priority sizes="(min-width: 768px) 50vw, 92vw" className="object-cover" />
+      <Image src={foto.src} alt={foto.alt} fill priority fetchPriority="high" sizes="(min-width: 768px) 50vw, 92vw" className="object-cover" />
       <span className="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1.5 text-[13px] font-bold text-[#0a1628]">{foto.alt}</span>
     </div>
   );
@@ -82,7 +83,7 @@ function Foto({ foto, className }: { foto: FotoLM; className: string }) {
 function Boleto({ p }: { p: PropsPortadaLM }) {
   const fila = (k: string, v: string) => (
     <div>
-      <dt className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{k}</dt>
+      <dt className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{k}</dt>
       <dd className="text-sm font-extrabold text-[#0a1628]">{v}</dd>
     </div>
   );
@@ -154,7 +155,7 @@ export default function PortadaLM(p: PropsPortadaLM) {
   if (p.estilo === "foto") {
     return (
       <section className="relative isolate overflow-hidden bg-[#0a1628]">
-        <Image src={p.foto.src} alt={p.foto.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
+        <Image src={p.foto.src} alt={p.foto.alt} fill priority fetchPriority="high" sizes="100vw" className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10 bg-[#0a1628]/55" />
         <div className={`${CONTENEDOR_VAC} py-8 md:py-14`}>
           <div className="[&_a]:text-white/80 [&_nav]:text-white/70">

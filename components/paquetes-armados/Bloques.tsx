@@ -15,7 +15,7 @@ export interface Pregunta {
 
 export function Migas({ items }: { items: { nombre: string; href?: string }[] }) {
   return (
-    <nav aria-label="Migas de pan" className="text-xs text-slate-500">
+    <nav aria-label="Migas de pan" className="text-xs text-slate-600">
       {items.map((it, i) => (
         <span key={it.nombre}>
           {i > 0 && " / "}

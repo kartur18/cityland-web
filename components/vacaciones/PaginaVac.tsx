@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import Portada from "@/components/vacaciones/Portada";
 import { Hoteles } from "@/components/vacaciones/Precios";
+import { Confianza } from "@/components/lima-madrid/BloquesLM";
 import { Cierre, Enlaces, Preguntas, Resumen } from "@/components/vacaciones/Detalles";
 import { buildWaUrl, EMPRESA_NOMBRE } from "@/components/constantes";
 import { formatoUSD } from "@/lib/formato-precio";
@@ -135,6 +136,7 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
           foto={foto}
           wa={waGeneral}
         />
+        <Confianza cuarto={{ t: "Vuelo y hotel juntos", d: "Un solo pago, sin armar nada por tu cuenta" }} />
         <Hoteles
           destino={d}
           hoteles={hoteles}
@@ -144,7 +146,7 @@ export default function PaginaVac({ p }: { p: PaginaVacaciones }) {
           waHotel={(h, precio) => wa(`Quiero cotizar ${h.nombre} en ${d.nombre}, ${textoNoches(noches)}, desde ${formatoUSD(precio)} por persona.`, ruta)}
         />
         <Resumen destino={d} />
-        <Preguntas preguntas={preguntas} />
+        <Preguntas preguntas={preguntas} titulo={`Preguntas sobre paquetes a ${d.nombre}`} />
         <Cierre titulo={`Tu viaje a ${d.nombre}, sin complicaciones`} texto={`${textoNoches(noches)} desde ${formatoUSD(desde)} por persona. Te respondemos por WhatsApp con opciones y precio final.`} wa={waGeneral} />
         <Enlaces grupos={grupos} />
       </main>

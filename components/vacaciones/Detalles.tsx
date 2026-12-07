@@ -77,7 +77,7 @@ export function Enlaces({ grupos }: { grupos: { titulo: string; enlaces: { href:
       <div className={`${CONTENEDOR_VAC} grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-3`}>
         {visibles.map((g) => (
           <nav key={g.titulo} aria-label={g.titulo}>
-            <h2 className="text-xs font-extrabold uppercase tracking-wide text-slate-400">{g.titulo}</h2>
+            <h2 className="text-xs font-extrabold uppercase tracking-wide text-slate-500">{g.titulo}</h2>
             <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
               {g.enlaces.map((e) => (
                 <li key={e.href}>

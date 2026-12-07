@@ -29,7 +29,7 @@ export default function EnlaceVacaciones({ ruta }: { ruta: string }) {
           Vuelo, hotel y traslados, desde <strong className="text-white">{formatoUSD(desdeDestino(d))}</strong> por persona.
         </span>
       </span>
-      <span className="shrink-0 rounded-full bg-[#16a34a] px-5 py-3 text-base font-extrabold">Ver hoteles y precios →</span>
+      <span className="shrink-0 rounded-full bg-[#15803d] px-5 py-3 text-base font-extrabold">Ver hoteles y precios →</span>
     </Link>
   );
 }
