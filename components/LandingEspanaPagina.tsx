@@ -15,7 +15,9 @@ import { Lista, Puntos, Tabla } from "@/components/landing-espana/Bloques";
 import { formatoUSD } from "@/lib/formato-precio";
 import { absoluta } from "@/lib/paquetes-armados/fotos";
 import { tituloSeo } from "@/lib/paquetes-armados/comun";
-import { LANDINGS_ESPANA, rutaLandingEspana, type LandingEspana } from "@/lib/landings-espana";
+import { LANDINGS_ESPANA, muestraOfertasLimaMadrid, rutaLandingEspana, type LandingEspana } from "@/lib/landings-espana";
+import { OtrasOfertas } from "@/components/lima-madrid/BloquesLM";
+import { ofertasParaEspana } from "@/lib/lima-madrid/enlaces";
 import type { TemaEspana } from "@/lib/landings-espana-tipos";
 import { URL_BASE_SEO } from "@/lib/seo-arquitectura";
 import { safeJsonLd } from "@/lib/seguridad-http";
@@ -217,6 +219,8 @@ export default function LandingEspanaPagina({ landing: l, hermanas = LANDINGS_ES
           </section>
 
           <CierreUrgencia ruta={ruta} titulo={`${l.h1}: cotiza hoy`} precio={l.precio} urgencia={l.urgencia ?? URGENCIA} mensaje={l.mensaje} />
+
+          {muestraOfertasLimaMadrid(l) && <OtrasOfertas ofertas={ofertasParaEspana(l.slug)} titulo="Ofertas Lima–Madrid ida y vuelta" nota="Tarifas de compra anticipada para viajar de abril a junio, la temporada más barata. Para otras fechas te cotizamos el precio exacto por WhatsApp." sinContenedor verTodas />}
 
           <section className="space-y-4" aria-labelledby="mas">
             <h2 id="mas" className="text-xl font-extrabold text-[#0a1628]">

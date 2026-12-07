@@ -92,12 +92,12 @@ export interface Oferta {
 }
 
 // Tres ofertas cercanas: si esta no calza, el cliente sigue a la siguiente sin volver a buscar.
-export function OtrasOfertas({ ofertas }: { ofertas: Oferta[] }) {
+export function OtrasOfertas({ ofertas, titulo = "Más ofertas Lima–Madrid", sinContenedor = false, verTodas = false, nota }: { ofertas: Oferta[]; titulo?: string; sinContenedor?: boolean; verTodas?: boolean; nota?: string }) {
   if (!ofertas.length) return null;
   return (
-    <section className="py-10">
-      <div className={CONTENEDOR_VAC}>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0a1628]">Más ofertas Lima–Madrid</h2>
+    <section className={sinContenedor ? "" : "py-10"}>
+      <div className={sinContenedor ? "" : CONTENEDOR_VAC}>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#0a1628]">{titulo}</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
           {ofertas.map((o) => (
             <li key={o.href}>
@@ -111,6 +111,12 @@ export function OtrasOfertas({ ofertas }: { ofertas: Oferta[] }) {
             </li>
           ))}
         </ul>
+        {nota && <p className="mt-3 text-xs text-slate-500">{nota}</p>}
+        {verTodas && (
+          <Link href="/lima-madrid" className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-[#2563eb] underline underline-offset-4">
+            Ver todas las ofertas Lima–Madrid
+          </Link>
+        )}
       </div>
     </section>
   );

@@ -12,6 +12,7 @@ const FICHA_PROVEEDOR: Record<string, string> = {
   "cartagena/cartagena-plaza": "hotel-cartagena-plaza",
   "cartagena/almirante": "almirante-cartagena",
   "cartagena/las-americas": "las-americas-casa-de-playa",
+  "cartagena/estelar-manzanillo": "estelar-playa-manzanillo-all-inclusive",
   "aruba/tryp-brickell-bay": "tryp-by-wyndham-aruba-adults-only-hotel",
   "aruba/the-mill": "the-mill-resort-y-suites",
   "aruba/courtyard": "courtyard-by-marriott-aruba-resort",
