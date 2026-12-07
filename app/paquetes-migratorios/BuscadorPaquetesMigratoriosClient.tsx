@@ -159,7 +159,7 @@ export default function BuscadorPaquetesMigratoriosClient({
                   href={buildWhatsAppHref(msgPlan)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs sm:text-sm whitespace-nowrap transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm whitespace-nowrap transition-all"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Elegir {nombreLimpio}</span>
@@ -296,7 +296,7 @@ export default function BuscadorPaquetesMigratoriosClient({
                     href={buildWhatsAppHref(msgCard)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-extrabold whitespace-nowrap transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-extrabold whitespace-nowrap transition-colors"
                   >
                     <WhatsAppIcon className="w-3.5 h-3.5" />
                     <span>Cotizar</span>

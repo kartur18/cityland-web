@@ -36,7 +36,7 @@ export default function TarjetaCircuito({ c }: { c: Circuito }) {
             <span className="text-sm text-slate-500">
               desde <strong className="block text-3xl text-[#0a1628]">{formatoUSD(precioCityland(c))}</strong>
             </span>
-            <span className="rounded-xl bg-[#25D366] px-4 py-2.5 text-base font-extrabold text-white">Ver paquete</span>
+            <span className="rounded-xl bg-[#15803d] px-4 py-2.5 text-base font-extrabold text-white">Ver paquete</span>
           </span>
         </div>
       </Link>

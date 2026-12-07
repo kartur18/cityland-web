@@ -102,7 +102,7 @@ export function CierreUrgencia({ ruta, titulo, precio, urgencia, mensaje }: { ru
         <a
           href={waEspana(ruta, mensaje, "Cierre")}
           {...EXTERNO}
-          className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 text-base font-extrabold text-white hover:bg-[#20ba5a]"
+          className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#15803d] px-7 text-base font-extrabold text-white hover:bg-[#166534]"
         >
           <WhatsAppIcon size={20} />
           Quiero mi cotización

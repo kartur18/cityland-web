@@ -71,7 +71,7 @@ export default function BlogIndexPage() {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1da851] text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm shrink-0 self-start lg:self-auto"
+                className="inline-flex items-center gap-2.5 bg-[#15803d] hover:bg-[#1da851] text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm shrink-0 self-start lg:self-auto"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 <span>Consultar con un Asesor</span>

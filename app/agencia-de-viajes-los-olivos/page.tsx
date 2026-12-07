@@ -115,7 +115,7 @@ export default function AgenciaLosOlivosPage() {
                       href={waVisita}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm font-extrabold"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-sm font-extrabold"
                     >
                       <WhatsAppIcon size={16} />
                       Avisar que voy

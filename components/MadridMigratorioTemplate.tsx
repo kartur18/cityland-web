@@ -196,7 +196,7 @@ export default function MadridMigratorioTemplate({
                     href={waUrlPrincipal}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1fb858] text-white font-extrabold px-7 py-4 rounded-2xl shadow-xl text-sm sm:text-base whitespace-nowrap transition-all"
+                    className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold px-7 py-4 rounded-2xl shadow-xl text-sm sm:text-base whitespace-nowrap transition-all"
                   >
                     <WhatsAppIcon className="w-5 h-5" />
                     <span>Cotizar por WhatsApp</span>
@@ -382,7 +382,7 @@ export default function MadridMigratorioTemplate({
                       href={waPlan}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all bg-[#25D366] hover:bg-[#1fb858] text-white"
+                      className="w-full inline-flex items-center justify-center gap-2 font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm whitespace-nowrap transition-all bg-[#15803d] hover:bg-[#166534] text-white"
                     >
                       <WhatsAppIcon className="w-4 h-4" />
                       <span>{esMigratorio ? "Elegir este plan" : "Cotizar por WhatsApp"}</span>
@@ -537,7 +537,7 @@ export default function MadridMigratorioTemplate({
           href={waUrlPrincipal}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#25D366] text-white font-extrabold px-4 py-2.5 rounded-xl text-xs whitespace-nowrap"
+          className="inline-flex items-center gap-2 bg-[#15803d] text-white font-extrabold px-4 py-2.5 rounded-xl text-xs whitespace-nowrap"
         >
           <WhatsAppIcon className="w-4 h-4" />
           <span>Cotizar</span>

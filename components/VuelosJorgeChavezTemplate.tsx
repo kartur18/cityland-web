@@ -135,7 +135,7 @@ export default function VuelosJorgeChavezTemplate({
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-black px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm sm:text-base"
+                  className="inline-flex items-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-slate-950 font-black px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm sm:text-base"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
                   <span>Cotizar Fechas por WhatsApp (+51 944 103 890)</span>
@@ -317,7 +317,7 @@ export default function VuelosJorgeChavezTemplate({
                     href={itemWa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors shadow-xs"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-slate-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors shadow-xs"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
                     <span>Cotizar Opción {idx + 1} por WhatsApp</span>

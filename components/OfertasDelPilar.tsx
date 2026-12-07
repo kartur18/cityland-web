@@ -37,7 +37,7 @@ export default function OfertasDelPilar({ ruta, nombre }: { ruta: string; nombre
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center rounded-xl bg-[#25D366] px-4 text-sm font-extrabold text-white hover:bg-[#1ebe5b]"
+                  className="inline-flex min-h-[44px] items-center rounded-xl bg-[#15803d] px-4 text-sm font-extrabold text-white hover:bg-[#166534]"
                 >
                   Cotizar
                 </a>

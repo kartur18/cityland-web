@@ -463,7 +463,7 @@ export default function ModuloSeguridadYCalculadoraEuropa({
                   href={`https://wa.me/51944103890?text=${encodeURIComponent(mensajeWaPrecalificado)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs sm:text-sm px-6 py-4 rounded-2xl shadow-lg shrink-0"
+                  className="btn-wa-pulse inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-extrabold text-xs sm:text-sm px-6 py-4 rounded-2xl shadow-lg shrink-0"
                 >
                   <WhatsAppIcon size={18} />
                   <span>Cotizar mi Caso con un Especialista</span>
@@ -624,7 +624,7 @@ export default function ModuloSeguridadYCalculadoraEuropa({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs px-5 py-3 rounded-xl"
+                  className="inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs px-5 py-3 rounded-xl"
                 >
                   <WhatsAppIcon size={16} />
                   <span>Cotizar por {diasEstancia} Días</span>

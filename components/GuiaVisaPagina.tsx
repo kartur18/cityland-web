@@ -101,7 +101,7 @@ export default function GuiaVisaPagina({ guia }: { guia: GuiaVisa }) {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[56px] items-center justify-center rounded-2xl bg-[#25D366] px-5 py-3 text-center text-base font-extrabold text-white shadow-md hover:bg-[#20ba5a]"
+            className="flex min-h-[56px] items-center justify-center rounded-2xl bg-[#15803d] px-5 py-3 text-center text-base font-extrabold text-white shadow-md hover:bg-[#166534]"
           >
             Quiero orientación sobre la visa de {NOMBRE_TIPO_VISA[guia.tipo].toLowerCase()} a {guia.pais}
           </a>

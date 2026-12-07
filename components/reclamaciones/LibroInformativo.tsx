@@ -55,7 +55,7 @@ export default function LibroInformativo({ domicilio, correo }: { domicilio: str
           href={ENLACE_WHATSAPP_INFORMATIVO}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 w-full inline-flex items-center justify-center min-h-[52px] px-6 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-base font-extrabold shadow-md transition-colors"
+          className="mt-4 w-full inline-flex items-center justify-center min-h-[52px] px-6 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-base font-extrabold shadow-md transition-colors"
         >
           Presentar mi reclamo o queja por WhatsApp
         </a>

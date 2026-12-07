@@ -47,7 +47,7 @@ export default function Mapa() {
               href={waOficinaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+              className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
             >
               <WhatsAppIcon size={16} />
               <span>Agendar visita por WhatsApp</span>

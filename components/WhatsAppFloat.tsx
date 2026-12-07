@@ -23,7 +23,7 @@ export default function WhatsAppFloat({ href, titulo, subtitulo }: { href?: stri
           href={hrefDinamico}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-[#25D366] hover:bg-[#1fb855] text-white w-14 h-14 rounded-2xl shadow-lg shadow-emerald-500/30 flex items-center justify-center hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40 transition-all cursor-pointer"
+          className="bg-[#15803d] hover:bg-[#166534] text-white w-14 h-14 rounded-2xl shadow-lg shadow-emerald-500/30 flex items-center justify-center hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40 transition-all cursor-pointer"
           aria-label="Contactar por WhatsApp a Cityland Travel"
         >
           <WhatsAppIcon size={26} />
@@ -47,7 +47,7 @@ export default function WhatsAppFloat({ href, titulo, subtitulo }: { href?: stri
             href={hrefDinamico}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1fb855] text-white px-5 py-3 min-h-[44px] rounded-xl text-[13px] font-bold shadow-md shadow-emerald-500/20 transition-colors"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 min-h-[44px] rounded-xl text-[13px] font-bold shadow-md shadow-emerald-500/20 transition-colors"
           >
             <WhatsAppIcon size={16} />
             Cotizar

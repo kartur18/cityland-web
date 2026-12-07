@@ -48,7 +48,7 @@ export function BotonWhatsApp({ href, texto }: { href: string; texto: string }) 
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold"
+      className="flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-extrabold"
     >
       <WhatsAppIcon size={18} />
       {texto}
@@ -161,7 +161,7 @@ export function TablaSalidas({ salidas, actual }: { salidas: Salida[]; actual?: 
                   <span className="text-sm text-slate-500">
                     por persona <strong className="block text-3xl text-[#0a1628]">{formatoUSD(precioSalida(s))}</strong>
                   </span>
-                  <span className="rounded-xl bg-[#25D366] px-4 py-2.5 text-base font-extrabold text-white">Ver fecha</span>
+                  <span className="rounded-xl bg-[#15803d] px-4 py-2.5 text-base font-extrabold text-white">Ver fecha</span>
                 </span>
               </div>
             </Link>
@@ -206,7 +206,7 @@ export function TarjetasPaquetes({ items }: { items: Circuito[] }) {
                 <span className="text-sm text-slate-500">
                   desde <strong className="block text-2xl text-[#0a1628]">{formatoUSD(precioCityland(o))}</strong>
                 </span>
-                <span className="rounded-xl bg-[#25D366] px-3 py-2 text-sm font-extrabold text-white">Ver paquete</span>
+                <span className="rounded-xl bg-[#15803d] px-3 py-2 text-sm font-extrabold text-white">Ver paquete</span>
               </span>
             </div>
           </Link>

@@ -161,7 +161,7 @@ export default function OfertaCyberWowPagina({ o }: { o: OfertaCyberWow }) {
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse flex min-h-[56px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-base font-extrabold text-white"
+                    className="btn-wa-pulse flex min-h-[56px] items-center justify-center gap-2 rounded-xl bg-[#15803d] px-5 text-base font-extrabold text-white"
                   >
                     <WhatsAppIcon size={22} />
                     Reserva hoy

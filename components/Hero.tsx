@@ -166,7 +166,7 @@ export default function Hero() {
                     href={waUrlEuropa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer shrink-0 shadow-sm"
+                    className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer shrink-0 shadow-sm"
                   >
                     <WhatsAppIcon size={16} />
                     <span>Cotizar Ahora</span>

@@ -88,7 +88,7 @@ export function HeroVenta(p: HeroVentaProps) {
               href={p.wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 text-base font-extrabold text-white shadow-lg shadow-emerald-500/30 hover:bg-[#20ba5a]"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#15803d] px-6 text-base font-extrabold text-white shadow-lg shadow-emerald-500/30 hover:bg-[#166534]"
             >
               <WhatsAppIcon size={20} />
               {p.boton}
@@ -130,7 +130,7 @@ export function HeroVenta(p: HeroVentaProps) {
               href={p.wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/30 hover:bg-[#20ba5a]"
+              className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#15803d] px-5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/30 hover:bg-[#166534]"
             >
               <WhatsAppIcon size={20} />
               {p.boton}
@@ -255,7 +255,7 @@ export function TarjetaPaqueteAncha({ c, refWeb, destacado }: { c: Circuito; ref
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-base font-extrabold text-white hover:bg-[#20ba5a]"
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#15803d] px-4 text-base font-extrabold text-white hover:bg-[#166534]"
             >
               <WhatsAppIcon size={16} />
               Cotizar
@@ -333,7 +333,7 @@ export function CtaFinal({ titulo, precio, wa, boton }: { titulo: string; precio
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-7 text-base font-extrabold text-white shadow-lg hover:bg-[#20ba5a]"
+          className="flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#15803d] px-7 text-base font-extrabold text-white shadow-lg hover:bg-[#166534]"
         >
           <WhatsAppIcon size={20} />
           {boton}

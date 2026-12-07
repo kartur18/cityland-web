@@ -131,7 +131,7 @@ export function PortadaHotel({
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-base font-extrabold text-white hover:bg-[#1ebe5b]"
+            className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#15803d] px-5 text-base font-extrabold text-white hover:bg-[#166534]"
           >
             <WhatsAppIcon className="h-5 w-5" />
             Cotizar por WhatsApp

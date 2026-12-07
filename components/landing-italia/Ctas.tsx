@@ -76,7 +76,7 @@ export function Cierre({ ruta, titulo, precio, texto, mensaje }: { ruta: string;
           {...EXTERNO}
           className="inline-flex min-h-[56px] items-center justify-center gap-3 rounded-2xl bg-white px-7 text-lg font-extrabold text-[#0a1628] hover:bg-emerald-50"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#15803d] text-white">
             <WhatsAppIcon size={18} />
           </span>
           {precio ? `Cotizar desde ${formatoUSD(precio)}` : "Escribir a una asesora"}
