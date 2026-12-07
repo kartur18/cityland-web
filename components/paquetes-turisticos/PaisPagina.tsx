@@ -20,7 +20,7 @@ export function metadataPais(x: PaisTuristico): Metadata {
   const ps = paquetesDePais(x.slug);
   const url = `${URL_BASE_SEO}${ruta(x)}`;
   const desde = precioPaquete(ps[0]);
-  const desc = `${ps.length} paquetes a ${x.nombre} con vuelo desde Lima, hotel con desayuno y traslados, desde ${formatoUSD(desde)} por persona. ${x.intro} Separa con un adelanto.`;
+  const desc = `${ps.length === 1 ? "Paquete" : `${ps.length} paquetes`} a ${x.nombre} con vuelo desde Lima, hotel con desayuno y traslados, desde ${formatoUSD(desde)} por persona. ${x.intro} Separa con un adelanto.`;
   return {
     title: tituloSeo(`Paquetes a ${x.nombre} con vuelo`, `desde ${formatoUSD(desde)}`),
     description: optimizarMetaDescriptionSEO(desc),
@@ -86,14 +86,14 @@ export default function PaisPagina({ pais: x }: { pais: PaisTuristico }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <Navbar />
-      <main id="main-content" className="bg-[#fffaf3] pt-24 sm:pt-28 pb-16">
+      <main id="main-content" className="bg-[#fffaf3] pt-6 sm:pt-8 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
           <div className="space-y-4">
             <Migas items={[{ nombre: "Inicio", href: "/" }, { nombre: "Paquetes turísticos", href: "/paquetes-turisticos" }, { nombre: x.nombre }]} />
             <PortadaTicket
               foto={ps[0].img}
               alt={`Paquetes turísticos a ${x.nombre}`}
-              sello={`${ps.length} paquetes turísticos`}
+              sello={ps.length === 1 ? "Paquete con vuelo desde Lima" : `${ps.length} paquetes con vuelo desde Lima`}
               titulo={`Paquetes turísticos a ${x.nombre}`}
               bajada={x.intro}
               etiquetaPrecio="Por persona, desde"
@@ -156,7 +156,7 @@ export default function PaisPagina({ pais: x }: { pais: PaisTuristico }) {
                     <span className="block p-4">
                       <strong className="block text-base text-[#10302e] group-hover:underline">{y.nombre}</strong>
                       <span className="text-sm text-slate-600">
-                        {y.total} paquetes · desde {formatoUSD(y.desde)}
+                        {y.total} {y.total === 1 ? "paquete" : "paquetes"} · desde {formatoUSD(y.desde)}
                       </span>
                     </span>
                   </Link>

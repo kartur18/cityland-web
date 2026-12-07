@@ -39,7 +39,7 @@ export default function EnlacePaquetesTuristicos({ ruta }: { ruta: string }) {
     >
       <span>
         <strong className="block text-xl text-[#10302e]">
-          {pais.total} paquetes turísticos más a {pais.nombre}
+          {pais.total === 1 ? "Otro paquete" : `${pais.total} paquetes más`} a {pais.nombre}
         </strong>
         <span className="text-base text-slate-600">
           Paquete completo con vuelo desde Lima, hotel con desayuno y traslados, desde <strong className="text-[#e4513f]">{formatoUSD(pais.desde)}</strong>.

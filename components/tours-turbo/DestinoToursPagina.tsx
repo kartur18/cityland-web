@@ -86,7 +86,7 @@ export default function DestinoToursPagina({ destino: d }: { destino: DestinoTou
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <Navbar />
-      <main id="main-content" className="bg-[#fffaf3] pt-24 sm:pt-28 pb-16">
+      <main id="main-content" className="bg-[#fffaf3] pt-6 sm:pt-8 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
           <div className="space-y-4">
             <Migas items={[{ nombre: "Inicio", href: "/" }, { nombre: "Tours y actividades", href: "/tours-y-actividades" }, { nombre: d.nombre }]} />

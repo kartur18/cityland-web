@@ -134,7 +134,7 @@ export default function SalidaPagina({ salida: s }: { salida: Salida }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <Navbar />
-      <main id="main-content" className="bg-slate-50/60 pt-24 sm:pt-28 pb-16">
+      <main id="main-content" className="bg-slate-50/60 pt-6 sm:pt-8 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="space-y-3">
             <Migas

@@ -166,7 +166,7 @@ export default function LandingEspanaPagina({ landing: l, hermanas = LANDINGS_ES
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(esquema(l, url)) }} />
       <Navbar />
-      <main id="main-content" className="bg-white pt-24 sm:pt-28 pb-16">
+      <main id="main-content" className="bg-white pt-6 sm:pt-8 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
           <div className="space-y-3">
             <Migas items={migasDe(l)} />

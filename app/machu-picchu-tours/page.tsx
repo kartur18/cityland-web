@@ -103,7 +103,7 @@ export default function MachuPicchuToursPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <Navbar />
-      <main id="main-content" lang="en" className="bg-white pt-24 sm:pt-28 pb-16">
+      <main id="main-content" lang="en" className="bg-white pt-6 sm:pt-8 pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
           <header className="grid gap-6 md:grid-cols-[1.2fr_1fr] items-center">
             <div className="space-y-4">

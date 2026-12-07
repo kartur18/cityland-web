@@ -77,9 +77,8 @@ export default function Portada({ migas, etiqueta, h1, intro, desde, detallePrec
               </li>
             </ul>
           </div>
-          <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-3xl bg-slate-300 shadow-[0_34px_60px_-32px_rgba(10,22,40,0.6)] md:order-2 md:aspect-auto md:h-[400px]">
+          <div className="relative order-1 aspect-[16/10] overflow-hidden rounded-3xl bg-slate-300 shadow-[0_34px_60px_-32px_rgba(10,22,40,0.6)] md:order-2 md:aspect-auto md:h-[400px]">
             <Image src={foto.src} alt={foto.alt} fill preload fetchPriority="high" sizes="(min-width: 768px) 50vw, 92vw" className="object-cover" />
-            <span className="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1.5 text-[13px] font-bold text-[#0a1628]">{foto.alt}</span>
           </div>
         </div>
       </div>

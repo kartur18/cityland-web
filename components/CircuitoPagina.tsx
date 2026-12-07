@@ -31,7 +31,12 @@ export function metadataCircuito(c: Circuito): Metadata {
   const corto =
     [base, `${c.nombre}${c.tipo === "vuelo" ? "" : " sin vuelo"}: ${c.dias} días`, `${c.nombre}: ${c.dias} días`].find((x) => x.length <= 62) ??
     `${c.nombre}: ${c.dias} días`;
-  const titulo = c.tipo === "vuelo" && corto.length < 38 ? `${corto} desde ${c.origen}` : corto;
+  // Con precio y «con vuelo» cuando entra: es lo que compara el cliente en Google (7-dic-2026).
+  const p = formatoUSD(precioCityland(c));
+  const conPrecio = [`${c.nombre}: ${c.dias} días con vuelo desde ${p}`, `${c.nombre} con vuelo desde ${p}`, `${c.nombre}: ${c.dias} días desde ${p}`, `${c.nombre} desde ${p}`].find(
+    (x) => x.length <= 62,
+  );
+  const titulo = conPrecio ?? (c.tipo === "vuelo" && corto.length < 38 ? `${corto} desde ${c.origen}` : corto);
   const descripcion = `${etiquetaArmado(c)} ${c.nombre}, ${c.dias} días y ${c.noches} noches por ${listaCorta(c.paises, 4)}: ${listaCorta(c.ciudades, 5)}. ${textoTipo(c)}. Desde ${formatoUSD(precioCityland(c))} por persona. Separa con un adelanto.`;
   return {
     title: tituloSeo(titulo),
@@ -115,7 +120,7 @@ export default function CircuitoPagina({ circuito: c }: { circuito: Circuito }) 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <Navbar />
-      <main id="main-content" className="bg-slate-50/60 pt-24 sm:pt-28 pb-16">
+      <main id="main-content" className="bg-slate-50/60 pt-6 sm:pt-8 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="space-y-3">
             <Migas
