@@ -167,6 +167,20 @@ const ETIQUETAS_SLUG: readonly (readonly [RegExp, string | ((m: RegExpMatchArray
   [/vip/, "VIP"],
   [/salida-desde-lima/, "salida de Lima"],
   [/oficial/, "programa oficial"],
+  // Último recurso: el mismo producto publicado como «oferta», «paquete» o «circuito» (dic-2026).
+  [/requisitos/, "requisitos"],
+  [/(?:^|-)precio/, "precios"],
+  [/^oferta/, "oferta"],
+  [/^paquete/, "paquete"],
+  [/^circuito/, "circuito"],
+  [/^estadia-hotel/, "solo estadía"],
+  [/^agencia/, "agencia"],
+  [/excursiones|tours-en-espanol/, "con excursiones"],
+  [/graduacion/, "graduación"],
+  [/maleta-23kg/, "con maleta"],
+  [/lujo|5-estrellas/, "5 estrellas"],
+  [/4-estrellas/, "4 estrellas"],
+  [/primer-viaje/, "primer viaje"],
 ];
 
 const sinTildes = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
