@@ -57,7 +57,7 @@ export async function generateMetadata({
   const title = tituloSeoUnico(
     `/destinos/${dest.slug}`,
     optimizarMetaTitleSEO(
-      `Paquete a ${dest.ciudad} (${dest.pais}) Desde ${precioDesde.toLocaleString("en-US")} | Cityland Travel`
+      `Paquete a ${dest.ciudad} (${dest.pais}) desde $${precioDesde.toLocaleString("en-US")} | Cityland Travel`
     )
   );
   const description = optimizarMetaDescriptionSEO(

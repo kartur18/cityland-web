@@ -103,7 +103,7 @@ export function HeroVenta(p: HeroVentaProps) {
         </div>
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
           <div className="relative aspect-[16/10] bg-slate-100">
-            <Image src={p.foto} alt={p.alt} fill priority sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
+            <Image src={p.foto} alt={p.alt} fill preload sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
             <span className="absolute right-3 top-3 rounded-full bg-rose-600 px-3 py-1 text-xs font-extrabold uppercase text-white">
               {p.precio === undefined ? "Cotización gratis" : "Cupos limitados"}
             </span>

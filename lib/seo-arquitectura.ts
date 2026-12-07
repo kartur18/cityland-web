@@ -157,7 +157,7 @@ export function detectarPilarPorTexto(texto: string): {
     t.includes("schengen")
   ) {
     return {
-      titulo: "Silo Principal: Paquetes Migratorios y Vuelos a Madrid y España",
+      titulo: "Paquetes Migratorios y Vuelos a Madrid y España",
       subtitulo: "Vuelo desde Lima (LIM) + retorno RF 24h + hotel verificable + seguro Schengen 30.000€",
       href: "/espana",
       regionClave: "espana",
@@ -188,7 +188,7 @@ export function detectarPilarPorTexto(texto: string): {
     t.includes("dubái")
   ) {
     return {
-      titulo: "Silo Principal: Circuitos por Italia, Europa y Turquía",
+      titulo: "Circuitos por Italia, Europa y Turquía",
       subtitulo: "Roma, Venecia, Florencia, Milán, París, Madrid y Estambul con guía en español",
       href: "/europa-turquia",
       regionClave: "italia-europa",
@@ -197,7 +197,7 @@ export function detectarPilarPorTexto(texto: string): {
 
   if (t.includes("crucero") || t.includes("msc") || t.includes("royal caribbean") || t.includes("norwegian")) {
     return {
-      titulo: "Silo Principal: Cruceros por el Caribe y Europa",
+      titulo: "Cruceros por el Caribe y Europa",
       subtitulo: "Salidas con y sin visa desde Panamá, Cartagena, Miami, Barcelona y Roma",
       href: "/cruceros",
       regionClave: "cruceros",
@@ -206,7 +206,7 @@ export function detectarPilarPorTexto(texto: string): {
 
   if (t.includes("visa") || t.includes("pasaporte") || t.includes("embajada") || t.includes("consular")) {
     return {
-      titulo: "Silo Principal: Asesoría de Visas y Pasaporte",
+      titulo: "Asesoría de Visas y Pasaporte",
       subtitulo: "Trámite para EE. UU. (B1/B2), Canadá, México, China, Reino Unido y Schengen",
       href: "/visas",
       regionClave: "visas",
@@ -215,7 +215,7 @@ export function detectarPilarPorTexto(texto: string): {
 
   if (t.includes("colegio") || t.includes("escolar") || t.includes("promocion") || t.includes("quincea") || t.includes("empresa") || t.includes("corporativ")) {
     return {
-      titulo: "Silo Principal: Viajes de Grupo, Colegios y Corporativos",
+      titulo: "Viajes de Grupo, Colegios y Corporativos",
       subtitulo: "Logística integral, bloqueos aéreos y atención personalizada con RUC 20614914239",
       href: "/colegios",
       regionClave: "grupos",
@@ -235,7 +235,7 @@ export function detectarPilarPorTexto(texto: string): {
     t.includes("huaraz")
   ) {
     return {
-      titulo: "Silo Principal: Paquetes por Cusco, Machu Picchu y Perú",
+      titulo: "Paquetes por Cusco, Machu Picchu y Perú",
       subtitulo: "Vuelos + hotel + trenes + ingresos garantizados por todo el Perú",
       href: "/cusco",
       regionClave: "peru",
@@ -243,7 +243,7 @@ export function detectarPilarPorTexto(texto: string): {
   }
 
   return {
-    titulo: "Silo Principal: Caribe Todo Incluido y Sudamérica",
+    titulo: "Caribe Todo Incluido y Sudamérica",
     subtitulo: "Punta Cana, Cancún, Riviera Maya, San Andrés, Cartagena, Aruba y Curazao",
     href: "/caribe",
     regionClave: "caribe",

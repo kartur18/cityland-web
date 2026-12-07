@@ -104,7 +104,7 @@ export function PortadaTicket({
             y de ancho completo, los dejaba fuera de lo que se ve sin bajar la pantalla. En escritorio se restaura
             el orden original (foto a la izquierda) con lg:order. */}
         <div className="relative order-2 aspect-[16/10] overflow-hidden rounded-[2rem] bg-orange-50 shadow-lg sm:aspect-[4/3] lg:order-1">
-          <Image src={foto} alt={alt} fill priority unoptimized={sinOptimizar} sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
+          <Image src={foto} alt={alt} fill preload unoptimized={sinOptimizar} sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
           {insignia && (
             <span className="absolute left-4 top-4 rounded-full bg-white px-4 py-1.5 text-sm font-extrabold text-[#0f5f5a] shadow">{insignia}</span>
           )}
