@@ -1,13 +1,12 @@
 import { AEROLINEAS, CIUDADES, DURACIONES, ESPECIALES, MESES, PERFILES, PROMOS } from "@/lib/lima-madrid/datos";
 import type { Aerolinea, Ciudad, Duracion, Especial, Mes, PaginaLM, Perfil, Promo } from "@/lib/lima-madrid/tipos";
 
-// Salida por tandas, igual que /vacaciones: ~500 páginas nuevas cada 2 semanas para no repetir las caídas de oct/nov.
-// Empieza una semana después que /vacaciones, así Google recibe ~500 páginas nuevas por semana entre las dos secciones.
-// Para FRENAR: poner TANDA_TOPE en la última tanda que debe quedar visible.
+// Gerencia pidió publicar las 3,000 de una vez (6-dic-2026): la fecha de inicio quedó 10 semanas atrás, así las 6 tandas ya están vigentes.
+// Para FRENAR si caen las apariciones en Google: TANDA_TOPE_LM = 1 deja solo las primeras 500 (las demás dan 404 y salen del sitemap).
 export const RAIZ_LM = "/lima-madrid";
 export const TOTAL_LM = 3000;
 export const TAMANO_TANDA_LM = 500;
-export const INICIO_TANDAS_LM = "2026-12-16";
+export const INICIO_TANDAS_LM = "2026-09-27";
 export const DIAS_ENTRE_TANDAS_LM = 14;
 export const TANDA_TOPE_LM: number | null = null;
 
