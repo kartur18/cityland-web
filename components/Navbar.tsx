@@ -209,7 +209,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-wa-pulse inline-flex items-center gap-1.5 bg-[#15803d] text-white px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer"
-                aria-label="WhatsApp"
+                aria-label="Cotizar por WhatsApp"
               >
                 <WhatsAppIcon size={14} />
                 <span>Cotizar</span>

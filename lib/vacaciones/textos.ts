@@ -87,7 +87,12 @@ export function descripcionDe(p: PaginaVacaciones): string {
   const n = nochesDe(p);
   const vuelo = p.ciudad ? `vuelo desde ${p.ciudad.nombre} (conexión en Lima)` : "vuelo desde Lima";
   const incluye = d.hoteles.some((h) => h.todoIncluido) ? `${vuelo}, hotel, traslados` : `${vuelo}, hotel con desayuno, traslados`;
-  return `${mayus(h1De(p))}: ${textoNoches(n)} con ${incluye} y asistencia. Desde ${formatoUSD(desdePagina(p))} por persona. Cotiza gratis por WhatsApp.`;
+  // El precio va adelante: Google corta cerca de 155 caracteres y no debe perderse.
+  const base = `${mayus(h1De(p))}: desde ${formatoUSD(desdePagina(p))} por persona, ${textoNoches(n)} con ${incluye}`;
+  const hotel = d.hoteles.some((h) => h.todoIncluido) ? "hotel" : "hotel con desayuno";
+  const corto = `${mayus(h1De(p))}: desde ${formatoUSD(desdePagina(p))} por persona, ${textoNoches(n)} con vuelo, ${hotel} y traslados.`;
+  const opciones = [`${base} y asistencia. Cotiza por WhatsApp.`, `${base.replace(/, traslados$/, " y traslados")}. Cotiza por WhatsApp.`, `${corto} Cotiza por WhatsApp.`, corto];
+  return opciones.find((x) => x.length <= 158) ?? opciones[opciones.length - 1];
 }
 
 // Entrada de 1-2 frases, armada con lo que de verdad cambia en cada página.

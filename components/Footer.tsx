@@ -120,9 +120,9 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
 
           {/* Destinos Internacionales */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
+            <h3 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
               Destinos Internacionales
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs">
               <Link href="/paquetes-migratorios" className="flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-bold transition-colors">
                 <FlagIcon pais="Europa" className="w-3.5 h-2.5 shrink-0" />
@@ -212,9 +212,9 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
 
           {/* Perú, Visas & Servicios */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
+            <h3 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
               Perú & Servicios
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs">
               <Link href="/ofertas" className="block text-slate-300 hover:text-white transition-colors">
                 Ofertas y Preventas con un adelanto
@@ -273,9 +273,9 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
 
           {/* Contáctanos */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
+            <h3 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
               Sede Central & Contacto
-            </h4>
+            </h3>
             <div className="space-y-3 mb-6 text-xs text-slate-300">
               {OFICINAS.map((o) => (
                 <div key={o.ruc} className="flex items-start gap-2.5">

@@ -9,7 +9,7 @@ import { precioHotel, type Consulta } from "@/lib/vacaciones/precios";
 import type { Destino, Hotel } from "@/lib/vacaciones/tipos";
 
 const Estrellas = ({ n }: { n: number }) => (
-  <span className="inline-flex" aria-label={`${n} estrellas`}>
+  <span className="inline-flex" role="img" aria-label={`${n} estrellas`}>
     {Array.from({ length: n }, (_, i) => (
       <Star key={i} aria-hidden="true" className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
     ))}
