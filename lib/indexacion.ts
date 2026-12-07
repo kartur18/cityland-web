@@ -6,6 +6,7 @@ import { VARIANTE_A_PRINCIPAL } from "@/lib/variantes-ofertas";
 import { PRUEBA_REAPERTURA } from "@/lib/prueba-reapertura";
 import { PAGINAS_RECUPERADAS } from "@/lib/paginas-recuperadas";
 import { esRutaVacLiberada } from "@/lib/vacaciones/paginas";
+import { esRutaLMLiberada } from "@/lib/lima-madrid/paginas";
 
 // Cada ciudad de España responde su propia búsqueda («pasajes Lima Tenerife»): ida desde Lima y vuelta a Lima.
 const RUTAS_ESPANA: ReadonlySet<string> = new Set(
@@ -52,6 +53,8 @@ export function esIndexable(ruta: string): boolean {
     ruta.startsWith("/seguros/") ||
     // Superlandings de vacaciones: solo las tandas ya liberadas (las futuras dan 404 hasta su fecha).
     (ruta.startsWith("/vacaciones/") && esRutaVacLiberada(ruta)) ||
+    // Superlandings Lima–Madrid: igual, solo las tandas liberadas.
+    (ruta.startsWith("/lima-madrid/") && esRutaLMLiberada(ruta)) ||
     ruta.startsWith("/visas/") ||
     ruta.startsWith("/ofertas/black-friday") ||
     PAGINAS_FUERTES.has(ruta) ||

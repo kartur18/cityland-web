@@ -29,6 +29,7 @@ import { LANDINGS_SEGUROS, rutaLandingSeguro } from "@/lib/seguros/landings";
 import { GUIAS_VISA, rutaGuiaVisa } from "@/lib/guias-visas-pais";
 import { LANDINGS_PRACTICO } from "@/lib/landings-espana-practico";
 import { fechaTandaVigente, paginasLiberadas, rutaVac } from "@/lib/vacaciones/paginas";
+import { fechaTandaVigenteLM, paginasLiberadasLM, rutaLM } from "@/lib/lima-madrid/paginas";
 import { LANDINGS_RUTAS_BARCELONA, LANDINGS_RUTAS_PERU } from "@/lib/landings-espana-rutas";
 
 // Fuente única de URLs indexables: cada URL vive en un solo sitemap hijo.
@@ -58,6 +59,8 @@ export const IDS_SITEMAP = [
   "visas",
   // Superlandings de vacaciones (6-dic-2026): salen por tandas de 500 cada 2 semanas (lib/vacaciones/paginas.ts).
   "vacaciones",
+  // Superlandings Lima–Madrid ida y vuelta (6-dic-2026): 3,000 por tandas de 500 cada 2 semanas (lib/lima-madrid/paginas.ts).
+  "lima-madrid",
 ] as const;
 
 export type IdSitemap = (typeof IDS_SITEMAP)[number];
@@ -240,6 +243,7 @@ const GRUPOS: Record<IdSitemap, () => string[]> = {
   seguros: () => LANDINGS_SEGUROS.map(rutaLandingSeguro),
   visas: () => GUIAS_VISA.map(rutaGuiaVisa),
   vacaciones: () => ["/vacaciones", "/vacaciones/todo-incluido", ...paginasLiberadas().map(rutaVac)],
+  "lima-madrid": () => paginasLiberadasLM().map(rutaLM),
 };
 
 // Se anuncian a Google solo las páginas indexables (ver lib/indexacion.ts); el sitemap y el meta robots usan la misma regla.
@@ -266,6 +270,7 @@ export function urlSitemap(id: IdSitemap): string {
 export function fechaSitemap(id: IdSitemap): string {
   // Vacaciones cambia cada vez que sale una tanda: su lastmod es la fecha de la última tanda publicada.
   if (id === "vacaciones") return fechaTandaVigente();
+  if (id === "lima-madrid") return fechaTandaVigenteLM();
   return (FECHAS_SITEMAP as Record<string, string | undefined>)[id] ?? FECHA_SITEMAP;
 }
 

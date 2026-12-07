@@ -18,6 +18,7 @@ export const GUIAS_ESPANA = [
   { href: "/paquetes-a-espana", texto: "Paquetes turísticos a España" },
   { href: "/retorno-gestionado-que-es", texto: "Qué es el retorno gestionado" },
   { href: "/pasaje-ida-y-vuelta-a-espana", texto: "Pasaje ida y vuelta" },
+  { href: "/lima-madrid", texto: "Ofertas Lima–Madrid ida y vuelta" },
   { href: "/pasaje-solo-ida-a-espana", texto: "Pasaje solo de ida" },
   { href: "/pasajes-de-espana-a-peru", texto: "De España a Perú" },
   { href: "/visa-de-trabajo-para-espana", texto: "Visa de trabajo" },

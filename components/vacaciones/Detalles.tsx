@@ -31,11 +31,11 @@ export function Resumen({ destino }: { destino: Destino }) {
   );
 }
 
-export function Preguntas({ preguntas }: { preguntas: { q: string; a: string }[] }) {
+export function Preguntas({ preguntas, titulo = "Preguntas frecuentes" }: { preguntas: { q: string; a: string }[]; titulo?: string }) {
   return (
     <section className="py-10">
       <div className={CONTENEDOR_VAC}>
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0a1628]">Preguntas frecuentes</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#0a1628]">{titulo}</h2>
         <div className="mt-4 max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
           {preguntas.map((p) => (
             <details key={p.q} className="group">
