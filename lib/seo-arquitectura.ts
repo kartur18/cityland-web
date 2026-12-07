@@ -378,7 +378,10 @@ function recortarEnPalabra(texto: string, max: number, minimo: number): string {
  * ni duplique la marca Cityland Travel.
  */
 export function optimizarMetaTitleSEO(tituloRaw: string): string {
-  const sinDobleUsd = textoPrecio(tituloRaw.replace(/\s+/g, " ").trim());
+  // «Desde $1100» → «desde $1,100»: mismo formato de precio en todos los títulos.
+  const sinDobleUsd = textoPrecio(tituloRaw.replace(/\s+/g, " ").trim())
+    .replace(/\$(\d{4,})(?![\d,])/g, (_, n: string) => `$${Number(n).toLocaleString("en-US")}`)
+    .replace(/ Desde \$/g, " desde $");
 
   if (sinDobleUsd.length <= 60) return sinDobleUsd;
 
