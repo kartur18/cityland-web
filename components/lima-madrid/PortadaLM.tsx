@@ -155,12 +155,12 @@ export default function PortadaLM(p: PropsPortadaLM) {
     return (
       <section className="relative isolate overflow-hidden bg-[#0a1628]">
         <Image src={p.foto.src} alt={p.foto.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-[#0a1628]/70" />
+        <div className="absolute inset-0 -z-10 bg-[#0a1628]/55" />
         <div className={`${CONTENEDOR_VAC} py-8 md:py-14`}>
           <div className="[&_a]:text-white/80 [&_nav]:text-white/70">
             <Migas items={p.migas} />
           </div>
-          <div className="mt-5 max-w-2xl">
+          <div className="mt-5 max-w-2xl rounded-3xl bg-[#0a1628]/45 p-5 backdrop-blur-[2px] md:p-7">
             <Texto p={p} claro />
           </div>
         </div>

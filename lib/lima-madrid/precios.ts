@@ -1,6 +1,10 @@
 import { MESES } from "@/lib/lima-madrid/datos";
 import type { Mes, PaginaLM } from "@/lib/lima-madrid/tipos";
 
+// Cuándo se calibraron los precios con las aerolíneas y hasta cuándo se anuncian (Google pide la vigencia de la oferta).
+export const PRECIOS_REVISADOS = "diciembre de 2026";
+export const VIGENCIA_PRECIOS = "2027-06-30";
+
 // Cifra «de vitrina»: termina en 9.
 export const redondearLM = (n: number) => Math.max(9, Math.round(n / 10) * 10 - 1);
 

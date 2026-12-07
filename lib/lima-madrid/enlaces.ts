@@ -86,3 +86,23 @@ export function gruposDe(p: PaginaLM): { titulo: string; enlaces: { href: string
   return grupos;
 }
 
+
+// Portada: las páginas de una sola parte, como tarjetas con precio.
+export function vitrinaDe(): { titulo: string; ofertas: Oferta[] }[] {
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  // En la vitrina basta el nombre corto: el título de la sección ya dice «Lima–Madrid ida y vuelta».
+  const corto = (x: PaginaLM) =>
+    x.mes ? cap(x.mes.nombre) : x.promo?.nombre ?? x.aerolinea?.nombre ?? x.especial?.nombre ?? x.perfil?.nombre ?? x.duracion?.nombre ?? `Desde ${x.ciudad!.nombre}`;
+  const de = (clase: string) =>
+    paginasLiberadasLM()
+      .filter((x) => x.clase === clase)
+      .map((x) => ({ ...oferta(x), titulo: corto(x), sello: x.ciudad ? "Vía Lima" : x.aerolinea ? (x.aerolinea.directo ? "Directo" : "Con escala") : "Ida y vuelta" }));
+  return [
+    { titulo: "Promociones Lima–Madrid", ofertas: de("promo") },
+    { titulo: "Pasajes Lima–Madrid por mes", ofertas: de("mes") },
+    { titulo: "Por aerolínea", ofertas: de("aerolinea") },
+    { titulo: "Fechas especiales", ofertas: de("especial") },
+    { titulo: "Según tu viaje", ofertas: [...de("perfil"), ...de("duracion")] },
+    { titulo: "Saliendo de provincia", ofertas: de("ciudad") },
+  ];
+}

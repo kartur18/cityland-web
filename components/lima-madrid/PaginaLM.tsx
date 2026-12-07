@@ -4,16 +4,16 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PortadaLM from "@/components/lima-madrid/PortadaLM";
 import CotizaRapido from "@/components/lima-madrid/CotizaRapido";
-import { FranjaLM, OtrasOfertas, PreciosPorMes } from "@/components/lima-madrid/BloquesLM";
+import { Confianza, FranjaLM, OtrasOfertas, PreciosPorMes, Vitrina } from "@/components/lima-madrid/BloquesLM";
 import { Cierre, Enlaces, Preguntas } from "@/components/vacaciones/Detalles";
 import { buildWaUrl, EMPRESA_NOMBRE } from "@/components/constantes";
 import { formatoUSD } from "@/lib/formato-precio";
 import { URL_BASE_SEO } from "@/lib/seo-arquitectura";
 import { safeJsonLd } from "@/lib/seguridad-http";
 import { ROBOTS_INDEXABLE } from "@/lib/indexacion";
-import { gruposDe, mesesDe, ofertasDe } from "@/lib/lima-madrid/enlaces";
+import { gruposDe, mesesDe, ofertasDe, vitrinaDe } from "@/lib/lima-madrid/enlaces";
 import { fotoLM } from "@/lib/lima-madrid/fotos";
-import { mesDe } from "@/lib/lima-madrid/precios";
+import { mesDe, PRECIOS_REVISADOS, VIGENCIA_PRECIOS } from "@/lib/lima-madrid/precios";
 import { RAIZ_LM, rutaLM } from "@/lib/lima-madrid/paginas";
 import { chipsLM, descripcionLM, desdeLM, estiloLM, etiquetaLM, frasesLM, h1LM, origenDe, preguntasLM, tituloLM, urgenciaLM } from "@/lib/lima-madrid/textos";
 import type { PaginaLM } from "@/lib/lima-madrid/tipos";
@@ -25,7 +25,8 @@ export function metadataLM(p: PaginaLM): Metadata {
     description: descripcionLM(p),
     alternates: { canonical: url },
     robots: ROBOTS_INDEXABLE,
-    openGraph: { type: "website", url, title: h1LM(p), description: descripcionLM(p), siteName: EMPRESA_NOMBRE, locale: "es_PE", images: [fotoLM(p).src] },
+    openGraph: { type: "website", url, title: h1LM(p), description: descripcionLM(p), siteName: EMPRESA_NOMBRE, locale: "es_PE", images: [{ url: fotoLM(p).src, width: 1600, height: 1067, alt: fotoLM(p).alt }] },
+    twitter: { card: "summary_large_image", title: tituloLM(p), description: descripcionLM(p), images: [fotoLM(p).src] },
   };
 }
 
@@ -65,6 +66,7 @@ export default function PaginaLMVista({ p }: { p: PaginaLM }) {
           "@type": "Offer",
           price: desde,
           priceCurrency: "USD",
+          priceValidUntil: VIGENCIA_PRECIOS,
           availability: "https://schema.org/InStock",
           url: `${URL_BASE_SEO}${ruta}`,
           seller: { "@type": "TravelAgency", name: EMPRESA_NOMBRE },
@@ -100,11 +102,13 @@ export default function PaginaLMVista({ p }: { p: PaginaLM }) {
           mes={p.especial?.nombre ?? mes?.nombre}
           temporada={mes ? `Temporada ${mes.temporada}` : undefined}
         />
+        <Confianza />
         <CotizaRapido producto={producto} mesInicial={mes?.nombre} ruta={ruta} />
-        <PreciosPorMes meses={mesesDe(p)} titulo={`¿Cuándo te conviene viajar${p.ciudad ? ` desde ${p.ciudad.nombre}` : ""}?`} />
+        {!p.variante && <Vitrina grupos={vitrinaDe()} />}
+        <PreciosPorMes meses={mesesDe(p)} revisado={PRECIOS_REVISADOS} titulo={`Precio del pasaje ${origenDe(p)}–Madrid ida y vuelta por mes`} />
         <FranjaLM incluye={incluyeDe(p)} />
-        <OtrasOfertas ofertas={ofertasDe(p)} />
-        <Preguntas preguntas={preguntas} />
+        {p.variante && <OtrasOfertas ofertas={ofertasDe(p)} />}
+        <Preguntas preguntas={preguntas} titulo={`Preguntas sobre pasajes ${origenDe(p)} Madrid ida y vuelta`} />
         <Cierre titulo="Tu pasaje a Madrid, sin complicaciones" texto={`${h1.replace("Pasajes ", "")} desde ${formatoUSD(desde)} por persona. Te respondemos por WhatsApp con opciones y precio final.`} wa={wa} />
         <Enlaces grupos={gruposDe(p)} />
       </main>
