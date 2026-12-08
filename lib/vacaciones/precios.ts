@@ -1,7 +1,7 @@
 import type { Ciudad, Destino, Estrellas, Hotel, Temporada } from "@/lib/vacaciones/tipos";
 
 // Recargo por temporada sobre la tarifa de temporada baja (vuelo + hotel suben juntos).
-const FACTOR: Record<Temporada, number> = { baja: 1, media: 1.1, alta: 1.22 };
+export const FACTOR: Record<Temporada, number> = { baja: 1, media: 1.1, alta: 1.22 };
 
 // Cifra «de vitrina»: termina en 9 y nunca baja de lo calculado en más de $10.
 export const redondear = (n: number) => Math.max(9, Math.round(n / 10) * 10 - 1);
