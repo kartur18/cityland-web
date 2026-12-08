@@ -20,13 +20,13 @@ export const MESES: Mes[] = [
 ];
 
 export const AEROLINEAS: Aerolinea[] = [
-  { slug: "iberia", nombre: "Iberia", directo: true, ruta: "vuelo directo de unas 12 horas", extra: 60, nota: "Aerolínea de bandera de España: llegas a la Terminal 4 de Barajas." },
-  { slug: "air-europa", nombre: "Air Europa", directo: true, ruta: "vuelo directo de unas 12 horas", extra: 0, nota: "Vuelo directo a Barajas, con conexiones a otras ciudades de España en el mismo boleto." },
-  { slug: "latam", nombre: "LATAM", directo: true, ruta: "vuelo directo de unas 12 horas", extra: 60, nota: "Sale del Jorge Chávez y llega directo a Madrid; también tiene fechas con conexión." },
+  { slug: "iberia", nombre: "Iberia", directo: true, ruta: "vuelo directo de unas 12 horas", extra: 60, nota: "Aerolínea de bandera de España: llegas a la Terminal 4 de Barajas.", millas: "Sumas Avios en Iberia Club, de la alianza oneworld." },
+  { slug: "air-europa", nombre: "Air Europa", directo: true, ruta: "vuelo directo de unas 12 horas", extra: 0, nota: "Vuelo directo a Barajas, con conexiones a otras ciudades de España en el mismo boleto.", millas: "Sumas millas en SUMA, su programa de viajero frecuente, de la alianza SkyTeam." },
+  { slug: "latam", nombre: "LATAM", directo: true, ruta: "vuelo directo de unas 12 horas", extra: 60, nota: "Sale del Jorge Chávez y llega directo a Madrid; también tiene fechas con conexión.", millas: "Sumas millas en LATAM Pass, que también usas en vuelos dentro del Perú." },
   { slug: "plus-ultra", nombre: "Plus Ultra", directo: true, ruta: "vuelo directo de unas 12 horas", extra: 0, nota: "Aerolínea española con vuelo directo y tarifas que suelen estar entre las más bajas." },
-  { slug: "avianca", nombre: "Avianca", directo: false, ruta: "con escala en Bogotá", extra: 0, nota: "Conecta en Bogotá: suele tener de las tarifas más bajas del mercado." },
-  { slug: "klm", nombre: "KLM", directo: false, ruta: "con escala en Ámsterdam", extra: 130, nota: "Conecta en Ámsterdam: sirve si quieres conocer Holanda a la ida o a la vuelta." },
-  { slug: "air-france", nombre: "Air France", directo: false, ruta: "con escala en París", extra: 190, nota: "Conecta en París-Charles de Gaulle con vuelos frecuentes a Madrid." },
+  { slug: "avianca", nombre: "Avianca", directo: false, ruta: "con escala en Bogotá", extra: 0, nota: "Conecta en Bogotá: suele tener de las tarifas más bajas del mercado.", millas: "Sumas millas en LifeMiles, de la alianza Star Alliance." },
+  { slug: "klm", nombre: "KLM", directo: false, ruta: "con escala en Ámsterdam", extra: 130, nota: "Conecta en Ámsterdam: sirve si quieres conocer Holanda a la ida o a la vuelta.", millas: "Sumas millas en Flying Blue, de la alianza SkyTeam, el mismo programa de Air France." },
+  { slug: "air-france", nombre: "Air France", directo: false, ruta: "con escala en París", extra: 190, nota: "Conecta en París-Charles de Gaulle con vuelos frecuentes a Madrid.", millas: "Sumas millas en Flying Blue, de la alianza SkyTeam, el mismo programa de KLM." },
 ];
 
 // Peruanos entran sin visa hasta 90 días: ninguna duración pasa de 3 meses.

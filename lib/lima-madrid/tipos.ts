@@ -23,6 +23,8 @@ export interface Aerolinea {
   // Lo que suma sobre la tarifa más baja del mes, según lo publicado por cada aerolínea (6-dic-2026).
   extra: number;
   nota: string;
+  // Programa de millas y alianza: dato público de cada aerolínea.
+  millas?: string;
 }
 
 export interface Duracion {

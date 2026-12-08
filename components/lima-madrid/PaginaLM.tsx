@@ -90,7 +90,7 @@ export default function PaginaLMVista({ p }: { p: PaginaLM }) {
           migas={migas}
           sello={etiquetaLM(p)}
           h1={h1}
-          intro={frases.slice(0, 2).join(" ")}
+          intro={frases.join(" ")}
           desde={desde}
           chips={chipsLM(p)}
           urgencia={urgenciaLM(p)}

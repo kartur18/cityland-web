@@ -62,7 +62,7 @@ export function frasesLM(p: PaginaLM): string[] {
     const pr = provinciaDe(p.ciudad.slug);
     f.push(pr ? `Sales del ${pr.aeropuerto} (${pr.codigo}) con un ${p.ciudad.conexion} y conectas con Madrid en el mismo boleto: el tramo nacional ya va en el precio.${p.clase.split("-").length < 3 ? ` ${pr.consejo.d}` : ""}` : `Sales de ${p.ciudad.nombre} con un ${p.ciudad.conexion} y conectas con Madrid en el mismo boleto: el tramo nacional ya va en el precio.`);
   }
-  if (p.aerolinea) f.push(`${p.aerolinea.nombre}: ${p.aerolinea.ruta}. ${p.aerolinea.nota}`);
+  if (p.aerolinea) f.push(`${p.aerolinea.nombre}: ${p.aerolinea.ruta}. ${p.aerolinea.nota}${p.aerolinea.millas ? ` ${p.aerolinea.millas}` : ""}`);
   if (p.promo) f.push(p.promo.gancho);
   if (p.perfil) f.push(p.perfil.consejo);
   if (p.duracion) f.push(p.duracion.consejo);
@@ -86,6 +86,26 @@ const mesesMasBaratos = () => {
   const min = Math.min(...MESES.map((m) => m.desde));
   return MESES.filter((m) => m.desde === min).map((m) => m.nombre);
 };
+
+// Cómo se llega al «desde»: la tarifa del mes más lo que suma cada parte. Solo si la suma da la cifra exacta.
+export function desgloseLM(p: PaginaLM): string {
+  const mes = mesDe(p);
+  const base = mes ? mes.desde : Math.min(...MESES.map((m) => m.desde));
+  const partes: [string, number][] = [
+    [p.especial ? `viajar ${p.especial.en}` : "", p.especial?.extra ?? 0],
+    [p.ciudad ? `el tramo ${p.ciudad.nombre}–Lima` : "", p.ciudad?.recargo ?? 0],
+    [p.aerolinea ? `volar con ${p.aerolinea.nombre}` : "", p.aerolinea?.extra ?? 0],
+    [p.promo ? `la tarifa «${p.promo.nombre}»` : "", p.promo?.extra ?? 0],
+    [p.duracion ? `un regreso a ${p.duracion.nombre}` : "", p.duracion?.extra ?? 0],
+  ];
+  const suman = partes.filter(([t, n]) => t && n > 0);
+  const total = base + suman.reduce((a, [, n]) => a + n, 0);
+  if (!suman.length || total !== desdeLM(p)) return "";
+  const lista = suman.map(([t, n]) => `${t} suma ${formatoUSD(n)}`);
+  const y = lista.length > 1 ? `${lista.slice(0, -1).join(", ")} y ${lista[lista.length - 1]}` : lista[0];
+  const sinExtra = partes.filter(([t, n]) => t && n === 0).map(([t]) => t);
+  return ` Se arma así: Lima–Madrid ${mes ? `en ${mes.nombre}` : "en el mes más barato"} parte de ${formatoUSD(base)}; ${y}.${sinExtra.length ? ` ${mayus(sinExtra.join(" y "))} no cambia el precio.` : ""}`;
+}
 
 // Preguntas propias de cada parte de la combinación, en orden de importancia.
 function preguntasPropias(p: PaginaLM): { q: string; a: string }[] {
@@ -115,7 +135,7 @@ export function preguntasLM(p: PaginaLM): { q: string; a: string }[] {
   return [
     {
       q: `¿Cuánto cuesta el pasaje ${origenDe(p)} Madrid ida y vuelta${p.mes ? ` en ${p.mes.nombre}` : ""}?`,
-      a: `Desde ${formatoUSD(desdeLM(p))} por persona en clase económica. Es una tarifa referencial: el precio final depende de la fecha, la aerolínea y los asientos del día; te lo confirmamos por escrito antes de que pagues.`,
+      a: `Desde ${formatoUSD(desdeLM(p))} por persona en clase económica.${desgloseLM(p)} Es una tarifa referencial: el precio final depende de la fecha, la aerolínea y los asientos del día; te lo confirmamos por escrito antes de que pagues.`,
     },
     propias[0],
     segunda,
