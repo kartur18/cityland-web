@@ -1,17 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { robotsSegunRuta } from "@/lib/indexacion";
-import Link from "next/link";
 import AirlineLandingTemplate, {
   ConfiguracionLandingAerolinea,
 } from "@/components/AirlineLandingTemplate";
 import ModuloSeguridadYCalculadoraEuropa from "@/components/ModuloSeguridadYCalculadoraEuropa";
-import { SeoSiloFooter } from "@/components/SeoSiloFooter";
 import GuiaRapidaLanding from "@/components/GuiaRapidaLanding";
 import GuiaRequisitosPagina from "@/components/GuiaRequisitosPagina";
 import { GUIAS_REQUISITOS } from "@/lib/guias-requisitos";
 import { guiaViaje } from "@/lib/contenido-guia";
-import { formatoUSD, textoPrecio } from "@/lib/formato-precio";
+import { textoPrecio } from "@/lib/formato-precio";
 import {
   VIAJES_ESPECIALIZADOS_SEO,
   buscarViajeEspecializado,
@@ -129,20 +127,6 @@ export default async function ViajeEspecializadoPage({ params }: Props) {
   const inc1 = item.incluye[1] || "Asesoría personalizada en oficina Los Olivos y WhatsApp";
   const inc2 = item.incluye[2] || "Boleta o Factura Electrónica SUNAT (RUC 20614914239)";
   const inc3 = item.incluye[3] || "Soporte 24/7 antes y durante tu viaje";
-
-  const listaCat = VIAJES_ESPECIALIZADOS_SEO.filter(
-    (v) => v.categoria === item.categoria
-  );
-  const idxCat = listaCat.findIndex((v) => v.slug === item.slug);
-  const SALTOS_VIAJES = [1, 2, 3, 4, 6, 10, 16, 28, 45, 65, 90, 120];
-  const vistosViajes = new Set<string>([item.slug]);
-  const relacionados = SALTOS_VIAJES.map(
-    (salto) => listaCat[(Math.max(0, idxCat) + salto) % Math.max(1, listaCat.length)]
-  ).filter((v) => {
-    if (!v || vistosViajes.has(v.slug)) return false;
-    vistosViajes.add(v.slug);
-    return true;
-  });
 
   const precioGrupo = Math.max(25, Math.round(item.precioDesdeUSD * 0.94));
 
@@ -385,29 +369,7 @@ export default async function ViajeEspecializadoPage({ params }: Props) {
 
         <GuiaRapidaLanding guia={guia} />
 
-        <section className="py-10 bg-white border-t border-slate-200/80">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
-              Otras Promociones y Servicios Relacionados
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {relacionados.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={`/viajes/${rel.slug}`}
-                  className="text-xs font-semibold text-slate-700 hover:text-red-600 bg-slate-50 hover:bg-red-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition-colors"
-                >
-                  {rel.titulo} (desde {formatoUSD(rel.precioDesdeUSD)})
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        <SeoSiloFooter
-          enlaces={enlacesCruzados}
-          tituloContexto={item.destinoOPais}
-        />
       </AirlineLandingTemplate>
     </>
   );

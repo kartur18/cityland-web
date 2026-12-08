@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { EnlaceContextual, FaqUnica } from "@/lib/contenido-unico";
 import { textoPrecio } from "@/lib/formato-precio";
 
@@ -60,25 +59,7 @@ export default function GuiaRapidaLanding({ guia }: { guia: GuiaRapida }) {
             ))}
           </div>
         )}
-
-        {guia.enlaces.length > 0 && (
-          <div className="mt-6">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">
-              {guia.tituloEnlaces}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {guia.enlaces.map((e) => (
-                <Link
-                  key={e.href}
-                  href={e.href}
-                  className="text-xs font-semibold text-slate-700 hover:text-red-600 bg-slate-50 hover:bg-red-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition-colors"
-                >
-                  {e.titulo}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+      
       </div>
     </section>
   );

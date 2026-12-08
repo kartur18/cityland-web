@@ -28,23 +28,20 @@ const RAZONES: readonly { titulo: string; texto: string }[] = [
   },
 ];
 
+const RAZONES_CLAVE = [RAZONES[0], RAZONES[1], RAZONES[5]];
+
 export default function PorQueCityland({ destino }: { destino: string }) {
   return (
-    <section className="bg-slate-50 py-12 sm:py-16 border-t border-slate-200">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-        <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a1628]">
-            ¿Por qué comprar tu viaje a {destino} con Cityland y no solo por internet?
-          </h2>
-          <p className="text-[15px] sm:text-base text-slate-600">
-            Por internet compras solo. Con nosotros tienes a alguien que te acompaña antes, durante y después de la compra.
-          </p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {RAZONES.map((r) => (
-            <li key={r.titulo} className="rounded-2xl bg-white border border-slate-200 p-5 space-y-1.5">
+    <section className="bg-slate-50 py-8 sm:py-10 border-t border-slate-200">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-4">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0a1628]">
+          Por qué comprar tu viaje a {destino} con Cityland
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {RAZONES_CLAVE.map((r) => (
+            <li key={r.titulo} className="rounded-2xl bg-white border border-slate-200 p-4 space-y-1">
               <h3 className="font-extrabold text-[#0a1628]">{r.titulo}</h3>
-              <p className="text-[15px] text-slate-600 leading-relaxed">{r.texto}</p>
+              <p className="text-sm text-slate-600 leading-relaxed">{r.texto}</p>
             </li>
           ))}
         </ul>

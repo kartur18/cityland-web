@@ -22,12 +22,10 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import FlagIcon from "@/components/icons/FlagIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { SeoSiloFooter } from "@/components/SeoSiloFooter";
 import ModuloSeguridadYCalculadoraEuropa from "@/components/ModuloSeguridadYCalculadoraEuropa";
 import NotaPrecio from "@/components/NotaPrecio";
 import { formatoUSD, textoPrecio } from "@/lib/formato-precio";
 import {
-  obtenerEnlacesCruzadosSEO,
   optimizarMetaTitleSEO,
   optimizarMetaDescriptionSEO,
 } from "@/lib/seo-arquitectura";
@@ -756,11 +754,6 @@ export default async function DestinoPage({
       <PorQueCityland destino={dest.ciudad} />
 
       {guia && <BloqueGuiaServicio guia={guia} />}
-
-      <SeoSiloFooter
-        enlaces={obtenerEnlacesCruzadosSEO(`${dest.ciudad} ${dest.pais}`, dest.slug)}
-        tituloContexto={`${dest.ciudad} (${dest.pais})`}
-      />
 
       <Footer />
       <WhatsAppFloat />
