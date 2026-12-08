@@ -1,6 +1,8 @@
 import { MESES_VAC, textoNoches } from "@/lib/vacaciones/comun";
-import { desdeDestino, precioHotel } from "@/lib/vacaciones/precios";
+import { desdeDestino, FACTOR, precioHotel } from "@/lib/vacaciones/precios";
 import { formatoUSD } from "@/lib/formato-precio";
+import { PROVINCIAS } from "@/lib/landings-espana-provincias";
+import { CIUDADES as CIUDADES_LM } from "@/lib/lima-madrid/datos";
 import type { Destino, Hotel, PaginaVacaciones, Temporada } from "@/lib/vacaciones/tipos";
 
 const mayus = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -95,7 +97,9 @@ export function descripcionDe(p: PaginaVacaciones): string {
   return opciones.find((x) => x.length <= 158) ?? opciones[opciones.length - 1];
 }
 
-// Entrada de 1-2 frases, armada con lo que de verdad cambia en cada página.
+const lista = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}` : xs[0] ?? "");
+
+// Entrada armada con todo lo que cambia en cada página (hotel, mes, estrellas, noches, perfil, ciudad).
 export function introDe(p: PaginaVacaciones): string {
   const d = p.destino;
   const partes: string[] = [];
@@ -105,25 +109,68 @@ export function introDe(p: PaginaVacaciones): string {
     const m = d.meses[p.mes - 1];
     partes.push(`En ${nombreMes(p.mes)}, ${d.nombre} tiene ${m.temp}. ${m.nota}`);
   }
+  if (p.estrellas) partes.push(`Hoteles de ${p.estrellas} estrellas en ${d.nombre}: ${hotelesDe(p).map((h) => (h.nombre.includes(h.zona) ? h.nombre : `${h.nombre} en ${h.zona}`)).join("; ")}.`);
+  if (p.noches) {
+    // Lo que alcanza a conocerse según los días: una salida por cada noche después de la segunda.
+    const k = Math.max(1, Math.min(d.imperdibles.length, p.noches - 2));
+    const si = d.imperdibles.slice(0, k).map((x) => x.nombre), no = d.imperdibles.slice(k).map((x) => x.nombre);
+    partes.push(`En ${textoNoches(p.noches)} te da tiempo para ${lista(si)}${no.length ? `; ${lista(no)} ${no.length > 1 ? "quedan" : "queda"} para un viaje más largo` : ", y te quedan días libres para descansar"}.`);
+  }
   if (p.perfil) partes.push(p.perfil.consejo);
-  if (p.ciudad) partes.push(`Sales de ${p.ciudad.nombre}, conectas en Lima el mismo día y sigues a ${d.nombre}; el tramo nacional ya va en el precio.`);
+  if (p.ciudad) {
+    // Aeropuerto y tiempo de vuelo a Lima: los mismos datos verificados de /espana y /lima-madrid.
+    const prov = PROVINCIAS.find((x) => x.slug === p.ciudad!.slug);
+    const lm = CIUDADES_LM.find((x) => x.slug === p.ciudad!.slug);
+    const sale = prov ? `Sales del ${prov.aeropuerto} (${prov.codigo}) de ${p.ciudad.nombre}` : `Sales de ${p.ciudad.nombre}`;
+    partes.push(`${sale}${lm ? `, con un ${lm.conexion},` : ","} conectas el mismo día y sigues a ${d.nombre}; el tramo nacional ya va en el precio.`);
+  }
   if (!partes.length) partes.push(d.resumen);
-  return partes[0];
+  return partes.join(" ");
+}
+
+// Cómo sale el «desde»: el hotel más barato de la página, sus noches, la temporada y el tramo nacional.
+export function desgloseVac(p: PaginaVacaciones): string {
+  const d = p.destino;
+  const n = nochesDe(p);
+  const c = { noches: n, mes: p.mes, temporada: p.especial?.temporada, ciudad: p.ciudad };
+  const h = p.hotel ?? hotelesDe(p).reduce((a, b) => (precioHotel(b, d, c) < precioHotel(a, d, c) ? b : a));
+  const temporada = temporadaDe(p) ?? "baja";
+  const partes = [`${p.hotel ? "el hotel parte" : `sale del ${h.nombre}, que parte`} de ${formatoUSD(h.precio4n)} con 4 noches en temporada baja`];
+  const dif = n - 4;
+  if (dif) partes.push(`${dif > 0 ? `${dif === 1 ? "la noche extra suma" : `las ${dif} noches extra suman`}` : "una noche menos resta"} ${formatoUSD(Math.abs(dif) * h.noche)}`);
+  const cuando = p.especial ? p.especial.nombre : p.mes ? nombreMes(p.mes) : "";
+  if (temporada !== "baja") partes.push(`${cuando} es temporada ${temporada} y sube ${Math.round((FACTOR[temporada] - 1) * 100)} %`);
+  else if (cuando) partes.push(`${cuando} es temporada baja, sin recargo`);
+  if (p.ciudad) partes.push(`el tramo ${p.ciudad.nombre}–Lima ida y vuelta suma ${formatoUSD(p.ciudad.recargo)}`);
+  // En la página de un hotel sin ajustes, el desglose solo repetiría el precio.
+  return p.hotel && partes.length === 1 ? "" : ` Se arma así: ${lista(partes)}.`;
+}
+
+// «Qué incluye» con lo de esta página: ciudad de salida, noches y régimen de los hoteles que se muestran.
+function incluyeDe(p: PaginaVacaciones): string[] {
+  const n = nochesDe(p);
+  const hoteles = p.hotel ? [p.hotel] : hotelesDe(p).slice(0, 3);
+  const regimen = hoteles.every((h) => h.todoIncluido) ? "todo incluido" : hoteles.some((h) => h.todoIncluido) ? "con desayuno o todo incluido, según el hotel" : "con desayuno";
+  return p.destino.incluye.map((x) => {
+    if (x === "Vuelo ida y vuelta desde Lima" && p.ciudad) return `Vuelo ida y vuelta desde ${p.ciudad.nombre} (con conexión en Lima)`;
+    if (!x.startsWith("Hotel")) return x;
+    return `${n} noches en ${p.hotel ? p.hotel.nombre : "hotel"} (${regimen})`;
+  });
 }
 
 export function preguntasDe(p: PaginaVacaciones): { q: string; a: string }[] {
   const d = p.destino;
   const n = nochesDe(p);
   const desde = formatoUSD(desdePagina(p));
-  const lista = [
+  const preguntas = [
     {
       q: `¿Cuánto cuesta un paquete a ${d.nombre}${p.mes ? ` en ${nombreMes(p.mes)}` : ""}?`,
-      a: `Desde ${desde} por persona en habitación doble, ${textoNoches(n)} con vuelo${p.ciudad ? ` desde ${p.ciudad.nombre}` : " desde Lima"}. El precio final depende de la fecha, el hotel y la tarifa aérea del día; te lo confirmamos antes de que pagues.`,
+      a: `Desde ${desde} por persona en habitación doble, ${textoNoches(n)} con vuelo${p.ciudad ? ` desde ${p.ciudad.nombre}` : " desde Lima"}. El precio final depende de la fecha, el hotel y la tarifa aérea del día; te lo confirmamos antes de que pagues.${desgloseVac(p)}`,
     },
-    { q: `¿Qué incluye el paquete?`, a: `${d.incluye.join(", ")}. No incluye: ${d.noIncluye.join(", ").toLowerCase()}.` },
+    { q: `¿Qué incluye el paquete?`, a: `${lista(incluyeDe(p).map((x, i) => (i ? x.charAt(0).toLowerCase() + x.slice(1) : x)))}. No incluye: ${lista(d.noIncluye).toLowerCase()}.` },
     { q: `¿Qué necesito para viajar a ${d.nombre} desde el Perú?`, a: d.requisitos.join(" ") },
     { q: `¿Cuántas horas de vuelo son?`, a: `${d.vuelo.horas}, ${d.vuelo.ruta}. Vuelan ${d.vuelo.aerolineas.join(", ")}.` },
     { q: "¿Cómo separo mi viaje?", a: "Cotizas por WhatsApp, eliges hotel y fechas, y separas con un adelanto. El saldo lo pagas antes del viaje; te damos todo por escrito." },
   ];
-  return lista;
+  return preguntas;
 }
