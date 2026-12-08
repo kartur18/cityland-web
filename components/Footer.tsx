@@ -5,9 +5,6 @@ import CotizadorWhatsApp from "@/components/CotizadorWhatsApp";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import PhoneIcon from "@/components/icons/PhoneIcon";
 import FlagIcon from "@/components/icons/FlagIcon";
-import EnlacesPie from "@/components/EnlacesPie";
-import { formatoUSD } from "@/lib/formato-precio";
-import { tarifasMigratorio } from "@/lib/precios-migratorio";
 
 function LibroIcon() {
   return (
@@ -22,7 +19,7 @@ function LibroIcon() {
 export default function Footer({ sinCotizador = false }: { sinCotizador?: boolean } = {}) {
   return (
     <footer className="bg-[#0a1628] text-white/70 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-12">
         {/* Último empujón antes del pie: el cotizador aparece en todas las páginas, salvo las que traen el suyo */}
         {!sinCotizador && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-12 pb-12 border-b border-slate-800">
@@ -40,7 +37,7 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-8 sm:mb-12">
           
           {/* Brand & Legal Info */}
           <div className="lg:col-span-4">
@@ -68,20 +65,6 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
               <Link href="/canales-oficiales" className="inline-block text-emerald-300 hover:text-emerald-200 font-semibold">
                 Verifica nuestros canales oficiales
               </Link>
-            </div>
-
-            {/* Medios de pago */}
-            <div className="mb-6">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">
-                Medios de pago aceptados
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {["BCP", "BBVA", "Interbank", "Yape", "Plin", "Visa", "Mastercard", "Efectivo"].map((p) => (
-                  <span key={p} className="bg-white/10 px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-200">
-                    {p}
-                  </span>
-                ))}
-              </div>
             </div>
 
             {/* Redes Sociales Oficiales (SEO Entity Graph rel="me") */}
@@ -123,91 +106,18 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
             <h3 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
               Destinos Internacionales
             </h3>
-            <div className="space-y-2.5 text-xs">
-              <Link href="/paquetes-migratorios" className="flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-bold transition-colors">
+            <div className="space-y-1 text-xs">
+              <Link href="/paquetes-migratorios" className="flex min-h-9 items-center gap-1.5 text-amber-300 hover:text-amber-200 font-bold transition-colors">
                 <FlagIcon pais="Europa" className="w-3.5 h-2.5 shrink-0" />
-                <span>Paquetes Migratorios (Solo ida desde $799)</span>
+                <span>Paquetes migratorios (solo ida desde $799)</span>
               </Link>
-              <Link href="/directorio#buscador" className="block text-slate-200 hover:text-white font-semibold transition-colors">
-                🔍 Buscador de paquetes y destinos
-              </Link>
-              <Link href="/guia-europa" className="inline-flex items-center gap-1.5 text-sky-300 hover:text-white font-bold transition-colors">
-                <FlagIcon pais="Europa" className="w-3.5 h-2.5" />
-                <span>Guía Europa 2026 (BOE 122€ & Verificador PNR)</span>
-              </Link>
-              <Link href="/paquetes-a-espana" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes turísticos a España (Barcelona, Andalucía, Islas)
-              </Link>
-              <Link href="/pasajes-a-espana" className="block text-slate-300 hover:text-white transition-colors">
-                Pasajes a España ida y vuelta (Madrid y Barcelona)
-              </Link>
-              <Link href="/pasaje-solo-ida-a-espana" className="block text-slate-300 hover:text-white transition-colors">
-                Pasaje solo ida a España
-              </Link>
-              <Link href="/pasajes-a-barcelona" className="block text-slate-300 hover:text-white transition-colors">
-                Pasajes a Barcelona desde Lima
-              </Link>
-              <Link href="/espana" className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
-                <FlagIcon pais="España" className="w-3.5 h-2.5" />
-                <span>Paquete Migratorio España (Solo ida desde $799)</span>
-              </Link>
-              <Link href="/italia" className="flex items-center gap-1.5 text-emerald-300 hover:text-white font-semibold transition-colors">
-                <FlagIcon pais="Italia" className="w-3.5 h-2.5" />
-                <span>Paquete Migratorio Italia (Solo ida desde {formatoUSD(tarifasMigratorio("Italia").promo)})</span>
-              </Link>
-              <Link href="/francia" className="flex items-center gap-1.5 text-sky-200 hover:text-white font-semibold transition-colors">
-                <FlagIcon pais="Francia" className="w-3.5 h-2.5 shrink-0" />
-                <span>Paquete Migratorio Francia (Solo ida desde {formatoUSD(tarifasMigratorio("Francia").promo)})</span>
-              </Link>
-              <Link href="/europa-turquia" className="block text-slate-300 hover:text-white transition-colors">
-                Circuitos a Europa & Turquía Sin Visa
-              </Link>
-              <Link href="/circuitos" className="block text-slate-300 hover:text-white transition-colors">
-                Circuitos por el mundo (+200 programas)
-              </Link>
-              <Link href="/vacaciones" className="block text-emerald-300 hover:text-white font-semibold transition-colors">
-                Vacaciones con vuelo: Punta Cana, Aruba, Cartagena y más
-              </Link>
-              <Link href="/vacaciones/todo-incluido" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes todo incluido con vuelo desde Lima
-              </Link>
-              <Link href="/caribe" className="block text-slate-300 hover:text-white transition-colors">
-                Caribe Todo Incluido (Punta Cana & Cancún)
-              </Link>
-              <Link href="/destinos/punta-cana" className="block text-slate-300 hover:text-white transition-colors">
-                Paquete Punta Cana 5D/4N Resort 5★
-              </Link>
-              <Link href="/destinos/cancun" className="block text-slate-300 hover:text-white transition-colors">
-                Paquete Cancún & Riviera Maya 5D/4N
-              </Link>
-              <Link href="/paquetes/panama-medellin" className="block text-slate-300 hover:text-white transition-colors">
-                Combinado Panamá + Medellín 2026
-              </Link>
-              <Link href="/paquetes-todo-incluido" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes Todo Incluido
-              </Link>
-              <Link href="/paquetes-a-punta-cana" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes a Punta Cana
-              </Link>
-              <Link href="/paquetes-a-mexico" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes a Cancún y México
-              </Link>
-              <Link href="/paquetes-a-colombia" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes a Colombia
-              </Link>
-              <Link href="/paquetes-a-brasil" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes a Brasil
-              </Link>
-              <Link href="/paquetes-a-argentina" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes a Argentina
-              </Link>
-              <Link href="/paquetes-a-chile" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes a Chile
-              </Link>
-              <Link href="/paquetes-a-estados-unidos" className="block text-slate-300 hover:text-white transition-colors">
-                Paquetes a Estados Unidos
-              </Link>
-            </div>
+              <Link href="/espana" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">España</Link>
+              <Link href="/italia" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Italia</Link>
+              <Link href="/europa-turquia" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Europa y Turquía</Link>
+              <Link href="/caribe" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Caribe</Link>
+              <Link href="/vacaciones" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Vacaciones todo incluido</Link>
+              <Link href="/paquetes" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Todos los paquetes</Link>
+              <Link href="/directorio#buscador" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Buscador de destinos</Link></div>
           </div>
 
           {/* Perú, Visas & Servicios */}
@@ -215,60 +125,20 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
             <h3 className="text-xs font-bold text-white mb-4 tracking-wider uppercase">
               Perú & Servicios
             </h3>
-            <div className="space-y-2.5 text-xs">
-              <Link href="/ofertas" className="block text-slate-300 hover:text-white transition-colors">
-                Ofertas y Preventas con un adelanto
-              </Link>
-              <Link href="/cusco" className="block text-slate-300 hover:text-white transition-colors">
-                Cusco & Machu Picchu (3 a 6 Días)
-              </Link>
-              <Link href="/peru" className="block text-slate-300 hover:text-white transition-colors">
-                Playas del Norte, Arequipa & Selva
-              </Link>
-              <Link href="/cruceros" className="block text-slate-300 hover:text-white transition-colors">
-                Cruceros por el Caribe y Sudamérica
-              </Link>
-              <Link href="/visas" className="block text-slate-300 hover:text-white transition-colors">
-                Asesoría de Visas (EE.UU., Canadá & Schengen)
-              </Link>
-              <Link href="/seguros" className="block text-slate-300 hover:text-white transition-colors">
-                Seguro de Viaje Schengen 30.000€
-              </Link>
-              <Link href="/colegios" className="block text-slate-300 hover:text-white transition-colors">
-                Viajes de Promoción Escolar y Grupos
-              </Link>
-              <Link href="/institutos" className="block text-slate-300 hover:text-white transition-colors">
-                Viajes de Promoción para Institutos
-              </Link>
-              <Link href="/viajes-adultos-mayores" className="block text-slate-300 hover:text-white transition-colors">
-                Viajes para Adultos Mayores
-              </Link>
-              <Link href="/full-days" className="block text-slate-300 hover:text-white transition-colors">
-                Full Days desde Lima
-              </Link>
-              <Link href="/feriados-largos" className="block text-slate-300 hover:text-white transition-colors">
-                Feriados Largos 2026–2027
-              </Link>
-              <Link href="/hoteles" className="block text-slate-300 hover:text-white transition-colors">
-                Reserva de Hoteles
-              </Link>
-              <Link href="/tours" className="block text-slate-300 hover:text-white transition-colors">
-                Tours en el Perú y el Mundo
-              </Link>
-              <Link href="/traslados" className="block text-slate-300 hover:text-white transition-colors">
-                Traslados Aeropuerto–Hotel
-              </Link>
-              <Link href="/blog" className="block text-slate-300 hover:text-white transition-colors">
-                Guías y Consejos de Viaje
-              </Link>
-              <Link href="/politicas" className="block text-slate-300 hover:text-white transition-colors">
-                Términos, Condiciones y Políticas
-              </Link>
-              <Link href="/libro-de-reclamaciones" className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
+            <div className="space-y-1 text-xs">
+              <Link href="/ofertas" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Ofertas con un adelanto</Link>
+              <Link href="/cusco" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Cusco y Machu Picchu</Link>
+              <Link href="/visas" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Asesoría de visas</Link>
+              <Link href="/seguros" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Seguro de viaje</Link>
+              <Link href="/hoteles" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Hoteles</Link>
+              <Link href="/tours" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Tours</Link>
+              <Link href="/traslados" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Traslados aeropuerto–hotel</Link>
+              <Link href="/blog" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Guías de viaje</Link>
+              <Link href="/politicas" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Términos y políticas</Link>
+              <Link href="/libro-de-reclamaciones" className="flex min-h-9 items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
                 <LibroIcon />
                 <span>Libro de Reclamaciones</span>
-              </Link>
-            </div>
+              </Link></div>
           </div>
 
           {/* Contáctanos */}
@@ -311,8 +181,6 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
           </div>
 
         </div>
-
-        <EnlacesPie />
 
         {/* Legal Bottom Bar */}
         <div className="border-t border-slate-800 pt-8 space-y-3">

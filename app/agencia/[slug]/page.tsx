@@ -3,14 +3,12 @@ import type { Metadata } from "next";
 import { robotsSegunRuta } from "@/lib/indexacion";
 import Link from "next/link";
 import AirlineLandingTemplate from "@/components/AirlineLandingTemplate";
-import { SeoSiloFooter } from "@/components/SeoSiloFooter";
 import { obtenerConfigAgenciaOficial } from "@/lib/catalogo-agencia-oficial";
 import {
   AGENCIAS_LOCALES_SEO,
   buscarAgenciaLocal,
 } from "@/lib/catalogo-agencias-locales";
 import {
-  obtenerEnlacesCruzadosSEO,
   optimizarMetaTitleSEO,
   optimizarMetaDescriptionSEO,
 } from "@/lib/seo-arquitectura";
@@ -88,11 +86,6 @@ export default async function AgenciaLocalSlugPage({ params }: Props) {
     vistosAgencias.add(a.slug);
     return true;
   });
-
-  const enlacesCruzados = obtenerEnlacesCruzadosSEO(
-    `Agencia de Viajes ${agencia.zona} ${agencia.region} España Europa Caribe`,
-    agencia.slug
-  );
 
   const migas = [
     { nombre: "Inicio", url: "/" },
@@ -191,11 +184,6 @@ export default async function AgenciaLocalSlugPage({ params }: Props) {
             </div>
           </div>
         </section>
-
-        <SeoSiloFooter
-          enlaces={enlacesCruzados}
-          tituloContexto={agencia.zona}
-        />
       </AirlineLandingTemplate>
     </>
   );

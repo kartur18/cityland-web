@@ -1,8 +1,7 @@
+import { textoPrecio } from "@/lib/formato-precio";
 import { pilarDe } from "@/lib/pilar-destino";
 import { notFound, permanentRedirect } from "next/navigation";
 import { redireccionOfertaVieja } from "@/lib/redirecciones-ofertas-viejas";
-import { ofertaRedirigida } from "@/lib/ofertas-redirigidas";
-import { vecinasIndexables } from "@/lib/vecinas-indexables";
 import TodoElDestino from "@/components/TodoElDestino";
 import { ciudadDeSlug } from "@/lib/destino-cruzado";
 import type { Metadata } from "next";
@@ -10,15 +9,11 @@ import { esIndexable, robotsSegunRuta } from "@/lib/indexacion";
 import { PAGINAS_RECUPERADAS } from "@/lib/paginas-recuperadas";
 import { PRUEBA_REAPERTURA } from "@/lib/prueba-reapertura";
 import { tituloSeoUnico, titulosSinRepetir } from "@/lib/titulos-seo";
-import Link from "next/link";
 import AirlineLandingTemplate from "@/components/AirlineLandingTemplate";
-import { SeoSiloFooter } from "@/components/SeoSiloFooter";
 import GuiaRapidaLanding from "@/components/GuiaRapidaLanding";
 import { guiaOferta } from "@/lib/contenido-guia";
-import { formatoUSD, textoPrecio } from "@/lib/formato-precio";
 import {
   MIL_LANDINGS_COMERCIALES_SEO,
-  TODOS_LOS_RESUMENES_OFERTAS_SEO,
   buscarLandingComercial,
 } from "@/lib/catalogo-mil-landings-comerciales";
 import {
@@ -30,9 +25,6 @@ import {
 
 export const revalidate = 86400;
 export const dynamicParams = true;
-
-// Sin las que next.config.ts redirige: así las «vecinas» nunca apuntan a una redirección.
-const OFERTAS_VIGENTES = TODOS_LOS_RESUMENES_OFERTAS_SEO.filter((x) => !ofertaRedirigida(x.slug));
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -118,23 +110,6 @@ export default async function OfertaComercialPage({ params }: Props) {
     notFound();
   }
 
-  const listaCluster = TODOS_LOS_RESUMENES_OFERTAS_SEO.filter(
-    (x) => x.cluster === item.cluster && !ofertaRedirigida(x.slug)
-  );
-  const idxCluster = Math.max(
-    0,
-    listaCluster.findIndex((x) => x.slug === item.slug)
-  );
-  const saltosSmallWorld = [1, 2, 3, 4, 5, 6, 24, 72, 180, 450, 1100, 2200];
-  const vistos = new Set<string>([item.slug]);
-  const vecinas = vecinasIndexables(OFERTAS_VIGENTES, (x) => `/ofertas/${x.slug}`, `/ofertas/${item.slug}`, 2);
-  const relacionadosCluster = [...vecinas, ...saltosSmallWorld.map((salto) => listaCluster[(idxCluster + salto) % listaCluster.length])]
-    .filter((x) => {
-      if (!x || vistos.has(x.slug)) return false;
-      vistos.add(x.slug);
-      return true;
-    });
-
   const enlacesCruzados = obtenerEnlacesCruzadosSEO(
     `${item.titulo} ${item.destinoOPais} ${item.clusterNombre}`,
     item.slug
@@ -175,7 +150,7 @@ export default async function OfertaComercialPage({ params }: Props) {
       />
       <AirlineLandingTemplate config={item.config} breadcrumbs={migas}>
         {item.faqs.length > 0 && (
-          <section className="py-12 bg-slate-50 border-t border-slate-200/80">
+          <section className="py-8 sm:py-12 bg-slate-50 border-t border-slate-200/80">
             <div className="max-w-4xl mx-auto px-4 sm:px-6">
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#0a1628] tracking-tight mb-6 text-center">
                 Preguntas Frecuentes
@@ -204,33 +179,11 @@ export default async function OfertaComercialPage({ params }: Props) {
 
         <GuiaRapidaLanding guia={guia} />
 
-        <section className="py-10 bg-white border-t border-slate-200/80">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0a1628] mb-3">
-              Más Ofertas en {item.clusterNombre}
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {relacionadosCluster.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={`/ofertas/${r.slug}`}
-                  className="text-xs font-semibold text-slate-700 hover:text-red-600 bg-slate-50 hover:bg-red-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition-colors"
-                >
-                  {r.titulo} (Desde {formatoUSD(r.precioDesdeUSD)})
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+
 
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
           <TodoElDestino ciudad={ciudadDeSlug(item.slug)} />
         </div>
-
-        <SeoSiloFooter
-          enlaces={enlacesCruzados}
-          tituloContexto={item.destinoOPais}
-        />
       </AirlineLandingTemplate>
     </>
   );

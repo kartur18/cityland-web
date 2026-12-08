@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -443,9 +442,9 @@ export default function AirlineLandingTemplate({
       </section>
 
       {/* 3. Grilla de Tarjetas Promocionales y Comerciales (Fotos limpias sin textos encima) */}
-      <section id="catalogo-principal" className="py-14 sm:py-18 bg-slate-50/70 border-b border-slate-200/80">
+      <section id="catalogo-principal" className="py-8 sm:py-18 bg-slate-50/70 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 block mb-1.5">
                 {config.seccionCatalogo.sobretitulo}
@@ -489,7 +488,7 @@ export default function AirlineLandingTemplate({
                   className="card-interactive group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-xl transition-all flex flex-col justify-between h-full"
                 >
                   {/* Imagen 100% despejada sin textos superpuestos */}
-                  <div className="relative h-52 w-full overflow-hidden bg-slate-100">
+                  <div className="relative h-40 sm:h-52 w-full overflow-hidden bg-slate-100">
                     <Image
                       src={item.imgRender}
                       alt={item.alt}
@@ -510,7 +509,7 @@ export default function AirlineLandingTemplate({
                   </div>
 
                   {/* Título, subtítulo y beneficios en fondo blanco limpio */}
-                  <div className="p-5 flex flex-col justify-between flex-1 gap-4">
+                  <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 gap-3 sm:gap-4">
                     <div>
                       <span className="text-[11px] font-extrabold uppercase tracking-wider text-red-600 block mb-1">
                         {textoPrecio(item.subtitulo)}
@@ -530,7 +529,7 @@ export default function AirlineLandingTemplate({
                       )}
 
                       <div className="space-y-1.5 text-sm font-medium text-slate-600 pt-2.5 border-t border-slate-100">
-                        {item.checks.map((ck) => (
+                        {item.checks.slice(0, 3).map((ck) => (
                           <div key={ck} className="flex items-start gap-2">
                             <span className="text-emerald-600 font-extrabold shrink-0 mt-0.5">
                               ✓
@@ -585,9 +584,9 @@ export default function AirlineLandingTemplate({
       </section>
 
       {/* 4. Pilares en Línea Limpia + Banner Dividido Luminoso */}
-      <section className="py-14 sm:py-18 bg-white">
+      <section className="py-8 sm:py-18 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-12 mb-12 border-b border-slate-200/80">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pb-8 mb-8 sm:pb-12 sm:mb-12 border-b border-slate-200/80">
             {config.pilares.map((p) => (
               <div
                 key={p.titulo}
@@ -600,7 +599,7 @@ export default function AirlineLandingTemplate({
                   <h3 className="text-sm font-extrabold text-[#0a1628]">
                     {textoPrecio(p.titulo)}
                   </h3>
-                  <p className="text-sm text-slate-600 mt-0.5 leading-relaxed">
+                  <p className="hidden sm:block text-sm text-slate-600 mt-0.5 leading-relaxed">
                     {textoPrecio(p.sub)}
                   </p>
                 </div>
@@ -609,14 +608,14 @@ export default function AirlineLandingTemplate({
           </div>
 
           <div className="rounded-3xl border border-slate-200/90 bg-gradient-to-br from-sky-50/50 via-white to-slate-50 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+            <div className="lg:col-span-7 p-5 sm:p-10 flex flex-col justify-center">
               <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 block mb-1.5">
                 {config.bannerFinal.sobretitulo}
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0a1628] tracking-tight leading-tight mb-3">
                 {textoPrecio(config.bannerFinal.titulo)}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 max-w-xl">
+              <p className="hidden sm:block text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 max-w-xl">
                 {textoPrecio(config.bannerFinal.descripcion)}
               </p>
 
@@ -630,16 +629,10 @@ export default function AirlineLandingTemplate({
                   <WhatsAppIcon size={18} />
                   <span>{config.bannerFinal.ctaTexto}</span>
                 </a>
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-[#0a1628] border border-slate-300 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-bold transition-colors"
-                >
-                  <span>Ir a la Web Principal</span>
-                </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] w-full overflow-hidden">
+            <div className="hidden lg:block lg:col-span-5 relative min-h-[320px] w-full overflow-hidden">
               <Image
                 src={imgBannerFinal}
                 alt={config.bannerFinal.alt}

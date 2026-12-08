@@ -9,12 +9,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import VuelosJorgeChavezTemplate from "@/components/VuelosJorgeChavezTemplate";
 import ModuloSeguridadYCalculadoraEuropa from "@/components/ModuloSeguridadYCalculadoraEuropa";
-import { SeoSiloFooter } from "@/components/SeoSiloFooter";
 import GuiaRapidaLanding from "@/components/GuiaRapidaLanding";
 import { guiaVuelo } from "@/lib/contenido-guia";
-import { formatoUSD, textoPrecio } from "@/lib/formato-precio";
+import { textoPrecio } from "@/lib/formato-precio";
 import { RUTAS_VUELOS_SEO, buscarRutaVuelo } from "@/lib/rutas-vuelos";
-import { DESTINOS_EUROPA, DESTINOS_CARIBE } from "@/components/constantes";
 import {
   construirSchemaLandingSEO,
   obtenerEnlacesCruzadosSEO,
@@ -37,7 +35,6 @@ function esRutaEspana(slug: string): boolean {
 export const revalidate = 86400;
 export const dynamicParams = true;
 
-const TODOS_DESTINOS = [...DESTINOS_EUROPA, ...DESTINOS_CARIBE];
 const REGEX_RUTA_EUROPA =
   /\b(espana|españa|italia|francia|paises bajos|países bajos|holanda|alemania|suiza|portugal|belgica|bélgica|reino unido|inglaterra|grecia|austria|europa|madrid|barcelona|valencia|sevilla|bilbao|malaga|málaga|zaragoza|alicante|palma|tenerife|roma|milan|milán|turin|turín|florencia|venecia|bolonia|napoles|nápoles|genova|génova|paris|parís|lyon|amsterdam|ámsterdam|lisboa|oporto|zurich|zúrich|ginebra|munich|múnich|frankfurt|berlin|berlín|bruselas|londres)\b/i;
 
@@ -108,23 +105,6 @@ export default async function RutaVueloPage({ params }: Props) {
   if (!ruta) {
     notFound();
   }
-
-  const idxActual = RUTAS_VUELOS_SEO.findIndex((r) => r.slug === ruta.slug);
-  const SALTOS_VUELOS = [1, 2, 3, 4, 6, 12, 24, 48, 96, 160, 240, 320];
-  const vistosVuelos = new Set<string>([ruta.slug]);
-  const rutasRelacionadas = SALTOS_VUELOS.map((salto) => {
-    const idx = (Math.max(0, idxActual) + salto) % RUTAS_VUELOS_SEO.length;
-    return RUTAS_VUELOS_SEO[idx];
-  }).filter((r) => {
-    if (!r || vistosVuelos.has(r.slug)) return false;
-    vistosVuelos.add(r.slug);
-    return true;
-  });
-
-  const destinosRelacionados = Array.from({ length: 6 }, (_, i) => {
-    const idx = (Math.max(0, idxActual) + i) % TODOS_DESTINOS.length;
-    return TODOS_DESTINOS[idx];
-  }).filter(Boolean);
 
   const paisDestino = ruta.config.vitrina.pais || ruta.destino;
   const esRutaEuropa = REGEX_RUTA_EUROPA.test(
@@ -232,50 +212,7 @@ export default async function RutaVueloPage({ params }: Props) {
 
         <PorQueCityland destino={ruta.destino} />
 
-        <section className="py-10 bg-white border-t border-slate-200/80">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-            <div>
-              <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#0a1628] mb-3">
-                Más Rutas de Vuelos y Destinos Relacionados
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {rutasRelacionadas.map((r) => (
-                  <Link
-                    key={r.slug}
-                    href={`/vuelos/${r.slug}`}
-                    className="text-xs font-semibold text-slate-700 hover:text-red-600 bg-slate-50 hover:bg-red-50 border border-slate-200/80 px-3 py-1.5 rounded-full transition-colors"
-                  >
-                    Vuelos {r.origen} a {r.destino} (desde {formatoUSD(r.precioDesdeUSD)})
-                  </Link>
-                ))}
-              </div>
-            </div>
 
-            {destinosRelacionados.length > 0 && (
-              <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-                  Paquetes Turísticos Recomendados
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {destinosRelacionados.map((d) => (
-                    <Link
-                      key={d.slug}
-                      href={`/destinos/${d.slug}`}
-                      className="text-xs font-semibold text-slate-600 hover:text-[#0a1628] bg-slate-100 hover:bg-slate-200/70 px-3 py-1.5 rounded-full transition-colors"
-                    >
-                      Paquete {d.ciudad} (Desde {formatoUSD(d.turistico)})
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-
-        <SeoSiloFooter
-          enlaces={enlacesCruzados}
-          tituloContexto={`${ruta.destino} (${paisDestino})`}
-        />
       </VuelosJorgeChavezTemplate>
     </>
   );
