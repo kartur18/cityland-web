@@ -1,5 +1,6 @@
 import FotoCdn from "@/components/FotoCdn";
 import Link from "next/link";
+import GrillaProgresiva from "@/components/GrillaProgresiva";
 import { formatoUSD } from "@/lib/formato-precio";
 import { DESTINOS_TOUR, fotoTour, precioTour, type TourCrudo } from "@/lib/tours-turbo";
 import { CORAL, Perforado } from "@/components/paquetes-turisticos/Ticket";
@@ -42,10 +43,10 @@ export function TarjetaTour({ t }: { t: TourCrudo }) {
 
 export function GrillaTours({ items }: { items: TourCrudo[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <GrillaProgresiva total={items.length} etiqueta="tours">
       {items.map((t) => (
         <TarjetaTour key={`${t.d}/${t.s}`} t={t} />
       ))}
-    </ul>
+    </GrillaProgresiva>
   );
 }

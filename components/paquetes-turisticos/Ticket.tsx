@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import GrillaProgresiva from "@/components/GrillaProgresiva";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { formatoUSD } from "@/lib/formato-precio";
 import { diasDe, precioPaquete, type PaqueteTuristico } from "@/lib/paquetes-turisticos";
@@ -56,11 +57,11 @@ export function TarjetaTicket({ p }: { p: PaqueteTuristico }) {
 
 export function GrillaTickets({ items }: { items: PaqueteTuristico[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <GrillaProgresiva total={items.length} etiqueta="paquetes">
       {items.map((p) => (
         <TarjetaTicket key={p.slug} p={p} />
       ))}
-    </ul>
+    </GrillaProgresiva>
   );
 }
 
