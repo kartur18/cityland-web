@@ -222,11 +222,12 @@ export default function LandingEspanaPagina({ landing: l, hermanas = LANDINGS_ES
 
           {muestraOfertasLimaMadrid(l) && <OtrasOfertas ofertas={ofertasParaEspana(l.slug)} titulo="Ofertas Lima–Madrid ida y vuelta" nota="Tarifas de compra anticipada para viajar de abril a junio, la temporada más barata. Para otras fechas te cotizamos el precio exacto por WhatsApp." sinContenedor verTodas />}
 
-          <section className="space-y-4" aria-labelledby="mas">
-            <h2 id="mas" className="text-xl font-extrabold text-[#0a1628]">
+          <details className="group space-y-4">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-xl font-extrabold text-[#0a1628]">
               Más para tu viaje a España
-            </h2>
-            <div className="flex flex-wrap gap-2.5">
+              <span className="text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">▼</span>
+            </summary>
+            <div className="mt-4 flex flex-wrap gap-2.5">
               {l.enlaces.map((e) => (
                 <Link key={e.href} href={e.href} className={CHIP}>
                   {e.texto}
@@ -252,7 +253,7 @@ export default function LandingEspanaPagina({ landing: l, hermanas = LANDINGS_ES
                 </Link>
               ))}
             </div>
-          </section>
+          </details>
 
           {[...new Set([ciudadDeSlug(l.slug) ?? "madrid", "madrid", "barcelona"])].slice(0, 2).map((c) => (
             <TodoElDestino key={c} ciudad={c} />

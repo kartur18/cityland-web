@@ -73,8 +73,13 @@ export function Enlaces({ grupos }: { grupos: { titulo: string; enlaces: { href:
   const visibles = grupos.filter((g) => g.enlaces.length);
   if (!visibles.length) return null;
   return (
-    <section className="border-t border-slate-200 py-8">
-      <div className={`${CONTENEDOR_VAC} grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-3`}>
+    <section className="border-t border-slate-200 py-4">
+      <details className={`${CONTENEDOR_VAC} group`}>
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-extrabold text-slate-700">
+          Más páginas de este destino
+          <span className="text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">▼</span>
+        </summary>
+      <div className="mt-3 grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-3">
         {visibles.map((g) => (
           <nav key={g.titulo} aria-label={g.titulo}>
             <h2 className="text-xs font-extrabold uppercase tracking-wide text-slate-500">{g.titulo}</h2>
@@ -90,6 +95,7 @@ export function Enlaces({ grupos }: { grupos: { titulo: string; enlaces: { href:
           </nav>
         ))}
       </div>
+      </details>
     </section>
   );
 }

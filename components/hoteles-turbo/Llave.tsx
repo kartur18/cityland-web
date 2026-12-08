@@ -1,5 +1,6 @@
 import FotoCdn from "@/components/FotoCdn";
 import Link from "next/link";
+import GrillaProgresiva from "@/components/GrillaProgresiva";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { formatoUSD } from "@/lib/formato-precio";
 import { DESTINOS_HOTEL, NOCHES_REFERENCIA, fotoHotel, precioHotel, precioNoche, textoNota, type HotelCrudo } from "@/lib/hoteles-turbo";
@@ -71,11 +72,11 @@ export function TarjetaHotel({ h }: { h: HotelCrudo }) {
 
 export function GrillaHoteles({ items }: { items: HotelCrudo[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <GrillaProgresiva total={items.length} etiqueta="hoteles">
       {items.map((h) => (
         <TarjetaHotel key={`${h.d}/${h.s}`} h={h} />
       ))}
-    </ul>
+    </GrillaProgresiva>
   );
 }
 
