@@ -122,7 +122,7 @@ export default function Destinos() {
                     sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
 
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10">
                     <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-[#0a1628] text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
@@ -133,6 +133,20 @@ export default function Destinos() {
                       {paquete.duracion}
                     </span>
                   </div>
+
+                  {paquete.tag && (
+                    <div className="absolute bottom-3 left-3.5 z-10">
+                      <span
+                        className={`inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm ${
+                          paquete.tagColor === "hot"
+                            ? "bg-amber-400 text-[#0a1628]"
+                            : "bg-emerald-500 text-white"
+                        }`}
+                      >
+                        {paquete.tag}
+                      </span>
+                    </div>
+                  )}
                 </Link>
 
                 {/* Cuerpo Blanco Limpio y Ordenado */}

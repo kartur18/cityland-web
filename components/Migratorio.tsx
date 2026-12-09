@@ -41,9 +41,9 @@ export default function Migratorio() {
               <strong className="text-white">adelanto</strong>.
             </p>
 
-            {/* Las 4 escalas de precio según fecha */}
+            {/* Las 4 escalas de precio según fecha estilo tarifas de aerolínea */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7">
-              <div className="bg-white/10 border border-white/15 rounded-xl p-3">
+              <div className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 transition-all hover:-translate-y-0.5">
                 <span className="text-[10px] font-extrabold uppercase text-emerald-300 block">
                   Plan Promo
                 </span>
@@ -54,7 +54,7 @@ export default function Migratorio() {
                   Feb – May
                 </span>
               </div>
-              <div className="bg-amber-400/20 border border-amber-400 rounded-xl p-3">
+              <div className="relative bg-amber-400/20 hover:bg-amber-400/25 border-2 border-amber-400 rounded-xl p-3 transition-all hover:-translate-y-0.5 shadow-lg shadow-amber-500/10">
                 <span className="text-[10px] font-extrabold uppercase text-amber-300 block">
                   Plan Smart ⭐
                 </span>
@@ -62,10 +62,10 @@ export default function Migratorio() {
                   <span className="text-[11px] font-bold text-slate-300 mr-1">Desde</span>$799
                 </span>
                 <span className="text-[11px] text-amber-200 block">
-                  Jun / Sep – Nov
+                  Más elegido · Jun / Sep–Nov
                 </span>
               </div>
-              <div className="bg-white/10 border border-white/15 rounded-xl p-3">
+              <div className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 transition-all hover:-translate-y-0.5">
                 <span className="text-[10px] font-extrabold uppercase text-sky-300 block">
                   Plan Plus
                 </span>
@@ -76,7 +76,7 @@ export default function Migratorio() {
                   Salidas cercanas
                 </span>
               </div>
-              <div className="bg-white/10 border border-white/15 rounded-xl p-3">
+              <div className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 transition-all hover:-translate-y-0.5">
                 <span className="text-[10px] font-extrabold uppercase text-purple-300 block">
                   Plan Full 23 kg
                 </span>
@@ -95,7 +95,7 @@ export default function Migratorio() {
                 href={waUrlPromo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-wa-pulse inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer shadow-lg"
+                className="btn-wa-pulse shimmer-effect inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer shadow-lg"
               >
                 <WhatsAppIcon size={16} />
                 <span>Cotizar por WhatsApp</span>
