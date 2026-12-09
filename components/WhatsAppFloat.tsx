@@ -12,18 +12,14 @@ export default function WhatsAppFloat({ href, titulo, subtitulo }: { href?: stri
 
   return (
     <>
-      {/* Desktop floating button */}
-      <aside aria-label="Contacto directo por WhatsApp" className="fixed bottom-6 right-6 z-[998] flex items-center gap-3 max-md:hidden group">
-        <div className="bg-white/95 backdrop-blur-md text-[#0a1628] text-xs font-semibold px-3.5 py-2 rounded-xl shadow-lg border border-slate-100 flex items-center gap-2 group-hover:scale-105 transition-transform">
-          <span>
-            Cotiza por WhatsApp · <strong>Separa con un adelanto</strong>
-          </span>
-        </div>
+      {/* Desktop floating button (compacto, sin tapar tarjetas) */}
+      <aside aria-label="Contacto directo por WhatsApp" className="fixed bottom-5 right-5 z-[998] max-md:hidden">
         <a
           href={hrefDinamico}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-[#15803d] hover:bg-[#166534] text-white w-14 h-14 rounded-2xl shadow-lg shadow-emerald-500/30 flex items-center justify-center hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/40 transition-all cursor-pointer"
+          title="Cotizar por WhatsApp · Separa con un adelanto"
+          className="bg-[#15803d] hover:bg-[#166534] text-white w-14 h-14 rounded-full shadow-lg shadow-emerald-600/30 flex items-center justify-center hover:-translate-y-1 hover:shadow-xl transition-all cursor-pointer"
           aria-label="Contactar por WhatsApp a Cityland Travel"
         >
           <WhatsAppIcon size={26} />

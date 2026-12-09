@@ -81,18 +81,12 @@ export default function Navbar() {
             </div>
 
             <div className="flex items-center gap-3.5 shrink-0">
-              {TOP_BAR_LINKS.slice(0, 3).map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="inline-flex items-center gap-1.5 hover:text-white font-semibold transition-colors whitespace-nowrap"
-                >
-                  {item.flag && (
-                    <FlagIcon pais={item.flag} className="w-3.5 h-2.5 shrink-0" />
-                  )}
-                  <span>{item.label}</span>
-                </Link>
-              ))}
+              <Link
+                href="/directorio#buscador"
+                className="hover:text-white font-semibold transition-colors whitespace-nowrap"
+              >
+                Catálogo de ofertas
+              </Link>
               <span className="text-slate-600">|</span>
               <a
                 href={`tel:${TELEFONO}`}
@@ -134,34 +128,16 @@ export default function Navbar() {
             </Link>
 
             {/* Enlaces Principales Desktop */}
-            <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
-              {PRIMARY_LINKS.map((link) =>
-                link.highlight ? (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                      link.badgeColor === "sky"
-                        ? "text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200/60"
-                        : "text-red-600 bg-red-50 hover:bg-red-100 border border-red-200/60"
-                    }`}
-                  >
-                    <FlagIcon
-                      pais={link.flag || "España"}
-                      className="w-3.5 h-2.5"
-                    />
-                    <span>{link.label}</span>
-                  </Link>
-                ) : (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-xs font-bold text-slate-700 hover:text-[#0a1628] transition-colors px-2.5 py-1.5 rounded-full hover:bg-slate-100 whitespace-nowrap"
-                  >
-                    {link.label}
-                  </Link>
-                )
-              )}
+            <div className="hidden lg:flex items-center gap-1">
+              {PRIMARY_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-[13px] font-semibold text-slate-700 hover:text-[#0a1628] hover:bg-slate-100 transition-colors px-3 py-1.5 rounded-full whitespace-nowrap"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
 
             {/* Botones Derecha Desktop (Buscador + WhatsApp) */}

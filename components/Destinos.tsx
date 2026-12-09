@@ -17,8 +17,22 @@ const CATEGORIAS = [
   { id: "norteamerica", label: "Miami & Orlando" },
 ] as const;
 
-// En celular mostramos los 10 destinos estrella de Cityland al inicio.
-const VISIBLES_AL_INICIO = 10;
+// Mostrar 6 destinos estrella iniciales para mantener la portada limpia y sin saturación visual.
+const VISIBLES_AL_INICIO = 6;
+
+const ENLACES_ESTRELLA = [
+  { label: "Madrid", href: "/lima-madrid" },
+  { label: "Barcelona", href: "/pasajes-a-barcelona" },
+  { label: "Italia & Roma", href: "/italia" },
+  { label: "París", href: "/francia" },
+  { label: "Punta Cana", href: "/vacaciones/punta-cana" },
+  { label: "Cartagena", href: "/vacaciones/cartagena" },
+  { label: "Río de Janeiro", href: "/destinos/rio-de-janeiro" },
+  { label: "Bogotá", href: "/vuelos/lima-bogota" },
+  { label: "Panamá", href: "/destinos/panama" },
+  { label: "Miami & Orlando", href: "/destinos/miami-orlando" },
+  { label: "Vacaciones Todo Incluido", href: "/vacaciones" },
+];
 
 export default function Destinos() {
   const [catFiltro, setCatFiltro] = useState<string>("all");
@@ -198,6 +212,20 @@ export default function Destinos() {
           </div>
         )}
         <NotaPrecio className="mt-6 text-center" />
+
+        {/* Barra discreta de enlaces directos SEO a los 11 destinos estrella (sin cuadros ni relleno) */}
+        <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-600">
+          <span className="font-bold text-[#0a1628]">Rutas populares:</span>
+          {ENLACES_ESTRELLA.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="font-semibold text-slate-600 hover:text-red-600 underline-offset-4 hover:underline transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -3,9 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProofBar from "@/components/ProofBar";
 import Destinos from "@/components/Destinos";
-import RutasEstrellaSEO from "@/components/RutasEstrellaSEO";
 import Migratorio from "@/components/Migratorio";
-import ConfianzaReal from "@/components/ConfianzaReal";
 import FAQ from "@/components/FAQ";
 import Mapa from "@/components/Mapa";
 import Footer from "@/components/Footer";
@@ -19,28 +17,20 @@ export default function LandingPage() {
       <Navbar />
 
       <main id="main-content">
-        {/* 1. Hero Principal con Prioridad en Europa $799 y Caribe */}
+        {/* 1. Atención e Interés: Propuesta clara + Cotizador + Oferta estrella */}
         <Hero />
 
-        {/* 2. Paquetes Migratorios a España, Italia y Francia ($799 · $899 · $999) */}
-        <Migratorio />
-
-        {/* 3. Catálogo Fotográfico de Destinos Más Vendidos */}
-        <Destinos />
-
-        {/* 3.5 Rutas Estrella y Enlaces Directos */}
-        <RutasEstrellaSEO />
-
-        {/* 4. Franja Limpia de Respaldo */}
+        {/* 2. Confianza instantánea */}
         <ProofBar />
 
-        {/* 5. Oficinas, RUC y canales oficiales (datos comprobables) */}
-        <ConfianzaReal />
+        {/* 3. Deseo: Los paquetes más vendidos y enlaces a los 11 destinos estrella */}
+        <Destinos />
 
-        {/* 6. Preguntas Frecuentes Compactas */}
+        {/* 4. Comparador de planes Europa Solo Ida ($799 · $899 · $999) */}
+        <Migratorio />
+
+        {/* 5. Objeciones resueltas y Oficina física */}
         <FAQ />
-
-        {/* 7. Oficina Física en Los Olivos */}
         <Mapa />
       </main>
 
