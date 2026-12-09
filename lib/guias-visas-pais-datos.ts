@@ -311,8 +311,8 @@ export const GUIAS_VISA_DATOS: readonly GuiaVisa[] = [
     "pais": "Canadá",
     "tipo": "turismo",
     "h1": "Visa de Canadá para peruanos: requisitos, costo y biometría",
-    "tituloSeo": "Visa de Canadá para peruanos: requisitos 2026",
-    "descripcion": "Los peruanos necesitan visa de visitante para Canadá y no pueden usar la eTA. Tarifa oficial CAD 100, biometría en Lima, requisitos y pasos.",
+    "tituloSeo": "Visa de Canadá para Peruanos 2026: Requisitos, Costo y Cita en Lima",
+    "descripcion": "Guía 2026 para peruanos: requisitos de la visa de visitante para Canadá, tarifa oficial (CAD 100 + biometría en Lima), pasos y errores que evitar.",
     "actualizado": "10 de noviembre de 2026",
     "fechaIso": "2026-11-10",
     "respuestaCorta": [

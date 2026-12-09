@@ -234,7 +234,7 @@ export const BLOG_POSTS_MASIVOS: BlogPost[] = [
   {
     slug: "como-verificar-codigo-reserva-pnr-aerolinea",
     titulo: "Cómo verificar tu código de reserva aérea (PNR) y E-Ticket en la web de la aerolínea",
-    desc: "Aprende a comprobar en 1 minuto tu boleto emitido en LATAM, Iberia, Air Europa, Plus Ultra, Copa Airlines o Avianca.",
+    desc: "Guía 2026: comprueba en 1 minuto tu boleto emitido y código PNR en LATAM, Iberia, Air Europa, Plus Ultra, Copa Airlines o Avianca.",
     categoria: "Seguridad",
     catColor: "bg-slate-800",
     fecha: "Actualizado 2026",
@@ -242,7 +242,7 @@ export const BLOG_POSTS_MASIVOS: BlogPost[] = [
     imagen: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=900&q=80",
     autor: "Equipo Cityland Travel",
     contenido: `<h2>Transparencia total en cada emisión de Cityland Travel</h2>
-<p>En <strong>Cityland Group E.I.R.L. (RUC 20614914239)</strong> trabajamos con total transparencia para tu tranquilidad. Cada vez que emitimos un pasaje o paquete aéreo, te entregamos dos identificadores oficiales que puedes comprobar tú mismo en el portal de la aerolínea:</p>
+<p>En <strong>Cityland Group E.I.R.L. (RUC 20614914239)</strong> trabajamos con total transparencia para tu tranquilidad (<a href="/canales-oficiales">verifica nuestros canales oficiales aquí</a>). Cada vez que emitimos un pasaje en <a href="/lima-madrid">Lima–Madrid</a> o cualquier destino, te entregamos dos identificadores oficiales que puedes comprobar tú mismo en el portal de la aerolínea:</p>
 <h3>1. Código de Reserva PNR (6 caracteres alfanuméricos)</h3>
 <p>Es una combinación de 6 letras y números (por ejemplo, <code>K8M4P2</code>). Con este código y el primer apellido del pasajero puedes entrar a la sección <em>"Mis Viajes"</em> o <em>"Gestionar tu reserva"</em> en la web oficial de Iberia, Air Europa, Plus Ultra, LATAM, Sky, Copa Airlines o Avianca y ver tu itinerario en tiempo real.</p>
 <h3>2. Número de Boleto Electrónico E-Ticket (13 dígitos)</h3>

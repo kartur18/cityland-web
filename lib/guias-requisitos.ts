@@ -239,9 +239,9 @@ const CURAZAO: GuiaRequisitos = {
   slug: "requisitos-viajar-a-curazao-desde-peru",
   pais: "Curazao",
   h1: "Requisitos para viajar a Curazao desde Perú en 2026",
-  tituloSeo: "Requisitos para viajar a Curazao desde Perú 2026",
+  tituloSeo: "Requisitos para Viajar a Curazao desde Perú 2026 (Sin Visa + DI Card)",
   descripcion:
-    "Los peruanos no necesitan visa para Curazao. Pasaporte, tarjeta digital de inmigración, vacuna contra la fiebre amarilla, seguro y dinero: lo que te piden.",
+    "Viaja a Curazao desde Perú sin visa en 2026: pasaporte vigente, DI Card digital, vacuna contra fiebre amarilla y paquetes con todo listo.",
   actualizado: ACTUALIZADO,
   fechaIso: FECHA_ISO,
   respuestaCorta: [
@@ -349,9 +349,9 @@ const PUNTA_CANA: GuiaRequisitos = {
   slug: "requisitos-viajar-a-punta-cana-desde-peru",
   pais: "Punta Cana",
   h1: "Requisitos para viajar a Punta Cana desde Perú en 2026",
-  tituloSeo: "Requisitos para viajar a Punta Cana desde Perú",
+  tituloSeo: "Requisitos para Viajar a Punta Cana desde Perú 2026 (Sin Visa + E-Ticket)",
   descripcion:
-    "Los peruanos no necesitan visa ni tarjeta de turista para República Dominicana. Pasaporte, E-Ticket, pasaje de regreso y qué más te piden para Punta Cana.",
+    "Viaja a Punta Cana sin visa desde Perú: pasaporte, E-Ticket gratis, reserva de hotel y paquetes Todo Incluido desde $1,190.",
   actualizado: ACTUALIZADO,
   fechaIso: FECHA_ISO,
   respuestaCorta: [
@@ -508,9 +508,9 @@ const FRANCIA: GuiaRequisitos = {
   slug: "requisitos-viajar-a-francia-desde-peru",
   pais: "Francia",
   h1: "Requisitos para viajar a Francia desde Perú en 2026",
-  tituloSeo: "Requisitos para viajar a Francia desde Perú 2026",
+  tituloSeo: "Requisitos para Viajar a Francia desde Perú 2026 (Sin Visa + Seguro 30.000€)",
   descripcion:
-    "Peruanos sin visa hasta 90 días: Francia sí exige seguro médico, pide 65 € o 120 € por día según tu alojamiento y la attestation d'accueil si te recibe un familiar.",
+    "Viaja a Francia desde Perú sin visa hasta 90 días: seguro médico obligatorio de 30.000 €, bolsa de viaje (65 € o 120 €/día), hotel y paquetes desde $849.",
   actualizado: ACTUALIZADO,
   fechaIso: FECHA_ISO,
   respuestaCorta: [

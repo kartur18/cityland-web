@@ -1573,9 +1573,8 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cuanto-dinero-llevar-espana-bolsa-de-viaje",
     titulo: "Bolsa de viaje para España 2026: cuánto dinero te pueden pedir si viajas desde Perú",
-    // Igual a lo que más busca la gente (GSC oct-2026): con la cifra en el título Google respondía y nadie entraba.
-    tituloSeo: "¿Cuánto es la bolsa de viaje para España 2026?",
-    desc: "¿Cuánto dinero llevar a España? En 2026: 122,10 € por día y mínimo 1.098,90 € por persona. Tabla por días, en soles, calculadora y qué vale como prueba.",
+    tituloSeo: "Bolsa de Viaje España 2026 desde Perú: Tabla en Euros y Soles",
+    desc: "¿Cuánto dinero llevar a España en 2026? Revisa el mínimo oficial por día en euros y soles, cómo demostrarlo y paquetes listos desde $799.",
     categoria: "Europa",
     catColor: "bg-red-500",
     fecha: "Actualizado octubre 2026",
@@ -1585,7 +1584,7 @@ export const BLOG_POSTS: BlogPost[] = [
     contenido: `<h2>La respuesta corta</h2>
 <p>Si entras a España como turista desde Perú, en el control migratorio te pueden pedir que demuestres <strong>122,10 € por cada día de estancia</strong>, con un <strong>mínimo de 1.098,90 € por persona</strong>, aunque tu viaje sea más corto. Son las cifras de 2026, calculadas sobre el salario mínimo de España.</p>
 <p>No siempre lo piden, pero si lo piden y no lo puedes demostrar, el policía puede negarte la entrada. Por eso conviene llevarlo listo.</p>
-<p>Haz tu cálculo exacto, en euros y en soles, con nuestra <a href="/espana/calculadora-bolsa-de-viaje-espana">calculadora de bolsa de viaje</a>, o mira la <a href="/espana/bolsa-de-viaje-espana-en-soles">bolsa de viaje en soles</a>.</p>
+<p>Haz tu cálculo exacto, en euros y en soles, con nuestra <a href="/espana/calculadora-bolsa-de-viaje-espana">calculadora de bolsa de viaje</a>, o mira nuestros <a href="/paquetes-migratorios">paquetes migratorios a España desde $799</a> y <a href="/lima-madrid">vuelos Lima–Madrid</a>.</p>
 
 <h2>¿De dónde sale el monto?</h2>
 <p>Lo fija la <strong>Orden PRE/1282/2007</strong>, publicada en el Boletín Oficial del Estado (BOE). Esa norma dice que cada extranjero que entra por turismo debe tener medios económicos equivalentes al <strong>10% del salario mínimo interprofesional (SMI) por cada día</strong> que se va a quedar, y como mínimo el <strong>90% del SMI</strong> en total, sin importar cuántos días dure el viaje.</p>
@@ -1821,8 +1820,8 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cuanto-cuesta-viajar-a-espana-desde-peru",
     titulo: "¿Cuánto cuesta viajar a España desde Perú en 2026?",
-    tituloSeo: `Cuánto cuesta viajar a España: vuelo desde ${formatoUSD(PRECIO_IDA_VUELTA_MADRID_DESDE)}`,
-    desc: "Pasaje, bolsa de viaje, alojamiento, seguro, pasaporte y ETIAS: lo que cuesta viajar a España desde Perú en 2026, con montos oficiales y precios de referencia.",
+    tituloSeo: `Cuánto Cuesta Viajar a España desde Perú 2026 | Desde ${formatoUSD(PRECIO_IDA_VUELTA_MADRID_DESDE)}`,
+    desc: `Presupuesto real 2026 para viajar a España desde Perú: vuelos Lima–Madrid desde ${formatoUSD(PRECIO_IDA_VUELTA_MADRID_DESDE)}, paquetes solo ida desde $799, bolsa de viaje y seguro.`,
     categoria: "Europa",
     catColor: "bg-red-500",
     fecha: "Actualizado octubre 2026",
@@ -1830,7 +1829,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imagen: "/images/espana/gran-via-metropolis.jpg",
     autor: "Equipo Cityland Travel",
     contenido: `<h2>La respuesta corta</h2>
-<p>Para viajar a España como turista desde Perú, lo que más pesa es el <strong>pasaje</strong> (ida y vuelta Lima–Madrid desde US$ ${PRECIO_IDA_VUELTA_MADRID_DESDE.toLocaleString("en-US")} por persona con nosotros, según la temporada) y el <strong>alojamiento</strong>. Además, tienes que llevar el dinero que te pueden pedir en el aeropuerto: en 2026, un mínimo de <strong>1.098,90 € por persona</strong>. Ese dinero no se le paga a nadie: es para tus gastos en España.</p>
+<p>Para viajar a España como turista desde Perú, lo que más pesa es el <strong>pasaje</strong> (ida y vuelta <a href="/lima-madrid">Lima–Madrid desde US$ ${PRECIO_IDA_VUELTA_MADRID_DESDE.toLocaleString("en-US")}</a> por persona con nosotros, o <a href="/paquetes-migratorios">paquetes migratorios solo ida desde $799</a>) y el <strong>alojamiento</strong>. Además, tienes que llevar el dinero que te pueden pedir en el aeropuerto: en 2026, un mínimo de <strong>1.098,90 € por persona</strong>. Ese dinero no se le paga a nadie: es para tus gastos en España.</p>
 
 <h2>Lo que cuesta, punto por punto</h2>
 <div class="tabla-guia"><table>
