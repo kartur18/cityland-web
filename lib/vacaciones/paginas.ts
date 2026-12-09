@@ -5,7 +5,7 @@ import type { ClaseVariante, Destino, PaginaVacaciones } from "@/lib/vacaciones/
 // Salida por tandas (pedido de gerencia, 6-dic-2026): ~500 páginas nuevas cada 2 semanas para que Google las asimile
 // sin otra caída como las de oct/nov. Para FRENAR: poner TANDA_TOPE en la última tanda que debe quedar visible.
 export const TAMANO_TANDA = 500;
-export const INICIO_TANDAS = "2026-12-09";
+export const INICIO_TANDAS = "2026-12-06";
 export const DIAS_ENTRE_TANDAS = 14;
 export const TANDA_TOPE: number | null = null;
 

@@ -17,8 +17,8 @@ const CATEGORIAS = [
   { id: "norteamerica", label: "Miami & Orlando" },
 ] as const;
 
-// En celular los 24 destinos sumaban ~11,000 px de scroll antes de llegar al resto del inicio.
-const VISIBLES_AL_INICIO = 6;
+// En celular mostramos los 10 destinos estrella de Cityland al inicio.
+const VISIBLES_AL_INICIO = 10;
 
 export default function Destinos() {
   const [catFiltro, setCatFiltro] = useState<string>("all");
@@ -85,6 +85,8 @@ export default function Destinos() {
                 ? "/italia"
                 : paquete.slug === "paris"
                 ? "/francia"
+                : paquete.slug === "bogota"
+                ? "/vuelos/lima-bogota"
                 : `/destinos/${paquete.slug}`;
 
             // Las tarjetas ocultas siguen en el HTML (enlaces para Google); solo se muestran al pedir "Ver todos".

@@ -33,6 +33,20 @@ const GRUPOS: { titulo: string; enlaces: [string, string][] }[] = [
     ],
   },
   {
+    titulo: "Rutas y colecciones principales",
+    enlaces: [
+      ["/lima-madrid", "Vuelos Lima–Madrid ida y vuelta"],
+      ["/vacaciones", "Vacaciones Todo Incluido"],
+      ["/espana", "Paquetes y pasajes a España"],
+      ["/italia", "Paquetes y pasajes a Italia"],
+      ["/paquetes-armados", "Paquetes armados con vuelo"],
+      ["/paquetes-turisticos", "Paquetes turísticos"],
+      ["/circuitos", "Circuitos internacionales"],
+      ["/seguros", "Seguros de viaje Schengen"],
+      ["/directorio", "Directorio completo"],
+    ],
+  },
+  {
     titulo: "Agencia de viajes en Lima",
     enlaces: [
       ["/agencia-de-viajes-los-olivos", "Los Olivos"],

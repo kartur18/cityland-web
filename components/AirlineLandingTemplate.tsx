@@ -317,12 +317,22 @@ export default function AirlineLandingTemplate({
                   <span>Ver Ofertas y Tarifas ↓</span>
                 </a>
               </div>
+              <p className={`text-[11px] font-semibold mt-3 ${temaHero.pCls}`}>
+                Atención inmediata por WhatsApp oficial · Boleta/Factura SUNAT · Oficina en Los Olivos
+              </p>
             </div>
 
             {/* Tarjeta Vitrina Promocional Derecha (Foto 100% limpia sin textos encima). En celular va primero: foto,
                 precio y botón antes que el texto largo (8-nov-2026); el H1 sigue primero en el HTML. */}
             <div className="order-first lg:order-none lg:col-span-5 animate-fade-up delay-100">
               <div className="card-interactive group bg-white text-[#0a1628] rounded-3xl border-2 border-slate-200/90 shadow-xl overflow-hidden">
+                <div className="bg-emerald-50 border-b border-emerald-100 px-5 py-2 flex items-center justify-between text-[11px] font-bold text-emerald-800">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    Cupos disponibles · Salida desde Lima
+                  </span>
+                  <span>Separa con adelanto</span>
+                </div>
                 <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100">
                   <Image
                     src={imgVitrina}
@@ -332,6 +342,7 @@ export default function AirlineLandingTemplate({
                     sizes="(max-width: 1024px) 100vw, 500px"
                     className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none" />
 
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
                     <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-[#0a1628] text-xs font-bold px-3 py-1 rounded-full shadow-xs">

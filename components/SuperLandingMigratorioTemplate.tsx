@@ -152,6 +152,13 @@ export default function SuperLandingMigratorioTemplate({
               {/* Derecha: Foto grande del Destino + Lista limpia sin recuadros internos */}
               <div className="lg:col-span-6">
                 <div className="bg-white text-slate-900 rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+                  <div className="bg-emerald-50 border-b border-emerald-100 px-5 py-2 flex items-center justify-between text-[11px] font-bold text-emerald-800">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      Asesoría migratoria 1 a 1 en Lima
+                    </span>
+                    <span>Separa con adelanto</span>
+                  </div>
                   <div className="relative h-56 sm:h-64 w-full bg-slate-100 overflow-hidden">
                     <Image
                       src={datos.imagenHero}

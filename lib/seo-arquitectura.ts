@@ -128,6 +128,11 @@ export const SCHEMA_ORGANIZACION_CITYLAND = {
       name: "Cityland Travel — Agencia de Viajes en Lima, Perú",
       publisher: { "@id": `${URL_BASE_SEO}/#organization` },
       inLanguage: "es-PE",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${URL_BASE_SEO}/directorio?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
     },
   ],
 };
