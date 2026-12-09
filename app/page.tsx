@@ -1,7 +1,6 @@
 import SchemaOrg from "@/components/SchemaOrg";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import ProofBar from "@/components/ProofBar";
 import CategoriasExploracion from "@/components/CategoriasExploracion";
 import Destinos from "@/components/Destinos";
 import Migratorio from "@/components/Migratorio";
@@ -22,10 +21,7 @@ export default function LandingPage() {
         {/* 1. Banner Panorámico + Buscador Horizontal Único */}
         <Hero />
 
-        {/* 2. Franja de Respaldo Oficial */}
-        <ProofBar />
-
-        {/* 3. Explora por Tipo de Viaje (4 Puertas Visuales) */}
+        {/* 2. Explora por Tipo de Viaje (4 Puertas Visuales) */}
         <CategoriasExploracion />
 
         {/* 4. Catálogo de Destinos Más Vendidos + Enlaces Directos */}
