@@ -23,7 +23,7 @@ export default function Hero() {
   });
 
   return (
-    <section className="bg-gradient-to-b from-sky-50/50 via-white to-white pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-slate-200/80">
+    <section className="bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sky-100/70 via-white to-amber-50/25 pt-8 pb-12 sm:pt-12 sm:pb-16 border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Columna Izquierda: Jerarquía de Mayor a Menor Prioridad */}
@@ -114,8 +114,15 @@ export default function Hero() {
 
           {/* Columna Derecha: Tarjeta Protagonista del Producto #1 (Paquete Migratorio Europa desde $799) */}
           <div className="lg:col-span-5">
-            <div className="card-interactive group bg-white rounded-3xl border border-slate-200/90 shadow-lg overflow-hidden">
-              <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-slate-100">
+            <div className="card-interactive group bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden">
+              <div className="bg-emerald-50 border-b border-emerald-100 px-5 py-2 flex items-center justify-between text-[11px] font-bold text-emerald-800">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  Cupos disponibles · Salida desde Lima
+                </span>
+                <span>Separa con adelanto</span>
+              </div>
+              <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-100">
                 <Image
                   src="/images/espana/gran-via-metropolis.jpg"
                   alt="Paquete Migratorio a Europa: España, Italia y Francia (solo ida) - Cityland Travel"
@@ -124,6 +131,7 @@ export default function Hero() {
                   sizes="(max-width: 1024px) 100vw, 500px"
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
 
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
                   <span className="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-[#0a1628] text-xs font-bold px-3 py-1 rounded-full shadow-xs">

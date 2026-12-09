@@ -15,6 +15,9 @@ const DESTINOS_SUGERIDOS = [
   "Punta Cana",
   "Cancún",
   "Cartagena",
+  "Río de Janeiro",
+  "Bogotá",
+  "Panamá",
   "San Andrés",
   "Cusco y Machu Picchu",
   "Miami",
@@ -63,8 +66,14 @@ export default function CotizadorWhatsApp({
     "w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-3.5 text-base text-[#0a1628] focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30";
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 text-left">
-      <p className="text-sm sm:text-base font-extrabold text-[#0a1628] mb-3">{titulo}</p>
+    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-900/5 p-4 sm:p-5 text-left">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <p className="text-sm sm:text-base font-extrabold text-[#0a1628]">{titulo}</p>
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          En vivo
+        </span>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="min-w-0">
           <label htmlFor={`${id}-destino`} className="block text-xs font-bold text-slate-600 mb-1">
@@ -119,10 +128,10 @@ export default function CotizadorWhatsApp({
         target="_blank"
         rel="noopener noreferrer"
         onClick={alCotizar}
-        className="mt-3.5 w-full inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white min-h-[52px] px-6 rounded-xl text-base font-extrabold shadow-md transition-colors"
+        className="btn-wa-pulse mt-3.5 w-full inline-flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white min-h-[52px] px-6 rounded-xl text-base font-extrabold shadow-md shadow-emerald-900/15 transition-all"
       >
         <WhatsAppIcon size={20} />
-        <span>Cotizar por WhatsApp</span>
+        <span>Cotizar Ahora por WhatsApp</span>
       </a>
       <p className="mt-2 text-xs text-slate-500 text-center">
         Te respondemos con precio y fechas disponibles. Sin compromiso.

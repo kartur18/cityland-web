@@ -16,12 +16,12 @@ const PRIMARY_LINKS: {
   flag?: string;
 }[] = [
   { label: "España", href: "/espana", highlight: true, badgeColor: "red", flag: "España" },
+  { label: "Lima–Madrid", href: "/lima-madrid", highlight: true, badgeColor: "red", flag: "España" },
   { label: "Italia", href: "/italia", highlight: true, badgeColor: "sky", flag: "Italia" },
   { label: "Francia", href: "/francia", highlight: true, badgeColor: "sky", flag: "Francia" },
-  { label: "Paquetes Migratorios", href: "/paquetes-migratorios", highlight: true, badgeColor: "red", flag: "Europa" },
-  { label: "Caribe & Miami", href: "/caribe", highlight: true, badgeColor: "sky", flag: "República Dominicana" },
+  { label: "Vacaciones", href: "/vacaciones", highlight: true, badgeColor: "sky", flag: "República Dominicana" },
+  { label: "Migratorios", href: "/paquetes-migratorios" },
   { label: "Cusco", href: "/cusco" },
-  { label: "Perú & Playas", href: "/peru" },
   { label: "Visas", href: "/visas" },
 ];
 

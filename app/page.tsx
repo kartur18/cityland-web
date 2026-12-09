@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProofBar from "@/components/ProofBar";
 import Destinos from "@/components/Destinos";
+import RutasEstrellaSEO from "@/components/RutasEstrellaSEO";
 import Migratorio from "@/components/Migratorio";
 import ConfianzaReal from "@/components/ConfianzaReal";
 import FAQ from "@/components/FAQ";
@@ -26,6 +27,9 @@ export default function LandingPage() {
 
         {/* 3. Catálogo Fotográfico de Destinos Más Vendidos */}
         <Destinos />
+
+        {/* 3.5 Rutas Estrella y Enlaces Directos */}
+        <RutasEstrellaSEO />
 
         {/* 4. Franja Limpia de Respaldo */}
         <ProofBar />
