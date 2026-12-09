@@ -2,8 +2,10 @@ import SchemaOrg from "@/components/SchemaOrg";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProofBar from "@/components/ProofBar";
+import CategoriasExploracion from "@/components/CategoriasExploracion";
 import Destinos from "@/components/Destinos";
 import Migratorio from "@/components/Migratorio";
+import ComoReservar from "@/components/ComoReservar";
 import FAQ from "@/components/FAQ";
 import Mapa from "@/components/Mapa";
 import Footer from "@/components/Footer";
@@ -17,19 +19,25 @@ export default function LandingPage() {
       <Navbar />
 
       <main id="main-content">
-        {/* 1. Atención e Interés: Propuesta clara + Cotizador + Oferta estrella */}
+        {/* 1. Banner Panorámico + Buscador Horizontal Único */}
         <Hero />
 
-        {/* 2. Confianza instantánea */}
+        {/* 2. Franja de Respaldo Oficial */}
         <ProofBar />
 
-        {/* 3. Deseo: Los paquetes más vendidos y enlaces a los 11 destinos estrella */}
+        {/* 3. Explora por Tipo de Viaje (4 Puertas Visuales) */}
+        <CategoriasExploracion />
+
+        {/* 4. Catálogo de Destinos Más Vendidos + Enlaces Directos */}
         <Destinos />
 
-        {/* 4. Comparador de planes Europa Solo Ida ($799 · $899 · $999) */}
+        {/* 5. Planes Especiales Europa Solo Ida ($799 · $899 · $999) */}
         <Migratorio />
 
-        {/* 5. Objeciones resueltas y Oficina física */}
+        {/* 6. Cómo Reservar en 3 Pasos */}
+        <ComoReservar />
+
+        {/* 7. Preguntas Frecuentes y Oficina Física */}
         <FAQ />
         <Mapa />
       </main>
