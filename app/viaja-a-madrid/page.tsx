@@ -11,10 +11,9 @@ import MedicionLanding from "@/components/viaja-a-madrid/MedicionLanding";
 import PixelChatGPT from "@/components/viaja-a-madrid/PixelChatGPT";
 import { CONTENEDOR, Confianza, Encabezado, Meses, Pasos, Planifica, Requisitos } from "@/components/viaja-a-madrid/Secciones";
 import { HORARIO, PRECIO_ANTICIPADO, URL_FUENTE_REQUISITOS, URL_LANDING } from "@/lib/viaja-a-madrid";
+import { ROBOTS_INDEXABLE } from "@/lib/indexacion";
 import e from "./viaja.module.css";
 
-// Landing para anuncios de pago: sin indexar (no debe competir con /vuelos/lima-madrid ni con las páginas de España) y
-// fuera de los sitemaps. Los anuncios la abren igual: noindex no impide que la plataforma la revise.
 const TITULO = "Vuelos Lima a Madrid Ida y Vuelta desde US$999 | Cityland Travel";
 const DESCRIPCION = "Cotiza boletos Lima–Madrid ida y vuelta desde US$999 para viajar en abril, mayo o junio de 2027. Atención personalizada en Cityland Travel.";
 
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
   title: TITULO,
   description: DESCRIPCION,
   alternates: { canonical: URL_LANDING },
-  robots: { index: false, follow: true },
+  robots: ROBOTS_INDEXABLE,
   openGraph: {
     type: "website",
     url: URL_LANDING,

@@ -6,7 +6,7 @@ import ts from "typescript";
 
 const RAIZ = process.cwd();
 const STUBS = path.join(RAIZ, "scripts", "_stubs");
-const EXTS = [".ts", ".tsx", "/index.ts", "/index.tsx"];
+const EXTS = [".ts", ".tsx", ".json", "/index.ts", "/index.tsx"];
 
 function probar(base) {
   if (existsSync(base) && /\.(tsx?|mjs|js)$/.test(base)) return base;

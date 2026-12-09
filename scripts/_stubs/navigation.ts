@@ -13,3 +13,6 @@ export function useSearchParams() {
 export function redirect(): never {
   throw new Error("REDIRECT");
 }
+export function permanentRedirect(): never {
+  throw new Error("PERMANENT_REDIRECT");
+}

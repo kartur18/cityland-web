@@ -47,7 +47,7 @@ export default function Hero() {
               </strong>
             </p>
 
-            {/* Accesos rápidos a las 4 rutas más pedidas */}
+            {/* Accesos rápidos a las rutas más pedidas */}
             <div className="flex flex-wrap items-center gap-2 mb-6">
               <Link
                 href="/espana"
@@ -55,6 +55,13 @@ export default function Hero() {
               >
                 <FlagIcon pais="España" className="w-3.5 h-2.5" />
                 <span>España solo ida desde $799</span>
+              </Link>
+              <Link
+                href="/lima-madrid"
+                className="inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors whitespace-nowrap"
+              >
+                <FlagIcon pais="España" className="w-3.5 h-2.5" />
+                <span>Madrid ida y vuelta desde $1,150</span>
               </Link>
               <Link
                 href="/italia"
@@ -71,11 +78,11 @@ export default function Hero() {
                 <span>Francia solo ida desde {formatoUSD(tarifasMigratorio("Francia").promo)}</span>
               </Link>
               <Link
-                href="/caribe"
+                href="/vacaciones"
                 className="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors whitespace-nowrap"
               >
                 <FlagIcon pais="República Dominicana" className="w-3.5 h-2.5" />
-                <span>Caribe All Inclusive</span>
+                <span>Vacaciones Todo Incluido</span>
               </Link>
             </div>
 

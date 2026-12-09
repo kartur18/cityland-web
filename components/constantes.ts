@@ -389,7 +389,7 @@ export const PAQUETES_COMPLETOS: PaqueteTuristico[] = [
     precioRegularUSD: 1390,
     tag: "TODO INCLUIDO · TOP CARIBE",
     tagColor: "hot",
-    img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=85",
+    img: "/images/destinos/punta-cana.webp",
     alt: "Paquete Punta Cana All Inclusive desde Lima - Resort 5 estrellas frente al mar",
     tituloComercial: "Punta Cana Paradisíaco All Inclusive",
     resaltado: "Resort 5★ Frente al Mar + Todo Incluido 24h + Isla Saona",
@@ -461,7 +461,7 @@ export const PAQUETES_COMPLETOS: PaqueteTuristico[] = [
     precioRegularUSD: 1050,
     tag: "VUELO DIRECTO · SOLO DNI",
     tagColor: "hot",
-    img: "https://images.unsplash.com/photo-1583531352515-8884af319dc1?w=1200&q=85",
+    img: "/images/destinos/cartagena.webp",
     alt: "Viajes a Cartagena desde Lima - Ciudad amurallada colonial y playas",
     tituloComercial: "Cartagena Colonial & Playas de Barú",
     resaltado: "Vuelo Directo + Hotel en Bocagrande + Isla Barú",
@@ -484,6 +484,41 @@ export const PAQUETES_COMPLETOS: PaqueteTuristico[] = [
     tipoViaje: "escapada",
   },
   {
+    id: "bogota-monserrate-zipaquira",
+    slug: "bogota",
+    ciudad: "Bogotá & Zipaquirá",
+    pais: "Colombia",
+    bandera: "🇨🇴",
+    categoria: "caribe",
+    duracion: "4 Días / 3 Noches",
+    precioUSD: 649,
+    precioSoles: 2435,
+    precioRegularUSD: 790,
+    tag: "VUELO DIRECTO · SOLO DNI",
+    tagColor: "promo",
+    img: "https://images.unsplash.com/photo-1568632234157-ce7aecd03d0d?w=1200&q=85",
+    alt: "Viajes a Bogotá desde Lima - Monserrate, La Candelaria y Catedral de Sal de Zipaquirá",
+    tituloComercial: "Bogotá Cultural, Monserrate & Zipaquirá",
+    resaltado: "Vuelo Directo + Hotel + Monserrate + Catedral de Sal",
+    inclusiones: {
+      vuelo: true,
+      hotel: "Hotel 4★ en zona norte / Chapinero",
+      alimentacion: "Desayunos buffet incluidos",
+      traslados: true,
+      seguro: "Asistencia médica",
+      tour: "Monserrate & Catedral de Sal de Zipaquirá",
+    },
+    toursDestacados: ["Ascenso a Monserrate", "Catedral de Sal de Zipaquirá", "City Tour La Candelaria & Museo del Oro"],
+    descripcion: "Escapada ideal a Bogotá saliendo desde Lima solo con tu DNI. Disfruta de la gastronomía colombiana, sube al cerro Monserrate y conoce la famosa Catedral de Sal subterránea.",
+    itinerario: [
+      "Día 1: Vuelo directo Lima ➔ Bogotá. Traslado al hotel y tarde libre en Zona T / Parque de la 93.",
+      "Día 2: City tour por La Candelaria, Plaza de Bolívar, Museo del Oro y ascenso en teleférico a Monserrate.",
+      "Día 3: Excursión de día completo a la Catedral de Sal de Zipaquirá y pueblo colonial.",
+      "Día 4: Mañana libre para compras y traslado al aeropuerto para vuelo de retorno a Lima.",
+    ],
+    tipoViaje: "escapada",
+  },
+  {
     id: "medellin-guatape",
     slug: "medellin",
     ciudad: "Medellín & Guatapé",
@@ -491,8 +526,8 @@ export const PAQUETES_COMPLETOS: PaqueteTuristico[] = [
     bandera: "🇨🇴",
     categoria: "caribe",
     duracion: "4 Días / 3 Noches",
-    precioUSD: 589,
-    precioSoles: 2208,
+    precioUSD: 649,
+    precioSoles: 2435,
     precioRegularUSD: 760,
     tag: "TENDENCIA · SOLO DNI",
     tagColor: "promo",
@@ -1274,7 +1309,7 @@ export const DESTINOS_CARIBE: Destino[] = PAQUETES_COMPLETOS
 // Paquete migratorio a España: solo ida + gestión (pasaje de ida, retorno reservado, hotel, seguro).
 export const PRECIO_MIGRATORIO_DESDE = 799;
 // Pasaje Lima-Madrid ida y vuelta (producto distinto del paquete migratorio).
-export const PRECIO_IDA_VUELTA_MADRID_DESDE = 1250;
+export const PRECIO_IDA_VUELTA_MADRID_DESDE = 1150;
 export const PRECIO_DESDE_CARIBE = 589;
 
 // ── Preguntas Frecuentes (FAQ) ──
