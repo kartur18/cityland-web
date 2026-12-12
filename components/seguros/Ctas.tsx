@@ -16,7 +16,7 @@ export function BotonPortada({ href, texto }: { href: string; texto: string }) {
     <a
       href={href}
       {...EXTERNO}
-      className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#ff6a3d] px-7 text-base font-extrabold text-white shadow-lg shadow-orange-900/20 hover:bg-[#f05a2c]"
+      className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#d9381e] px-7 text-base font-extrabold text-white shadow-lg shadow-orange-900/20 hover:bg-[#b91c1c]"
     >
       <WhatsAppIcon size={20} />
       {texto}
@@ -64,7 +64,7 @@ export function DudaSeguro({ ruta, pregunta }: { ruta: string; pregunta: string 
 // Cierre: banda coral con botón oscuro cuadrado.
 export function CierreSeguro({ ruta, titulo, mensaje }: { ruta: string; titulo: string; mensaje: string }) {
   return (
-    <section className="rounded-3xl bg-gradient-to-br from-[#ff6a3d] to-[#e8452a] p-6 sm:p-10 text-white">
+    <section className="rounded-3xl bg-gradient-to-br from-[#d9381e] to-[#b91c1c] p-6 sm:p-10 text-white">
       <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="space-y-2">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-balance">{titulo}</h2>

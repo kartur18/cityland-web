@@ -23,7 +23,7 @@ export default function BarraMovil() {
         rel="noopener noreferrer"
         tabIndex={ocultar ? -1 : undefined}
         onClick={() => evento("whatsapp_click", { zona: "Barra móvil" })}
-        className="mx-auto flex min-h-[48px] max-w-md items-center justify-center gap-2.5 rounded-xl bg-[#16a34a] px-4 text-[15px] font-bold text-white active:scale-[0.98]"
+        className="mx-auto flex min-h-[48px] max-w-md items-center justify-center gap-2.5 rounded-xl bg-[#15803d] hover:bg-[#166534] px-4 text-[15px] font-bold text-white active:scale-[0.98]"
       >
         <WhatsAppIcon size={20} />
         Cotizar por WhatsApp

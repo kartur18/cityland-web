@@ -211,7 +211,7 @@ export default function PanamaMedellinLanding() {
       <Footer />
 
       {/* ── STICKY MOBILE ── */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden p-2.5 bg-white/95 backdrop-blur border-t border-gray-200">
+      <div className="fixed bottom-0 left-0 right-0 z-30 md:hidden px-2.5 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur border-t border-gray-200">
         <a
           href={WA}
           target="_blank"

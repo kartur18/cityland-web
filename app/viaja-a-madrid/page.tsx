@@ -214,7 +214,7 @@ export default function ViajaAMadridPage() {
               <Link href="/politicas" className="inline-flex min-h-[44px] items-center underline">
                 Términos y condiciones
               </Link>
-              <Link href="/politicas" className="inline-flex min-h-[44px] items-center underline">
+              <Link href="/libro-de-reclamaciones" className="inline-flex min-h-[44px] items-center underline">
                 Libro de reclamaciones
               </Link>
               <Link href="/" className="inline-flex min-h-[44px] items-center underline">

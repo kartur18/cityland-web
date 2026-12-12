@@ -18,7 +18,7 @@ export default function BurbujaWhatsApp() {
       tabIndex={ocultar ? -1 : undefined}
       aria-hidden={ocultar || undefined}
       onClick={() => evento("whatsapp_click", { zona: "Burbuja flotante" })}
-      className={`fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 rounded-full bg-[#16a34a] px-5 py-3.5 text-sm font-bold text-white shadow-xl transition-all duration-300 hover:bg-[#15803d] md:inline-flex ${
+      className={`fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 rounded-full bg-[#15803d] px-5 py-3.5 text-sm font-bold text-white shadow-xl transition-all duration-300 hover:bg-[#166534] md:inline-flex ${
         ocultar ? "pointer-events-none translate-y-3 opacity-0" : "opacity-100"
       }`}
     >

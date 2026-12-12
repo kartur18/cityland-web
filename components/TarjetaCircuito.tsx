@@ -24,7 +24,7 @@ export default function TarjetaCircuito({ c }: { c: Circuito }) {
             {c.dias} días · {c.noches} noches
           </span>
           <span
-            className={`absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-xs font-extrabold ${c.tipo === "vuelo" ? "bg-emerald-500 text-white" : "bg-white/95 text-[#0a1628]"}`}
+            className={`absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-xs font-extrabold ${c.tipo === "vuelo" ? "bg-emerald-700 text-white" : "bg-white/95 text-[#0a1628]"}`}
           >
             {c.tipo === "vuelo" ? `Con vuelo desde ${c.origen}` : c.tipo === "crucero" ? "Solo crucero" : "Sin vuelo"}
           </span>

@@ -63,7 +63,7 @@ export function Portada({ l, wa }: { l: LandingSeguro; wa: string }) {
               ))}
             </ul>
           )}
-          <p className="mt-3 text-[11px] text-slate-400">Revisado con fuentes oficiales el {CONSULTADO}</p>
+          <p className="mt-3 text-[11px] text-slate-600">Revisado con fuentes oficiales el {CONSULTADO}</p>
         </div>
       </div>
     </section>
@@ -131,7 +131,7 @@ export function BloqueSeccion({ s }: { s: Seccion }) {
           <ol className="space-y-2.5 max-w-3xl">
             {s.lista.map((x, i) => (
               <li key={x} className="flex items-start gap-3 text-base text-slate-700">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ff6a3d] text-sm font-extrabold text-white">{i + 1}</span>
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#d9381e] text-sm font-extrabold text-white">{i + 1}</span>
                 {x}
               </li>
             ))}

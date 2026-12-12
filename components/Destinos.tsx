@@ -140,7 +140,7 @@ export default function Destinos() {
                         className={`inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm ${
                           paquete.tagColor === "hot"
                             ? "bg-amber-400 text-[#0a1628]"
-                            : "bg-emerald-500 text-white"
+                            : "bg-emerald-700 text-white"
                         }`}
                       >
                         {paquete.tag}

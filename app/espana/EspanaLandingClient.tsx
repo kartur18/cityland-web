@@ -11,6 +11,7 @@ import { textoPrecio } from "@/lib/formato-precio";
 import NotaPrecio from "@/components/NotaPrecio";
 import AvisoRegresoReservado from "@/components/AvisoRegresoReservado";
 import GuiasEspana from "@/components/GuiasEspana";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import StatsCounter from "@/app/espana/_components/StatsCounter";
 
 export const PAQUETES_ESPANA = [
@@ -327,7 +328,7 @@ export default function EspanaLandingClient() {
                   </div>
 
                   <div className="p-5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
                       {p.lugar}
                     </span>
                     <h3 className="text-xl font-black text-[#0a1628] mt-0.5">
@@ -585,6 +586,7 @@ export default function EspanaLandingClient() {
       </section>
 
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }
