@@ -32,7 +32,7 @@ const COLECCIONES = [
     subtitulo: "Río de Janeiro, Bogotá, Panamá y Miami",
     precio: "Desde $649",
     href: "/destinos",
-    img: "/images/destinos/rio-de-janeiro.webp",
+    img: "/images/destinos/rio.webp",
     badge: "Salidas 2026",
   },
 ];
