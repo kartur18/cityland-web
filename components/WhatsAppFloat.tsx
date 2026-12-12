@@ -32,12 +32,12 @@ export default function WhatsAppFloat({ href, titulo, subtitulo }: { href?: stri
       {/* Mobile bottom bar */}
       <aside
         aria-label="Barra de contacto móvil"
-        className="hidden max-md:block fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-xl p-2.5 px-4 shadow-[0_-2px_16px_rgba(0,0,0,.08)] border-t border-slate-100"
+        className="hidden max-md:block fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-xl pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] px-4 shadow-[0_-2px_16px_rgba(0,0,0,.08)] border-t border-slate-100"
       >
         <div className="flex gap-2 items-center">
           <div className="flex-1 min-w-0">
             <strong className="text-[12px] text-[#0a1628] block font-bold truncate">{titulo ?? "Separa tu paquete con un adelanto"}</strong>
-            <span className="text-[10px] text-slate-500 flex items-center gap-1">{subtitulo ?? "Escríbenos y te cotizamos por WhatsApp"}</span>
+            <span className="text-[11px] text-slate-600 flex items-center gap-1">{subtitulo ?? "Escríbenos y te cotizamos por WhatsApp"}</span>
           </div>
           <a
             href={hrefDinamico}

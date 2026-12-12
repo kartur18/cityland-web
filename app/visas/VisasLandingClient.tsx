@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import FlagIcon from "@/components/icons/FlagIcon";
 import NotaPrecio from "@/components/NotaPrecio";
@@ -356,21 +357,10 @@ export default function VisasLandingClient({ children }: { children?: React.Reac
 
       <Footer />
 
-      {/* 6. Botón Flotante */}
-      <div className="fixed bottom-5 right-5 z-50">
-        <a
-          href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo asesoría para tramitar mi visa.")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-wa-pulse flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
-          aria-label="Asesoría de Visas por WhatsApp"
-        >
-          <WhatsAppIcon size={22} />
-          <span className="hidden sm:inline font-bold text-xs sm:text-sm">
-            Asesoría de Visas
-          </span>
-        </a>
-      </div>
+      <WhatsAppFloat
+        href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Deseo asesoría para tramitar mi visa.")}`}
+        titulo="Asesoría de Visas"
+      />
     </div>
   );
 }

@@ -103,7 +103,7 @@ export default function PanamaMedellinLanding() {
             { img: "/images/paquetes/panama-medellin/chiva-medellin.png", t: "Recorrido en Chiva", sub: "Experiencia tradicional paisa" },
           ].map((d, i) => (
             <div key={i} className="relative h-56 rounded-2xl overflow-hidden shadow-sm group">
-              <Image src={d.img} alt={d.t} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Image src={d.img} alt={d.t} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
                 <div className="text-white font-bold text-base leading-tight">{d.t}</div>

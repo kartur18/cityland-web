@@ -42,7 +42,7 @@ export default function LibroDeReclamacionesPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-slate-50 min-h-screen pt-28 pb-20">
+      <main className="bg-slate-50 min-h-screen pt-8 sm:pt-10 pb-20">
         <div className="max-w-[760px] mx-auto px-4 sm:px-5 space-y-6">
           {virtual ? (
             <>

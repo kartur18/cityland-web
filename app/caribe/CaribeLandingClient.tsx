@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import PlaneIcon from "@/components/icons/PlaneIcon";
 import FlagIcon from "@/components/icons/FlagIcon";
@@ -379,21 +380,10 @@ export default function CaribeLandingClient() {
 
       <Footer />
 
-      {/* 6. Botón Flotante de WhatsApp */}
-      <div className="fixed bottom-5 right-5 z-50">
-        <a
-          href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Vi su landing de Caribe y América y deseo cotizar mi viaje.")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-wa-pulse flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-xl cursor-pointer"
-          aria-label="Cotizar por WhatsApp"
-        >
-          <WhatsAppIcon size={22} />
-          <span className="hidden sm:inline font-bold text-xs sm:text-sm">
-            Cotizar Paquete
-          </span>
-        </a>
-      </div>
+      <WhatsAppFloat
+        href={`https://wa.me/51944103890?text=${encodeURIComponent("¡Hola Cityland Travel! Vi su landing de Caribe y América y deseo cotizar mi viaje.")}`}
+        titulo="Cotizar Paquete Caribe & América"
+      />
     </div>
   );
 }
