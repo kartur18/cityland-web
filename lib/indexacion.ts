@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ofertaRedirigida } from "@/lib/ofertas-redirigidas";
 import { VARIANTE_A_PRINCIPAL } from "@/lib/variantes-ofertas";
+import { VARIANTE_A_PRINCIPAL_DIC_2026 } from "@/lib/variantes-ofertas-dic-2026";
 import { esRutaVacLiberada } from "@/lib/vacaciones/paginas";
 import { esRutaLMLiberada } from "@/lib/lima-madrid/paginas";
 
@@ -9,7 +10,7 @@ import { esRutaLMLiberada } from "@/lib/lima-madrid/paginas";
 // su página principal (competían entre sí en Google por la misma búsqueda).
 export function esIndexable(ruta: string): boolean {
   if (ruta.startsWith("/admin") || ruta.startsWith("/api")) return false;
-  if (VARIANTE_A_PRINCIPAL.has(ruta)) return false;
+  if (VARIANTE_A_PRINCIPAL.has(ruta) || VARIANTE_A_PRINCIPAL_DIC_2026.has(ruta)) return false;
   if (ruta.startsWith("/ofertas/") && ofertaRedirigida(ruta.slice("/ofertas/".length))) return false;
   if (ruta.startsWith("/vacaciones/") && !esRutaVacLiberada(ruta)) return false;
   if (ruta.startsWith("/lima-madrid/") && !esRutaLMLiberada(ruta)) return false;
