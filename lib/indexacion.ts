@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { ofertaRedirigida } from "@/lib/ofertas-redirigidas";
+import { VARIANTE_A_PRINCIPAL } from "@/lib/variantes-ofertas";
 import { esRutaVacLiberada } from "@/lib/vacaciones/paginas";
 import { esRutaLMLiberada } from "@/lib/lima-madrid/paginas";
 
-// Todas las landings públicas son indexables; quedan fuera únicamente las rutas privadas (/admin, /api),
-// las ofertas que redirigen en next.config.ts y las tandas futuras que aún devuelven 404.
+// Todas las landings públicas son indexables; quedan fuera las rutas privadas (/admin, /api), las ofertas que
+// redirigen en next.config.ts, las tandas futuras que aún devuelven 404 y las variantes de una oferta que ya tiene
+// su página principal (competían entre sí en Google por la misma búsqueda).
 export function esIndexable(ruta: string): boolean {
   if (ruta.startsWith("/admin") || ruta.startsWith("/api")) return false;
+  if (VARIANTE_A_PRINCIPAL.has(ruta)) return false;
   if (ruta.startsWith("/ofertas/") && ofertaRedirigida(ruta.slice("/ofertas/".length))) return false;
   if (ruta.startsWith("/vacaciones/") && !esRutaVacLiberada(ruta)) return false;
   if (ruta.startsWith("/lima-madrid/") && !esRutaLMLiberada(ruta)) return false;
