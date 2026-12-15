@@ -1,4 +1,5 @@
 import { PRECIO_IDA_VUELTA_MADRID_DESDE, PRECIO_MIGRATORIO_DESDE } from "@/components/constantes";
+import { tarifasMigratorio } from "@/lib/precios-migratorio";
 
 // Guías de requisitos escritas a mano y verificadas en fuentes oficiales (24-oct-2026).
 // Reemplazan a la plantilla de venta en /viajes/<slug>: quien busca "requisitos para viajar a…" quiere una guía.
@@ -233,6 +234,20 @@ ${BLOQUE_EES_ETIAS}
     FUENTE_CONSULADO_ESPANA,
   ],
   destinoCotizador: "Italia",
+  productos: [
+    {
+      titulo: "Paquetes a Italia desde Lima",
+      detalle: "Vuelo, hotel y seguro para tu viaje. Te armamos el plan según tus fechas y separas con un adelanto.",
+      precio: "Cotiza por WhatsApp",
+      href: "/paquetes-a-italia",
+    },
+    {
+      titulo: "Paquete migratorio a Italia",
+      detalle: "Pasaje de ida emitido con reserva de regreso, hotel y seguro. El regreso no va emitido.",
+      precio: `Desde $${tarifasMigratorio("Italia").promo}`,
+      href: "/italia",
+    },
+  ],
 };
 
 const CURAZAO: GuiaRequisitos = {
@@ -351,7 +366,7 @@ const PUNTA_CANA: GuiaRequisitos = {
   h1: "Requisitos para viajar a Punta Cana desde Perú en 2026",
   tituloSeo: "Requisitos para Viajar a Punta Cana desde Perú 2026 (Sin Visa + E-Ticket)",
   descripcion:
-    "Viaja a Punta Cana sin visa desde Perú: pasaporte, E-Ticket gratis, reserva de hotel y paquetes Todo Incluido desde $1,190.",
+    "Viaja a Punta Cana sin visa desde Perú: pasaporte, E-Ticket gratis, reserva de hotel y paquetes Todo Incluido desde $1,199.",
   actualizado: ACTUALIZADO,
   fechaIso: FECHA_ISO,
   respuestaCorta: [
@@ -435,6 +450,20 @@ const PUNTA_CANA: GuiaRequisitos = {
     { nombre: "E-Ticket oficial de Migración de República Dominicana", url: "https://eticket.migracion.gob.do/" },
   ],
   destinoCotizador: "Punta Cana",
+  productos: [
+    {
+      titulo: "Punta Cana todo incluido con vuelo",
+      detalle: "Vuelo desde Lima, resort frente al mar con comidas y bebidas, y traslados. Sin visa.",
+      precio: "Desde $1,199",
+      href: "/vacaciones/punta-cana",
+    },
+    {
+      titulo: "Pasajes Lima–Punta Cana",
+      detalle: "Solo el vuelo, si ya tienes tu hotel.",
+      precio: "Desde $540",
+      href: "/vuelos/lima-punta-cana",
+    },
+  ],
 };
 
 const DUBAI: GuiaRequisitos = {
@@ -502,6 +531,14 @@ const DUBAI: GuiaRequisitos = {
     },
   ],
   destinoCotizador: "Dubái",
+  productos: [
+    {
+      titulo: "Paquetes a Dubái desde Lima",
+      detalle: "Vuelo, hotel y traslados. Sin trámite de visa antes de viajar.",
+      precio: "Desde $1,929",
+      href: "/paquetes-a-dubai",
+    },
+  ],
 };
 
 const FRANCIA: GuiaRequisitos = {
@@ -594,6 +631,20 @@ ${BLOQUE_EES_ETIAS}
     },
   ],
   destinoCotizador: "París",
+  productos: [
+    {
+      titulo: "Paquetes a Francia desde Lima",
+      detalle: "Vuelo, hotel y seguro para tu viaje. Te armamos el plan según tus fechas y separas con un adelanto.",
+      precio: "Cotiza por WhatsApp",
+      href: "/paquetes-a-francia",
+    },
+    {
+      titulo: "Paquete migratorio a Francia",
+      detalle: "Pasaje de ida emitido con reserva de regreso, hotel y seguro. El regreso no va emitido.",
+      precio: `Desde $${tarifasMigratorio("Francia").promo}`,
+      href: "/francia",
+    },
+  ],
 };
 
 export const GUIAS_REQUISITOS: Readonly<Record<string, GuiaRequisitos>> = {
