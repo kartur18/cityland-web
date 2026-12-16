@@ -31,6 +31,7 @@ import { LANDINGS_PRACTICO } from "@/lib/landings-espana-practico";
 import { fechaTandaVigente, paginasLiberadas, rutaVac } from "@/lib/vacaciones/paginas";
 import { fechaTandaVigenteLM, paginasLiberadasLM, rutaLM } from "@/lib/lima-madrid/paginas";
 import { LANDINGS_RUTAS_BARCELONA, LANDINGS_RUTAS_PERU } from "@/lib/landings-espana-rutas";
+import { obtenerCategorias, obtenerPaquetes } from "@/lib/megatravel/catalogo";
 
 // Fuente única de URLs indexables: cada URL vive en un solo sitemap hijo.
 // Respaldo si a un sitemap nuevo todavía le falta su fecha en lib/fechas-sitemap.json.
@@ -61,6 +62,7 @@ export const IDS_SITEMAP = [
   "vacaciones",
   // Superlandings Lima–Madrid ida y vuelta (6-dic-2026): 3,000 por tandas de 500 cada 2 semanas (lib/lima-madrid/paginas.ts).
   "lima-madrid",
+  "internacionales",
 ] as const;
 
 export type IdSitemap = (typeof IDS_SITEMAP)[number];
@@ -244,6 +246,11 @@ const GRUPOS: Record<IdSitemap, () => string[]> = {
   visas: () => GUIAS_VISA.map(rutaGuiaVisa),
   vacaciones: () => ["/vacaciones", "/vacaciones/todo-incluido", ...paginasLiberadas().map(rutaVac)],
   "lima-madrid": () => paginasLiberadasLM().map(rutaLM),
+  internacionales: () => [
+    "/viajes-internacionales",
+    ...obtenerCategorias().map((c) => `/viajes-internacionales/${c.slug}`),
+    ...obtenerPaquetes().map((p) => `/viajes-internacionales/paquete/${p.slug}`),
+  ],
 };
 
 // Se anuncian a Google solo las páginas indexables (ver lib/indexacion.ts); el sitemap y el meta robots usan la misma regla.
