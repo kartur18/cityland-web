@@ -318,16 +318,14 @@ export default function EspanaLandingClient() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                       className="object-cover"
                     />
-                    <div className="absolute top-3 left-3">
-                      <span
-                        className={`text-[11px] font-extrabold uppercase px-3 py-1 rounded-full shadow-xs ${p.tagColor}`}
-                      >
-                        {p.tag}
-                      </span>
-                    </div>
                   </div>
 
                   <div className="p-5">
+                    <span
+                      className={`inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-md mb-2 ${p.tagColor}`}
+                    >
+                      {p.tag}
+                    </span>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
                       {p.lugar}
                     </span>
@@ -336,7 +334,7 @@ export default function EspanaLandingClient() {
                     </h3>
 
                     <p className="text-xs font-semibold text-red-600 mt-1 min-h-[34px] flex items-center">
-                      📅 {p.temporada}
+                      {p.temporada}
                     </p>
 
                     <div className="my-4 py-3.5 border-y border-slate-100">
