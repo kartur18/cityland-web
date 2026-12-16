@@ -2,6 +2,7 @@ import SchemaOrg from "@/components/SchemaOrg";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import CategoriasExploracion from "@/components/CategoriasExploracion";
+import SeccionHomeInternacionales from "@/components/viajes-internacionales/SeccionHomeInternacionales";
 import Destinos from "@/components/Destinos";
 import Migratorio from "@/components/Migratorio";
 import ComoReservar from "@/components/ComoReservar";
@@ -23,6 +24,9 @@ export default function LandingPage() {
 
         {/* 2. Explora por Tipo de Viaje (4 Puertas Visuales) */}
         <CategoriasExploracion />
+
+        {/* 3. Viajes Internacionales y Ofertas 2x1 */}
+        <SeccionHomeInternacionales />
 
         {/* 4. Catálogo de Destinos Más Vendidos + Enlaces Directos */}
         <Destinos />

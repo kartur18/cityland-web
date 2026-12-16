@@ -107,6 +107,12 @@ export default function Footer({ sinCotizador = false }: { sinCotizador?: boolea
               Destinos Internacionales
             </h3>
             <div className="space-y-1 text-xs">
+              <Link href="/viajes-internacionales/2x1" className="flex min-h-9 items-center text-emerald-300 hover:text-emerald-200 font-bold transition-colors">
+                Ofertas 2x1 Internacionales
+              </Link>
+              <Link href="/viajes-internacionales" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Viajes Internacionales (183 programas)</Link>
+              <Link href="/viajes-internacionales/turquia-y-dubai" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Turquía y Dubái</Link>
+              <Link href="/viajes-internacionales/europa" className="flex min-h-9 items-center text-slate-300 hover:text-white transition-colors">Circuitos por Europa</Link>
               <Link href="/paquetes-migratorios" className="flex min-h-9 items-center gap-1.5 text-amber-300 hover:text-amber-200 font-bold transition-colors">
                 <FlagIcon pais="Europa" className="w-3.5 h-2.5 shrink-0" />
                 <span>Paquetes migratorios (solo ida desde $799)</span>

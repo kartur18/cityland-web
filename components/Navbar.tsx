@@ -20,6 +20,7 @@ const PRIMARY_LINKS: {
   { label: "Italia", href: "/italia", highlight: true, badgeColor: "sky", flag: "Italia" },
   { label: "Francia", href: "/francia", highlight: true, badgeColor: "sky", flag: "Francia" },
   { label: "Vacaciones", href: "/vacaciones", highlight: true, badgeColor: "sky", flag: "República Dominicana" },
+  { label: "2x1 Internacionales", href: "/viajes-internacionales", highlight: true, badgeColor: "red" },
   { label: "Migratorios", href: "/paquetes-migratorios" },
   { label: "Cusco", href: "/cusco" },
   { label: "Visas", href: "/visas" },
