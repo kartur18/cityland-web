@@ -209,7 +209,7 @@ export default function LandingPaquete({ paquete: p }: { paquete: PaqueteMegaTra
 
             {/* Imagen Hero */}
             <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900">
+              <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900">
                 <Image
                   src={p.imagenUrl || p.flyerUrl}
                   alt={`${nombre} - Cityland Travel`}
@@ -391,19 +391,19 @@ export default function LandingPaquete({ paquete: p }: { paquete: PaqueteMegaTra
                   href={rutaPaquete(rel.slug)}
                   className="group rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-300 hover:shadow-md transition-[border-color,box-shadow]"
                 >
-                  <div className="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden">
+                  <div className="relative aspect-video w-full bg-slate-100 overflow-hidden">
                     <Image
                       src={rel.imagenUrl || rel.flyerUrl}
                       alt={formatoTituloCorto(rel.titulo)}
                       fill
                       sizes="(max-width: 768px) 100vw, 360px"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0a1628]/90 text-white text-[11px] font-semibold">
-                      {rel.etiqueta}
-                    </span>
                   </div>
                   <div className="p-4">
+                    <span className="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold mb-1.5">
+                      {rel.etiqueta}
+                    </span>
                     <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600 transition-colors line-clamp-1">
                       {formatoTituloCorto(rel.titulo)}
                     </h3>
