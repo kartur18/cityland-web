@@ -46,7 +46,7 @@ export default function CategoriasExploracion() {
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 block mb-1">
               Elige tu estilo de viaje
             </span>
-            <h2 className="font-[family-name:var(--font-bebas)] text-3xl sm:text-4xl text-[#0a1628] tracking-tight leading-none">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0a1628] tracking-tight leading-none">
               ¿QUÉ ESTÁS BUSCANDO HOY?
             </h2>
           </div>

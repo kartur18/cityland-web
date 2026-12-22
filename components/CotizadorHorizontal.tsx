@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { NUMERO_WHATSAPP_OFICIAL } from "@/components/constantes";
+import { NUMERO_WHATSAPP_OFICIAL } from "@/lib/contacto";
 import { armarMensajeCotizacion, proximosMesesLima, PASAJEROS_OPCIONES } from "@/lib/cotizador";
 
 const DESTINOS_SUGERIDOS = [

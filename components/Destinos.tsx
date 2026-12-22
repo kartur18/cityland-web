@@ -52,7 +52,7 @@ export default function Destinos() {
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 block mb-1">
               Salidas desde Lima · Temporada 2026
             </span>
-            <h2 className="font-[family-name:var(--font-bebas)] text-4xl sm:text-5xl text-[#0a1628] tracking-tight leading-none">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0a1628] tracking-tight leading-none">
               DESTINOS MÁS VENDIDOS
             </h2>
           </div>
@@ -61,6 +61,8 @@ export default function Destinos() {
             {CATEGORIAS.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={catFiltro === cat.id}
                 onClick={() => {
                   setCatFiltro(cat.id);
                   setVerTodos(cat.id !== "all");
@@ -181,7 +183,7 @@ export default function Destinos() {
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-600">
                           Desde
                         </span>
-                        <span className="font-[family-name:var(--font-bebas)] text-3xl sm:text-4xl text-[#0a1628] leading-none">
+                        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-[#0a1628] leading-none">
                           ${paquete.precioUSD.toLocaleString("en-US")}
                         </span>
                         <span className="text-[11px] font-bold text-slate-500">USD</span>

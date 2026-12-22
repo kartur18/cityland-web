@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import CotizadorHorizontal from "@/components/CotizadorHorizontal";
@@ -34,7 +32,7 @@ export default function Hero() {
             <span>Salidas confirmadas desde Lima · Separa hoy con un adelanto</span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-bebas)] text-4xl sm:text-6xl lg:text-[64px] text-[#0a1628] leading-[1.02] tracking-tight mb-4 max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold text-[#0a1628] leading-[1.04] tracking-tight mb-4 max-w-4xl mx-auto">
             Tu próximo viaje a Europa y el Caribe{" "}
             <span className="text-red-600">empieza aquí.</span>
           </h1>

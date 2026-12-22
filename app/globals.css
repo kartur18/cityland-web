@@ -16,7 +16,7 @@
 }
 
 :root {
-  --font-bebas: var(--font-jakarta), sans-serif;
+  --font-display: var(--font-jakarta), sans-serif;
 }
 
 /* ── Gradientes de marca ── */
@@ -313,7 +313,10 @@ html, body {
   .reveal,
   .reveal-left,
   .reveal-right,
-  .animate-fade-up {
+  .reveal-scale,
+  .animate-fade-up,
+  .animate-pulse,
+  .btn-wa-pulse {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

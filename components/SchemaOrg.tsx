@@ -1,3 +1,4 @@
+import { safeJsonLd } from "@/lib/seguridad-http";
 import { TELEFONO_FORMATEADO, FAQS, PAQUETES_COMPLETOS } from "@/components/constantes";
 
 // La organización y el sitio web ya los publica el layout (SCHEMA_ORGANIZACION_CITYLAND); aquí solo va lo propio del inicio.
@@ -48,11 +49,11 @@ export default function SchemaOrg() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(FAQ_SCHEMA) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(OFFERS) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(OFFERS) }}
       />
     </>
   );

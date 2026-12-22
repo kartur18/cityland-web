@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WA_LINK } from "@/components/constantes";
+import { WA_LINK } from "@/lib/contacto";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const PASOS = [
@@ -32,7 +32,7 @@ export default function ComoReservar() {
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 block mb-1">
               Proceso simple y transparente
             </span>
-            <h2 className="font-[family-name:var(--font-bebas)] text-3xl sm:text-4xl text-[#0a1628] tracking-tight leading-none">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0a1628] tracking-tight leading-none">
               ASÍ RESERVAS TU VIAJE CON CITYLAND
             </h2>
           </div>
@@ -62,7 +62,7 @@ export default function ComoReservar() {
               key={paso.numero}
               className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs hover:shadow-md transition-shadow"
             >
-              <span className="font-[family-name:var(--font-bebas)] text-4xl text-red-600/90 leading-none block mb-3">
+              <span className="text-3xl sm:text-4xl font-extrabold tabular-nums text-red-600/90 leading-none block mb-3">
                 {paso.numero}
               </span>
               <h3 className="text-lg font-extrabold text-[#0a1628] mb-2">

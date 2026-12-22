@@ -8,6 +8,8 @@ import { INDICE_MADRID_10K } from "@/lib/catalogo-madrid-10k";
 import { INDICE_PAQUETES_MIGRATORIOS_1000 } from "@/lib/catalogo-paquetes-migratorios-1000";
 import { obtenerGaleriaPorTexto } from "@/lib/imagenes-destinos";
 import { quitarPrecioDeTitulo } from "@/lib/formato-precio";
+import { esIndexable } from "@/lib/indexacion";
+import { obtenerPaquetes, formatoTituloCorto } from "@/lib/megatravel/catalogo";
 
 export interface ItemBuscadorCatalogo {
   slug: string;
@@ -94,6 +96,7 @@ function obtenerIndiceUnificado(): ItemBuscadorCatalogo[] {
   for (let i = 0; i < RUTAS_VUELOS_SEO.length; i++) {
     const r = RUTAS_VUELOS_SEO[i];
     const url = `/vuelos/${r.slug}`;
+    if (!esIndexable(url)) continue;
     const titulo = `Vuelos de ${r.origen} (${r.codigoOrigen}) a ${r.destino} (${r.codigoDestino})`;
     const galeria = obtenerGaleriaPorTexto(`${r.destino} ${r.slug}`);
     lista.push({
@@ -102,7 +105,7 @@ function obtenerIndiceUnificado(): ItemBuscadorCatalogo[] {
       titulo,
       destinoOPais: r.destino,
       cluster: "vuelos",
-      clusterNombre: "Vuelos y Boletos AÃ©reos",
+      clusterNombre: "Vuelos y Boletos Aéreos",
       precioDesdeUSD: r.precioDesdeUSD,
       img: galeria[0],
       searchNorm: normalizarTexto(`${titulo} ${r.origen} ${r.destino} ${r.slug.replace(/-/g, " ")}`),
@@ -129,12 +132,13 @@ function obtenerIndiceUnificado(): ItemBuscadorCatalogo[] {
   for (let i = 0; i < INDICE_MADRID_10K.length; i++) {
     const m = INDICE_MADRID_10K[i];
     const url = `/madrid/${m.slug}`;
+    if (!esIndexable(url)) continue;
     const galeria = obtenerGaleriaPorTexto(`${m.zonaOMunicipio} ${m.slug}`, "espana");
     lista.push({
       slug: `madrid-${m.slug}`,
       url,
       titulo: m.titulo,
-      destinoOPais: "EspaÃ±a",
+      destinoOPais: "España",
       cluster: "mundiales",
       clusterNombre: m.siloNombre,
       precioDesdeUSD: m.precioDesdeUSD,
@@ -145,8 +149,32 @@ function obtenerIndiceUnificado(): ItemBuscadorCatalogo[] {
     });
   }
 
-  INDICE_CACHE = lista;
-  return lista;
+  // Programas internacionales MegaTravel (2x1, Europa, Oriente, Asia, etc.)
+  const programasInt = obtenerPaquetes();
+  for (let i = 0; i < programasInt.length; i++) {
+    const p = programasInt[i];
+    const url = `/viajes-internacionales/paquete/${p.slug}`;
+    if (!esIndexable(url)) continue;
+    const titulo = `${formatoTituloCorto(p.titulo)} (${p.dias} días)`;
+    const destinoOPais = p.ciudades.slice(0, 3).join(", ") || p.etiqueta || "Internacional";
+    lista.push({
+      slug: `int-${p.slug}`,
+      url,
+      titulo,
+      destinoOPais,
+      cluster: "tours",
+      clusterNombre: "Viajes Internacionales y 2x1",
+      precioDesdeUSD: p.precioUsd,
+      img: p.imagenUrl || obtenerGaleriaPorTexto(`${titulo} ${destinoOPais}`)[0],
+      searchNorm: normalizarTexto(
+        `${titulo} ${destinoOPais} ${p.ciudades.join(" ")} ${p.categorias.join(" ")} ${p.etiqueta} viajes internacionales 2x1 ${p.slug.replace(/-/g, " ")}`
+      ),
+    });
+  }
+
+  const filtrada = lista.filter((it) => esIndexable(it.url));
+  INDICE_CACHE = filtrada;
+  return filtrada;
 }
 
 export async function GET(req: NextRequest) {

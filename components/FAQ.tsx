@@ -13,14 +13,15 @@ export default function FAQ() {
           <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 block mb-1">
             Dudas Frecuentes
           </span>
-          <h2 className="font-[family-name:var(--font-bebas)] text-3xl sm:text-4xl text-[#0a1628] tracking-tight leading-none">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0a1628] tracking-tight leading-none">
             PREGUNTAS FRECUENTES
           </h2>
         </div>
 
         <div className="flex flex-col gap-2.5">
-          {FAQS.slice(0, 5).map((faq, i) => {
+          {FAQS.map((faq, i) => {
             const isOpen = openIndex === i;
+            const panelId = `faq-panel-${i}`;
             return (
               <div
                 key={i}
@@ -31,14 +32,17 @@ export default function FAQ() {
                 }`}
               >
                 <button
+                  type="button"
                   onClick={() => setOpenIndex(isOpen ? null : i)}
                   className="w-full flex items-center justify-between px-5 py-4 text-left gap-4 cursor-pointer"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                 >
                   <span className="text-xs sm:text-sm font-bold text-[#0a1628]">
                     {faq.pregunta}
                   </span>
                   <span
+                    aria-hidden="true"
                     className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
                       isOpen ? "bg-[#0a1628] text-white" : "bg-slate-100 text-slate-600"
                     }`}
@@ -47,7 +51,7 @@ export default function FAQ() {
                   </span>
                 </button>
                 {isOpen && (
-                  <p className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                  <p id={panelId} className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                     {faq.respuesta}
                   </p>
                 )}

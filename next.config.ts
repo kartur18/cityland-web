@@ -195,11 +195,6 @@ const nextConfig: NextConfig = {
         destination: "/paquetes-migratorios/:slug*",
         permanent: true,
       },
-      {
-        source: "/sitemap-1000.xml",
-        destination: "/sitemap.xml",
-        permanent: true,
-      },
     ];
   },
 };

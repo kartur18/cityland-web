@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { NUMERO_WHATSAPP_OFICIAL } from "./constantes";
+import { NUMERO_WHATSAPP_OFICIAL } from "@/lib/contacto";
 
 declare global {
   interface Window {

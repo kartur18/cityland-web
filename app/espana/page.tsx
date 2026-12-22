@@ -5,6 +5,7 @@ import {
   optimizarMetaDescriptionSEO,
 } from "@/lib/seo-arquitectura";
 import { textoPrecio } from "@/lib/formato-precio";
+import { safeJsonLd } from "@/lib/seguridad-http";
 
 const rawTitle =
   "Paquete migratorio España desde $799 en Lima | Cityland";
@@ -134,42 +135,6 @@ const JSON_LD_ESPANA = {
       },
     },
     {
-      "@type": ["TravelAgency", "LocalBusiness"],
-      name: "Cityland Travel",
-      legalName: "Cityland Group E.I.R.L.",
-      url: "https://citylandtravel.com",
-      taxID: "20614914239",
-      telephone: "+51944103890",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Av. Antúnez de Mayolo N. 814",
-        addressLocality: "Los Olivos",
-        addressRegion: "Lima",
-        postalCode: "15304",
-        addressCountry: "PE",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: -11.9556,
-        longitude: -77.0642,
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-          ],
-          opens: "09:00",
-          closes: "19:00",
-        },
-      ],
-    },
-    {
       "@type": "FAQPage",
       mainEntity: [
         {
@@ -198,7 +163,7 @@ export default function EspanaPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_ESPANA) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(JSON_LD_ESPANA) }}
       />
       <EspanaLandingClient />
     </>

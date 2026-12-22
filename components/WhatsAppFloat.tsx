@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { NUMERO_WHATSAPP_OFICIAL } from "@/components/constantes";
+import { NUMERO_WHATSAPP_OFICIAL } from "@/lib/contacto";
 
 // En las páginas de paquetes la barra del celular muestra el precio y abre el mensaje de ese paquete.
 export default function WhatsAppFloat({ href, titulo, subtitulo }: { href?: string; titulo?: string; subtitulo?: string } = {}) {

@@ -1,12 +1,42 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { WA_LINK, TELEFONO, TELEFONO_FORMATEADO } from "@/components/constantes";
+import { ChevronDown, MapPin, Search } from "lucide-react";
+import { WA_LINK, TELEFONO, TELEFONO_FORMATEADO } from "@/lib/contacto";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import PhoneIcon from "@/components/icons/PhoneIcon";
 import FlagIcon from "@/components/icons/FlagIcon";
+
+const DESKTOP_MAIN_LINKS: {
+  label: string;
+  href: string;
+  flag?: string;
+}[] = [
+  { label: "España", href: "/espana", flag: "España" },
+  { label: "Lima–Madrid", href: "/lima-madrid", flag: "España" },
+  { label: "Italia", href: "/italia", flag: "Italia" },
+  { label: "Vacaciones", href: "/vacaciones", flag: "República Dominicana" },
+  { label: "2x1 Internacionales", href: "/viajes-internacionales" },
+  { label: "Migratorios", href: "/paquetes-migratorios" },
+];
+
+const DESKTOP_MORE_LINKS: {
+  label: string;
+  desc: string;
+  href: string;
+  flag?: string;
+}[] = [
+  { label: "Francia", desc: "París, Lyon, Marsella y Costa Azul", href: "/francia", flag: "Francia" },
+  { label: "Cusco y Machu Picchu", desc: "Vuelos, tren turístico y entradas", href: "/cusco", flag: "Perú" },
+  { label: "Seguros de Viaje 30.000€", desc: "Asistencia médica Schengen y mundial", href: "/seguros" },
+  { label: "Guía Europa (BOE)", desc: "Requisitos y bolsa de viaje desde Perú", href: "/guia-europa" },
+  { label: "Visas y Trámites", desc: "Asesoría migratoria y entrevistas", href: "/visas" },
+  { label: "Luna de Miel & 15 Años", desc: "Viajes a medida para fechas especiales", href: "/luna-de-miel" },
+  { label: "Promociones Escolares", desc: "Viajes de promoción seguros y formales", href: "/colegios" },
+  { label: "Viajes Corporativos", desc: "Atención para empresas con factura RUC 20", href: "/empresas" },
+];
 
 const PRIMARY_LINKS: {
   label: string;
@@ -28,8 +58,8 @@ const PRIMARY_LINKS: {
 
 const TOP_BAR_LINKS: { label: string; href: string; flag?: string }[] = [
   { label: "Paquetes Migratorios (solo ida desde $799)", href: "/paquetes-migratorios", flag: "Europa" },
-  { label: "🔍 Catálogo de ofertas", href: "/directorio#buscador" },
-  { label: "✈️ Guía Europa 2026 (BOE)", href: "/guia-europa" },
+  { label: "Catálogo de ofertas", href: "/directorio#buscador" },
+  { label: "Guía Europa (BOE)", href: "/guia-europa" },
   { label: "Seguros 30.000€", href: "/seguros" },
   { label: "Luna de Miel & 15 Años", href: "/luna-de-miel" },
   { label: "Promociones Escolares", href: "/colegios" },
@@ -42,20 +72,38 @@ const ALL_MOBILE_LINKS: {
   highlight?: boolean;
   flag?: string;
 }[] = [
-  { label: "🔍 Buscador de ofertas y hoteles", href: "/directorio#buscador", highlight: true },
+  { label: "Buscador de ofertas y hoteles", href: "/directorio#buscador", highlight: true },
   ...PRIMARY_LINKS,
   ...TOP_BAR_LINKS.slice(2),
 ];
 
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false);
+  const [masAbierto, setMasAbierto] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const masRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
+
+  useEffect(() => {
+    if (!masAbierto) return;
+    const onClickFuera = (e: MouseEvent) => {
+      if (masRef.current && !masRef.current.contains(e.target as Node)) setMasAbierto(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMasAbierto(false);
+    };
+    document.addEventListener("mousedown", onClickFuera);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClickFuera);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [masAbierto]);
 
   useEffect(() => {
     document.body.style.overflow = abierto ? "hidden" : "";
@@ -72,6 +120,12 @@ export default function Navbar() {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-[#0a1628] focus:text-white focus:px-4 focus:py-2 focus:rounded-xl focus:text-xs focus:font-bold focus:shadow-lg"
+      >
+        Saltar al contenido principal
+      </a>
       <header className="sticky top-0 z-50">
         {/* Franja Superior Corporativa Tipo Aerolínea (100% visible sin cortar textos ni teléfono) */}
         <div className="bg-[#0a1628] text-slate-300 text-[11px] py-1.5 border-b border-slate-800/80 hidden md:block">
@@ -82,8 +136,9 @@ export default function Navbar() {
                 Cityland Group E.I.R.L. · RUC 20614914239
               </span>
               <span className="text-slate-600">|</span>
-              <span className="text-slate-200 whitespace-nowrap">
-                📍 Av. Antúnez de Mayolo 814, Los Olivos, Lima
+              <span className="inline-flex items-center gap-1 text-slate-200 whitespace-nowrap">
+                <MapPin className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
+                Av. Antúnez de Mayolo 814, Los Olivos, Lima
               </span>
             </div>
 
@@ -134,9 +189,9 @@ export default function Navbar() {
               </div>
             </Link>
 
-            {/* Enlaces Principales Desktop */}
+            {/* Enlaces Principales Desktop (6 rutas core + desplegable Servicios estilo aerolínea) */}
             <div className="hidden lg:flex items-center gap-1">
-              {PRIMARY_LINKS.map((link) => (
+              {DESKTOP_MAIN_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -145,6 +200,45 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <div ref={masRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setMasAbierto((v) => !v)}
+                  aria-expanded={masAbierto}
+                  aria-haspopup="menu"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-slate-700 hover:text-[#0a1628] hover:bg-slate-100 transition-colors px-3 py-1.5 rounded-full whitespace-nowrap cursor-pointer"
+                >
+                  <span>Servicios</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${masAbierto ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {masAbierto && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 mt-2 w-[420px] rounded-2xl bg-white border border-slate-200/90 shadow-xl p-2 grid grid-cols-2 gap-1 z-50 animate-fade-up"
+                  >
+                    {DESKTOP_MORE_LINKS.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={() => setMasAbierto(false)}
+                        className="rounded-xl p-2.5 hover:bg-slate-50 transition-colors block"
+                      >
+                        <span className="flex items-center gap-1.5 text-xs font-bold text-[#0a1628]">
+                          {item.flag && <FlagIcon pais={item.flag} className="w-3.5 h-2.5 shrink-0" />}
+                          <span>{item.label}</span>
+                        </span>
+                        <span className="block text-[11px] text-slate-500 mt-0.5 leading-snug">
+                          {item.desc}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Botones Derecha Desktop (Buscador + WhatsApp) */}
@@ -152,21 +246,20 @@ export default function Navbar() {
               <Link
                 href="/directorio#buscador"
                 title="Buscar paquetes, hoteles y destinos"
-                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-[#0a1628] px-3.5 py-2.5 rounded-full text-xs font-extrabold transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-[#0a1628] px-3.5 py-2 rounded-full text-xs font-bold transition-colors whitespace-nowrap"
               >
-                <span>🔍</span>
-                {/* A 1280 px las palabras empujaban fuera el botón de WhatsApp: el ícono basta hasta 2xl. */}
-                <span className="hidden 2xl:inline">Buscar</span>
+                <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="hidden xl:inline">Buscar</span>
               </Link>
               <a
                 href={WA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-wa-pulse inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-4 xl:px-5 py-2.5 rounded-full text-xs font-bold shadow-md cursor-pointer whitespace-nowrap"
+                className="btn-wa-pulse inline-flex items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white px-4 xl:px-5 py-2 rounded-full text-xs font-bold shadow-md cursor-pointer whitespace-nowrap"
               >
                 <WhatsAppIcon size={15} />
-                <span className="2xl:hidden">Cotizar</span>
-                <span className="hidden 2xl:inline">Cotizar por WhatsApp</span>
+                <span className="xl:hidden">Cotizar</span>
+                <span className="hidden xl:inline">Cotizar por WhatsApp</span>
               </a>
             </div>
 
@@ -175,9 +268,9 @@ export default function Navbar() {
               <Link
                 href="/directorio#buscador"
                 aria-label="Buscar destino u hotel"
-                className="inline-flex items-center justify-center bg-slate-100 text-[#0a1628] w-11 h-11 rounded-full text-sm font-extrabold border border-slate-200/80"
+                className="inline-flex items-center justify-center bg-slate-100 text-[#0a1628] w-11 h-11 rounded-full border border-slate-200/80"
               >
-                🔍
+                <Search className="w-4 h-4" aria-hidden="true" />
               </Link>
               {/* Bajo 640 px no entra junto al logo, «Cotizar» y el menú: el menú quedaba fuera de la pantalla (360-390 px). España sigue en el menú. */}
               <Link
@@ -230,6 +323,8 @@ export default function Navbar() {
         role="dialog"
         aria-modal="true"
         aria-label="Menú de navegación"
+        aria-hidden={!abierto}
+        inert={!abierto}
         className={`fixed inset-0 bg-white z-[60] flex flex-col transition-all duration-300 lg:hidden ${
           abierto ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}

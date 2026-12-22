@@ -1,20 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import { Plane, Check, X as XIcon, Shield, Clock, MapPin } from "lucide-react";
-import { waLink } from "@/components/constantes";
+import { waLink } from "@/lib/contacto";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const WA = waLink("Hola Cityland Travel, quiero información del paquete Panamá + Medellín (Desde $799 USD)");
-
-function WaIcon({ s = 22 }: { s?: number }) {
-  return (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-    </svg>
-  );
-}
 
 export default function PanamaMedellinLanding() {
   return (
@@ -24,9 +15,10 @@ export default function PanamaMedellinLanding() {
       {/* ── HERO ── */}
       <section className="relative overflow-hidden py-14 md:py-24">
         <Image
-          src="/images/paquetes/panama-medellin/hero-panama.jpg"
+          src="/images/paquetes/panama-medellin/hero-panama.webp"
           alt="Ciudad de Panamá y Medellín — Cityland Travel"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />
@@ -38,7 +30,7 @@ export default function PanamaMedellinLanding() {
               Paquete 2 Países en 1 Viaje · Sin Visa
             </div>
 
-            <h1 className="font-[family-name:var(--font-bebas)] text-white text-[clamp(48px,7vw,84px)] leading-none tracking-wide mb-3">
+            <h1 className="text-white text-[clamp(44px,6.5vw,76px)] font-extrabold leading-none tracking-tight mb-3">
               Panamá <span className="text-amber-400">+</span> Medellín
             </h1>
 
@@ -77,7 +69,7 @@ export default function PanamaMedellinLanding() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-bold text-base w-full py-4 rounded-xl transition-all shadow-lg"
               >
-                <WaIcon s={20} />
+                <WhatsAppIcon size={20} />
                 Cotizar por WhatsApp Oficial
               </a>
 
@@ -92,15 +84,15 @@ export default function PanamaMedellinLanding() {
 
       {/* ── FOTOS DESTINOS ── */}
       <section className="px-5 py-12 max-w-6xl mx-auto">
-        <h2 className="font-[family-name:var(--font-bebas)] text-[#0a1628] text-3xl md:text-4xl tracking-wide mb-6">
+        <h2 className="text-[#0a1628] text-3xl md:text-4xl font-extrabold tracking-tight mb-6">
           Experiencias Destacadas del Circuito
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { img: "/images/paquetes/panama-medellin/casco-antiguo.png", t: "Casco Antiguo", sub: "3 noches en Ciudad de Panamá" },
-            { img: "/images/paquetes/panama-medellin/canal-panama.png", t: "Canal de Panamá", sub: "Visita panorámica y compras" },
-            { img: "/images/paquetes/panama-medellin/medellin-skyline.png", t: "Medellín Eterna Primavera", sub: "3 noches con desayuno" },
-            { img: "/images/paquetes/panama-medellin/chiva-medellin.png", t: "Recorrido en Chiva", sub: "Experiencia tradicional paisa" },
+            { img: "/images/paquetes/panama-medellin/casco-antiguo.webp", t: "Casco Antiguo", sub: "3 noches en Ciudad de Panamá" },
+            { img: "/images/paquetes/panama-medellin/canal-panama.webp", t: "Canal de Panamá", sub: "Visita panorámica y compras" },
+            { img: "/images/paquetes/panama-medellin/medellin-skyline.webp", t: "Medellín Eterna Primavera", sub: "3 noches con desayuno" },
+            { img: "/images/paquetes/panama-medellin/chiva-medellin.webp", t: "Recorrido en Chiva", sub: "Experiencia tradicional paisa" },
           ].map((d, i) => (
             <div key={i} className="relative h-56 rounded-2xl overflow-hidden shadow-sm group">
               <Image src={d.img} alt={d.t} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -117,7 +109,7 @@ export default function PanamaMedellinLanding() {
       {/* ── QUÉ INCLUYE Y VUELOS ── */}
       <section className="px-5 pb-16 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm">
-          <h2 className="font-[family-name:var(--font-bebas)] text-[#0a1628] text-3xl tracking-wide mb-5">
+          <h2 className="text-[#0a1628] text-2xl sm:text-3xl font-extrabold tracking-tight mb-5">
             El paquete incluye
           </h2>
 
@@ -159,7 +151,7 @@ export default function PanamaMedellinLanding() {
 
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm">
-            <h2 className="font-[family-name:var(--font-bebas)] text-[#0a1628] text-3xl tracking-wide mb-4">
+            <h2 className="text-[#0a1628] text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
               Ruta Aérea Referencial
             </h2>
 
@@ -201,7 +193,7 @@ export default function PanamaMedellinLanding() {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-[#15803d] hover:bg-[#166534] text-white font-bold text-sm w-full py-3.5 rounded-xl transition-all shadow-lg"
             >
-              <WaIcon s={18} />
+              <WhatsAppIcon size={18} />
               Consultar disponibilidad por WhatsApp
             </a>
           </div>
@@ -218,7 +210,7 @@ export default function PanamaMedellinLanding() {
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 bg-[#15803d] text-white font-bold py-3 rounded-xl text-[15px] shadow-[0_4px_15px_rgba(37,211,102,0.3)]"
         >
-          <WaIcon s={18} />
+          <WhatsAppIcon size={18} />
           Cotizar Panamá + Medellín — Desde $799
         </a>
       </div>

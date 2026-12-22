@@ -1,8 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { buildWaUrl } from "@/components/constantes";
+import { buildWaUrl } from "@/lib/contacto";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import FlagIcon from "@/components/icons/FlagIcon";
 import NotaPrecio from "@/components/NotaPrecio";
@@ -31,7 +29,7 @@ export default function Migratorio() {
               <span>Especialistas en España, Italia y Francia</span>
             </div>
 
-            <h2 className="font-[family-name:var(--font-bebas)] text-4xl sm:text-6xl text-white tracking-tight leading-[0.95] mb-3">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.04] mb-3">
               PAQUETE MIGRATORIO A EUROPA{" "}
               <span className="text-amber-400">SOLO IDA DESDE $799 USD</span>
             </h2>
@@ -45,42 +43,42 @@ export default function Migratorio() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7">
               <div className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 transition-all hover:-translate-y-0.5">
                 <span className="text-[10px] font-extrabold uppercase text-emerald-300 block">
-                  Plan Promo
+                  Plan Promo · Anticipado
                 </span>
-                <span className="text-xl font-black text-white">
+                <span className="text-xl font-extrabold tabular-nums text-white">
                   <span className="text-[11px] font-bold text-slate-300 mr-1">Desde</span>$799
                 </span>
                 <span className="text-[11px] text-slate-300 block">
-                  Feb – May
+                  Feb – May · Menor inicial
                 </span>
               </div>
               <div className="relative bg-amber-400/20 hover:bg-amber-400/25 border-2 border-amber-400 rounded-xl p-3 transition-all hover:-translate-y-0.5 shadow-lg shadow-amber-500/10">
                 <span className="text-[10px] font-extrabold uppercase text-amber-300 block">
-                  Plan Smart ⭐
+                  Plan Smart · Más elegido
                 </span>
-                <span className="text-xl font-black text-white">
+                <span className="text-xl font-extrabold tabular-nums text-white">
                   <span className="text-[11px] font-bold text-slate-300 mr-1">Desde</span>$799
                 </span>
                 <span className="text-[11px] text-amber-200 block">
-                  Más elegido · Jun / Sep–Nov
+                  Jun / Sep–Nov · Asesoría 1 a 1
                 </span>
               </div>
               <div className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 transition-all hover:-translate-y-0.5">
                 <span className="text-[10px] font-extrabold uppercase text-sky-300 block">
-                  Plan Plus
+                  Plan Plus · Próximo
                 </span>
-                <span className="text-xl font-black text-white">
+                <span className="text-xl font-extrabold tabular-nums text-white">
                   <span className="text-[11px] font-bold text-slate-300 mr-1">Desde</span>$899
                 </span>
                 <span className="text-[11px] text-slate-300 block">
-                  Salidas cercanas
+                  Salidas cercanas / conexión
                 </span>
               </div>
               <div className="bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl p-3 transition-all hover:-translate-y-0.5">
                 <span className="text-[10px] font-extrabold uppercase text-purple-300 block">
                   Plan Full 23 kg
                 </span>
-                <span className="text-xl font-black text-white">
+                <span className="text-xl font-extrabold tabular-nums text-white">
                   <span className="text-[11px] font-bold text-slate-300 mr-1">Desde</span>$999
                 </span>
                 <span className="text-[11px] text-slate-300 block">

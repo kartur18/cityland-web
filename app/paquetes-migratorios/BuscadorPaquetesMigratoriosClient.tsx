@@ -8,11 +8,11 @@ import FlagIcon from "@/components/icons/FlagIcon";
 import NotaPrecio from "@/components/NotaPrecio";
 import { quitarPrecioDeTitulo } from "@/lib/formato-precio";
 import { listaPreciosPlanes, tarifasMigratorio } from "@/lib/precios-migratorio";
-import { buildWhatsAppHref } from "@/components/constantes";
+import { buildWhatsAppHref } from "@/lib/contacto";
 import {
   PLANES_MIGRATORIOS_OFICIALES,
   type SiloMigratorioId,
-} from "@/lib/catalogo-paquetes-migratorios-1000";
+} from "@/lib/planes-migratorio";
 
 export interface ItemResumenSuperLanding {
   slug: string;
@@ -75,7 +75,7 @@ export default function BuscadorPaquetesMigratoriosClient({
   const itemsMostrados = itemsFiltrados.slice(0, limiteVisible);
 
   const copiarEnlace = async (slug: string) => {
-    const url = `https://www.citylandtravel.com/paquetes-migratorios/${slug}`;
+    const url = `https://citylandtravel.com/paquetes-migratorios/${slug}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopiadoSlug(slug);

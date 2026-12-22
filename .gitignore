@@ -47,4 +47,6 @@ next-env.d.ts
 *.tmp
 *.old
 .claude/
+.agents/
+skills-lock.json
 .playwright-mcp/

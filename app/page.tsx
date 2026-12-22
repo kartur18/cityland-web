@@ -42,7 +42,7 @@ export default function LandingPage() {
         <Mapa />
       </main>
 
-      <Footer />
+      <Footer sinCotizador />
       <WhatsAppFloat />
       <CookieBar />
     </>

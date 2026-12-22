@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { WA_LINK, TELEFONO, TELEFONO_FORMATEADO, OFICINAS } from "@/components/constantes";
+import { WA_LINK, TELEFONO, TELEFONO_FORMATEADO, OFICINAS } from "@/lib/contacto";
 import CotizadorWhatsApp from "@/components/CotizadorWhatsApp";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import PhoneIcon from "@/components/icons/PhoneIcon";

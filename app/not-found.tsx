@@ -1,18 +1,18 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { WA_LINK } from "@/components/constantes";
+import { WA_LINK } from "@/lib/contacto";
 
 export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="bg-white min-h-screen flex items-center justify-center px-5">
+      <main id="main-content" className="bg-white min-h-screen flex items-center justify-center px-5">
         <div className="text-center max-w-md mx-auto py-20">
-          <h1 className="font-[family-name:var(--font-bebas)] text-[clamp(120px,20vw,200px)] text-[#0a1628] leading-none tracking-wide">
+          <h1 className="text-[clamp(108px,18vw,180px)] font-extrabold tabular-nums text-[#0a1628] leading-none tracking-tight">
             404
           </h1>
-          <h2 className="font-[family-name:var(--font-bebas)] text-[clamp(24px,4vw,36px)] text-[#0a1628] tracking-wide mt-2 mb-3">
+          <h2 className="text-[clamp(24px,4vw,34px)] font-extrabold text-[#0a1628] tracking-tight mt-2 mb-3">
             Página no encontrada
           </h2>
           <p className="text-[15px] text-gray-500 leading-relaxed mb-8">
@@ -28,8 +28,8 @@ export default function NotFound() {
             <a
               href={WA_LINK}
               target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold text-[14px] px-6 py-3 rounded-lg transition-colors w-full sm:w-auto"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-semibold text-[14px] px-6 py-3 rounded-lg transition-colors w-full sm:w-auto"
             >
               Cotizar por WhatsApp
             </a>

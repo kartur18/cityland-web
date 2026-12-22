@@ -94,7 +94,7 @@ const CIUDADES_FRANCIA = [
     aerolineas: "Air France, KLM, Iberia y Air Europa",
     img: "/images/destinos/paris.webp",
     descripcion: "Principal puerta de entrada a Francia con trenes TGV directos a todo el país.",
-    slugLanding: "paquete-migratorio-paris-desde-699",
+    slugLanding: "europa-paris-paquete-migratorio-699",
   },
   {
     ciudad: "Lyon",
@@ -103,7 +103,7 @@ const CIUDADES_FRANCIA = [
     aerolineas: "Iberia, Air France y KLM",
     img: "/images/destinos/lyon.jpg",
     descripcion: "Segundo polo económico de Francia con amplia demanda en servicios y gastronomía.",
-    slugLanding: "paquete-migratorio-lyon-desde-699",
+    slugLanding: "europa-lyon-paquete-migratorio-699",
   },
   {
     ciudad: "Marsella",
@@ -112,7 +112,7 @@ const CIUDADES_FRANCIA = [
     aerolineas: "Iberia y Air France",
     img: "/images/destinos/marsella.jpg",
     descripcion: "Principal puerto del Mediterráneo francés con clima cálido todo el año.",
-    slugLanding: "paquete-migratorio-marsella-desde-699",
+    slugLanding: "europa-marsella-paquete-migratorio-699",
   },
   {
     ciudad: "Niza",
@@ -121,7 +121,7 @@ const CIUDADES_FRANCIA = [
     aerolineas: "Iberia, Air France y KLM",
     img: "/images/destinos/niza.jpg",
     descripcion: "Capital de la Costa Azul con alta actividad en hotelería y turismo.",
-    slugLanding: "paquete-migratorio-niza-desde-699",
+    slugLanding: "europa-niza-paquete-migratorio-699",
   },
   {
     ciudad: "Toulouse",
@@ -130,7 +130,7 @@ const CIUDADES_FRANCIA = [
     aerolineas: "Iberia y Air France",
     img: "/images/destinos/toulouse.jpg",
     descripcion: "Ciudad del suroeste francés muy cercana a España y de gran calidad de vida.",
-    slugLanding: "paquete-migratorio-toulouse-desde-699",
+    slugLanding: "europa-toulouse-paquete-migratorio-699",
   },
   {
     ciudad: "Burdeos",
@@ -139,7 +139,7 @@ const CIUDADES_FRANCIA = [
     aerolineas: "Iberia, Air France y KLM",
     img: "/images/destinos/burdeos.jpg",
     descripcion: "Conexión rápida con París y España, ideal para familias y trabajadores.",
-    slugLanding: "paquete-migratorio-burdeos-desde-699",
+    slugLanding: "europa-burdeos-paquete-migratorio-699",
   },
 ];
 

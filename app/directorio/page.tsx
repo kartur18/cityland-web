@@ -125,7 +125,13 @@ const DIVISIONES_VISUALES = [
   },
 ];
 
-export function VistaCatalogoHub({ modoHub = "directorio" }: { modoHub?: ModoCatalogoHub }) {
+export function VistaCatalogoHub({
+  modoHub = "directorio",
+  queryInicial = "",
+}: {
+  modoHub?: ModoCatalogoHub;
+  queryInicial?: string;
+}) {
   const heroInfo = HERO_POR_MODO[modoHub];
   const destinosDestacados = [...DESTINOS_EUROPA, ...DESTINOS_CARIBE];
 
@@ -245,7 +251,8 @@ export function VistaCatalogoHub({ modoHub = "directorio" }: { modoHub?: ModoCat
           {/* 3. Buscador Instantáneo con Fotos Únicas por Ciudad */}
           <BuscadorCatalogoInstantaneo
             itemsIniciales={inicialesBuscador}
-            totalInicial={31017}
+            totalInicial={INDICE_PAQUETES_MIGRATORIOS_1000.length}
+            queryInicial={queryInicial}
           />
 
           {/* 4. Paquetes Destacados con Imágenes Reales Únicas */}
@@ -367,6 +374,12 @@ export function VistaCatalogoHub({ modoHub = "directorio" }: { modoHub?: ModoCat
   );
 }
 
-export default function DirectorioMaestroPage() {
-  return <VistaCatalogoHub modoHub="directorio" />;
+export default async function DirectorioMaestroPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ q?: string }>;
+}) {
+  const sp = searchParams ? await searchParams : undefined;
+  const queryInicial = typeof sp?.q === "string" ? sp.q.slice(0, 120) : "";
+  return <VistaCatalogoHub modoHub="directorio" queryInicial={queryInicial} />;
 }

@@ -6,9 +6,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import { buildWaUrl, EMPRESA_DIRECCION, EMPRESA_RUC } from "@/components/constantes";
+import { buildWaUrl, EMPRESA_DIRECCION, EMPRESA_RUC } from "@/lib/contacto";
 import { formatoUSD } from "@/lib/formato-precio";
-import { URL_BASE_SEO, optimizarMetaDescriptionSEO } from "@/lib/seo-arquitectura";
+import { URL_BASE_SEO, optimizarMetaDescriptionSEO, optimizarMetaTitleSEO } from "@/lib/seo-arquitectura";
 import { safeJsonLd } from "@/lib/seguridad-http";
 import {
   buscarCategoria,
@@ -24,7 +24,7 @@ export function metadataPaqueteMegaTravel(p: PaqueteMegaTravel): Metadata {
   const nombre = formatoTituloCorto(p.titulo);
   const url = `${URL_BASE_SEO}${rutaPaquete(p.slug)}`;
   const precio = formatoUSD(p.precioUsd);
-  const title = `${nombre}: ${p.dias} días desde ${precio} | Cityland Travel`.slice(0, 68);
+  const title = optimizarMetaTitleSEO(`${nombre}: ${p.dias} días desde ${precio} | Cityland Travel`);
   const description = optimizarMetaDescriptionSEO(
     `${nombre} (${p.dias} días / ${p.noches} noches) visitando ${p.ciudades.slice(0, 5).join(", ")}. ${p.notaTarifa}. Desde ${precio} USD por persona en Cityland Travel Perú.`
   );

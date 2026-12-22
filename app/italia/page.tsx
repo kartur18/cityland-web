@@ -13,6 +13,7 @@ import {
 } from "@/lib/seo-arquitectura";
 import { formatoUSD } from "@/lib/formato-precio";
 import { inicialSeparacion, tarifasMigratorio } from "@/lib/precios-migratorio";
+import { safeJsonLd } from "@/lib/seguridad-http";
 import AvisoRegresoReservado from "@/components/AvisoRegresoReservado";
 import IndiceItalia from "@/components/landing-italia/IndiceItalia";
 
@@ -108,7 +109,7 @@ const CIUDADES_ITALIA = [
     aerolineas: "KLM, Air France, Iberia, Air Europa y LATAM",
     img: "/images/destinos/milan.webp",
     ventaja: "Llegada a Milán-Malpensa (MXP) o Milán-Linate (LIN, a 15 minutos del centro).",
-    href: "/paquetes-migratorios/paquete-migratorio-milan-desde-699",
+    href: "/paquetes-migratorios/italia-milan-paquete-migratorio-699",
   },
   {
     ciudad: "Roma",
@@ -117,7 +118,7 @@ const CIUDADES_ITALIA = [
     aerolineas: "Iberia, Air Europa, KLM, Air France y LATAM",
     img: "/images/destinos/roma.jpg",
     ventaja: "Conexiones de 1 sola escala hacia Roma-Fiumicino (FCO) con tren directo a Roma Termini.",
-    href: "/paquetes-migratorios/paquete-migratorio-roma-desde-699",
+    href: "/paquetes-migratorios/italia-roma-paquete-migratorio-699",
   },
   {
     ciudad: "Turín",
@@ -126,7 +127,7 @@ const CIUDADES_ITALIA = [
     aerolineas: "KLM, Air France e Iberia",
     img: "/images/destinos/turin.jpg",
     ventaja: "Aterriza directo en Turín-Caselle (TRN) con tu equipaje conectado desde Lima.",
-    href: "/paquetes-migratorios/paquete-migratorio-turin-desde-699",
+    href: "/paquetes-migratorios/italia-turin-paquete-migratorio-699",
   },
   {
     ciudad: "Florencia",
@@ -135,7 +136,7 @@ const CIUDADES_ITALIA = [
     aerolineas: "KLM, Air France e Iberia",
     img: "/images/destinos/florencia.jpg",
     ventaja: "Conexión directa al aeropuerto Amerigo Vespucci (FLR) para residentes en Toscana.",
-    href: "/paquetes-migratorios/paquete-migratorio-florencia-desde-699",
+    href: "/paquetes-migratorios/italia-florencia-paquete-migratorio-699",
   },
   {
     ciudad: "Bolonia",
@@ -144,7 +145,7 @@ const CIUDADES_ITALIA = [
     aerolineas: "Iberia, KLM y Air France",
     img: "/images/destinos/bolonia.jpg",
     ventaja: "Conexión rápida en 7 minutos desde el aeropuerto (BLQ) hasta Bologna Centrale.",
-    href: "/paquetes-migratorios/paquete-migratorio-bolonia-desde-699",
+    href: "/paquetes-migratorios/italia-bolonia-paquete-migratorio-699",
   },
   {
     ciudad: "Génova",
@@ -153,7 +154,7 @@ const CIUDADES_ITALIA = [
     aerolineas: "KLM, Air France e Iberia",
     img: "/images/destinos/genova.jpg",
     ventaja: "Llegada al Aeropuerto Cristoforo Colombo (GOA), histórico punto peruano en Liguria.",
-    href: "/paquetes-migratorios/paquete-migratorio-genova-desde-699",
+    href: "/paquetes-migratorios/italia-genova-paquete-migratorio-699",
   },
 ];
 
@@ -176,9 +177,50 @@ const FAQS_ITALIA = [
   },
 ];
 
+const JSON_LD_ITALIA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: "https://citylandtravel.com/" },
+        { "@type": "ListItem", position: 2, name: "Paquetes Migratorios a Italia", item: "https://citylandtravel.com/italia" },
+      ],
+    },
+    {
+      "@type": "TouristTrip",
+      name: `Paquete Migratorio a Italia desde ${DESDE} USD (Milán, Roma, Turín, Florencia)`,
+      description: rawDesc,
+      image: "https://citylandtravel.com/images/destinos/milan.webp",
+      provider: { "@id": "https://citylandtravel.com/#organization" },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "USD",
+        lowPrice: String(TARIFAS.promo),
+        highPrice: String(TARIFAS.full),
+        offerCount: String(PLANES_ITALIA.length),
+        availability: "https://schema.org/InStock",
+        url: "https://citylandtravel.com/italia",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQS_ITALIA.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
+
 export default function ItaliaLandingPage() {
   return (
     <div className="bg-white min-h-screen text-[#0a1628] antialiased">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(JSON_LD_ITALIA) }}
+      />
       <Navbar />
 
       {/* 1. HERO SIMÉTRICO Y LIMPIO (SIN CAJAS ANIDADAS) */}

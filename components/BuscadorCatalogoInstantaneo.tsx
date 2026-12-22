@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -80,12 +80,14 @@ const ATAJOS_RAPIDOS: { label: string; q: string; flag?: string }[] = [
 
 export default function BuscadorCatalogoInstantaneo({
   itemsIniciales = [],
-  totalInicial = 10020,
+  totalInicial = 1000,
+  queryInicial = "",
 }: {
   itemsIniciales?: ItemResultado[];
   totalInicial?: number;
+  queryInicial?: string;
 }) {
-  const [busqueda, setBusqueda] = useState("");
+  const [busqueda, setBusqueda] = useState(queryInicial);
   const [cluster, setCluster] = useState("todos");
   const [origen, setOrigen] = useState("todos");
   const [mes, setMes] = useState("todos");
@@ -93,6 +95,7 @@ export default function BuscadorCatalogoInstantaneo({
   const [totalMatches, setTotalMatches] = useState(totalInicial);
   const [cargando, setCargando] = useState(false);
   const [limite, setLimite] = useState(24);
+  const esPrimerMontaje = useRef(true);
 
   const consultarCatalogo = useCallback(
     async (qVal: string, clVal: string, orVal: string, mesVal: string, limVal: number) => {
@@ -120,11 +123,16 @@ export default function BuscadorCatalogoInstantaneo({
   );
 
   useEffect(() => {
+    // Evita un fetch redundante en el montaje inicial cuando no hay ?q= y ya tenemos los items SSR.
+    if (esPrimerMontaje.current) {
+      esPrimerMontaje.current = false;
+      if (!queryInicial.trim()) return;
+    }
     const timer = setTimeout(() => {
       consultarCatalogo(busqueda, cluster, origen, mes, limite);
     }, 140);
     return () => clearTimeout(timer);
-  }, [busqueda, cluster, origen, mes, limite, consultarCatalogo]);
+  }, [busqueda, cluster, origen, mes, limite, queryInicial, consultarCatalogo]);
 
   const limpiarFiltros = () => {
     setBusqueda("");
@@ -145,7 +153,7 @@ export default function BuscadorCatalogoInstantaneo({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-red-600 bg-red-50 border border-red-200/60 px-3 py-1 rounded-full mb-2">
-            🔍 Buscador Inteligente en Vivo · +40,000 Páginas Oficiales
+            Buscador Inteligente en Vivo · Catálogo Oficial Verificado
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a1628] tracking-tight">
             Encuentra cualquier Destino, Paquete a Madrid, Hotel 5★ o Mes de Viaje

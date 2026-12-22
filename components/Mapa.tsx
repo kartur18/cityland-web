@@ -1,4 +1,4 @@
-import { TELEFONO, TELEFONO_FORMATEADO, buildWaUrl, OFICINAS } from "@/components/constantes";
+import { TELEFONO, TELEFONO_FORMATEADO, buildWaUrl, OFICINAS } from "@/lib/contacto";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 export default function Mapa() {
@@ -16,7 +16,7 @@ export default function Mapa() {
             <span className="text-xs font-extrabold uppercase tracking-widest text-red-600 block mb-1">
               Atención Presencial en Lima
             </span>
-            <h2 className="font-[family-name:var(--font-bebas)] text-3xl sm:text-4xl text-[#0a1628] tracking-tight leading-none mb-5">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0a1628] tracking-tight leading-none mb-5">
               VISÍTANOS EN LOS OLIVOS
             </h2>
 
