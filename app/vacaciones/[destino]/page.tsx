@@ -4,7 +4,7 @@ import PaginaVac, { metadataVac } from "@/components/vacaciones/PaginaVac";
 import { DESTINOS_VAC } from "@/lib/vacaciones/destinos";
 import { buscarPaginaVac } from "@/lib/vacaciones/paginas";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 type Props = { params: Promise<{ destino: string }> };
 

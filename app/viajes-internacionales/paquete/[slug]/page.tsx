@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import LandingPaquete, { metadataPaqueteMegaTravel } from "@/components/viajes-internacionales/LandingPaquete";
 import { buscarPaquetePorSlug, obtenerPaquetes } from "@/lib/megatravel/catalogo";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 type Props = { params: Promise<{ slug: string }> };
 

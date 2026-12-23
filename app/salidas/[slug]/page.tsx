@@ -4,7 +4,7 @@ import SalidaPagina, { metadataSalida } from "@/components/paquetes-armados/Sali
 import SalidasMesPagina, { metadataMes } from "@/components/paquetes-armados/SalidasMesPagina";
 import { buscarMes, buscarSalida, mesesConSalidas, salidasVigentes } from "@/lib/salidas";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };

@@ -6,7 +6,7 @@ import { LANDINGS_ITALIA, buscarLandingItalia } from "@/lib/italia/landings";
 export const dynamicParams = false;
 
 // Los precios por mes se recalculan una vez al día.
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 type Props = { params: Promise<{ slug: string }> };
 

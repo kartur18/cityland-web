@@ -4,7 +4,7 @@ import PaginaLMVista, { metadataLM } from "@/components/lima-madrid/PaginaLM";
 import { buscarPaginaLM, paginasLiberadasLM } from "@/lib/lima-madrid/paginas";
 
 // Se arman al publicar solo las tandas ya liberadas; las siguientes se generan el día que salen (revalidación diaria).
-export const revalidate = 86400;
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ variante: string }> };

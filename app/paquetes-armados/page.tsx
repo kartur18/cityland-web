@@ -20,7 +20,7 @@ import { DESTINOS_COMBINADOS } from "@/lib/paquetes-armados/destinos-combinados"
 import { paginasCaribe, type ClasePagina } from "@/lib/paquetes-armados/paginas-caribe";
 import { URL_BASE_SEO, optimizarMetaTitleSEO } from "@/lib/seo-arquitectura";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 const URL = `${URL_BASE_SEO}/paquetes-armados`;
 const FOTO = obtenerGaleriaPorTexto("punta cana playa")[0];

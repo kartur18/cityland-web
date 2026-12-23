@@ -8,7 +8,7 @@ import {
 } from "@/lib/megatravel/catalogo";
 import { URL_BASE_SEO } from "@/lib/seo-arquitectura";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 type Props = { params: Promise<{ categoria: string }> };
 

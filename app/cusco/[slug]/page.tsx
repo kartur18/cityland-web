@@ -4,7 +4,7 @@ import CuscoLandingPagina, { metadataLandingCusco } from "@/components/CuscoLand
 import { LANDINGS_CUSCO, buscarLandingCusco } from "@/lib/landings-cusco-practico";
 
 export const dynamicParams = false;
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 type Props = { params: Promise<{ slug: string }> };
 

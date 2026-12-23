@@ -32,7 +32,7 @@ function esRutaEspana(slug: string): boolean {
   return (slug.startsWith("lima-") && CIUDADES_ESPANA_SLUG.has(a)) || (slug.endsWith("-lima") && CIUDADES_ESPANA_SLUG.has(b));
 }
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 export const dynamicParams = true;
 
 const REGEX_RUTA_EUROPA =

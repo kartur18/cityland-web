@@ -3,7 +3,7 @@ import { permanentRedirect } from "next/navigation";
 import CircuitosHubPagina, { metadataHubCircuitos } from "@/components/CircuitosHubPagina";
 import { buscarHubCiudad, ciudadesConProgramas } from "@/lib/hubs-ciudades";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ ciudad: string }> };

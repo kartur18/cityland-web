@@ -3,7 +3,7 @@ import LandingEspanaPagina, { metadataLandingEspana } from "@/components/Landing
 import { hermanasSoloIda, landingsSoloIda } from "@/lib/landings-solo-ida";
 
 // Se regenera cada día: el calendario y el aviso de «fecha cercana» siguen la fecha de Lima.
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 export function generateMetadata(): Metadata {
   return metadataLandingEspana(landingsSoloIda()[0]);

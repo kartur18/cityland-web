@@ -3,7 +3,7 @@ import { permanentRedirect } from "next/navigation";
 import PaqueteCaribePagina, { metadataCaribe } from "@/components/paquetes-armados/PaqueteCaribePagina";
 import { buscarPaginaCaribe, paginasCaribe } from "@/lib/paquetes-armados/paginas-caribe";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };

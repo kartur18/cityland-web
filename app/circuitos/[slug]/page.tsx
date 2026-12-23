@@ -3,7 +3,7 @@ import { permanentRedirect } from "next/navigation";
 import CircuitoPagina, { metadataCircuito } from "@/components/CircuitoPagina";
 import { buscarCircuito, circuitosVigentes } from "@/lib/circuitos";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };

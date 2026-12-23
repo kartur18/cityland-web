@@ -3,7 +3,7 @@ import { permanentRedirect } from "next/navigation";
 import DestinoToursPagina, { metadataDestinoTours } from "@/components/tours-turbo/DestinoToursPagina";
 import { DESTINOS_TOUR, destinosConTours } from "@/lib/tours-turbo";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ destino: string }> };

@@ -3,7 +3,7 @@ import HubInternacional from "@/components/viajes-internacionales/HubInternacion
 import { obtenerPaquetes } from "@/lib/megatravel/catalogo";
 import { URL_BASE_SEO } from "@/lib/seo-arquitectura";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 export const metadata: Metadata = {
   title: "Viajes Internacionales 2x1 y Circuitos desde Perú | Cityland Travel",

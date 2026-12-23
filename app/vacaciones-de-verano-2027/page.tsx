@@ -1,7 +1,7 @@
 import CircuitosHubPagina, { metadataHubCircuitos } from "@/components/CircuitosHubPagina";
 import { buscarHubCircuitos } from "@/lib/hubs-circuitos";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 const HUB = buscarHubCircuitos("/vacaciones-de-verano-2027");
 

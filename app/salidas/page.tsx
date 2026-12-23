@@ -15,7 +15,7 @@ import { formatoUSD } from "@/lib/formato-precio";
 import { mesesConSalidas, precioSalida, salidasVigentes } from "@/lib/salidas";
 import { URL_BASE_SEO } from "@/lib/seo-arquitectura";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 const URL = `${URL_BASE_SEO}/salidas`;
 

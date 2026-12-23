@@ -11,7 +11,7 @@ import { dolarCyberWow, OFERTAS_CYBER_WOW, rutaOfertaCyberWow } from "@/lib/ofer
 import { URL_BASE_SEO, optimizarMetaDescriptionSEO, optimizarMetaTitleSEO } from "@/lib/seo-arquitectura";
 import { safeJsonLd } from "@/lib/seguridad-http";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 const RUTA = "/ofertas/black-friday";
 

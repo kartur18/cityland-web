@@ -12,7 +12,7 @@ import { destinosConHoteles, todosLosHoteles } from "@/lib/hoteles-turbo";
 import { URL_BASE_SEO } from "@/lib/seo-arquitectura";
 import { safeJsonLd } from "@/lib/seguridad-http";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 const URL = `${URL_BASE_SEO}/hoteles-en`;
 const DESC =

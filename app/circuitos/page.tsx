@@ -14,7 +14,7 @@ import { circuitosVigentes, precioCityland, REGIONES_CIRCUITOS } from "@/lib/cir
 import { URL_BASE_SEO, optimizarMetaDescriptionSEO, optimizarMetaTitleSEO } from "@/lib/seo-arquitectura";
 import { safeJsonLd } from "@/lib/seguridad-http";
 
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 const RUTA = "/circuitos";
 const DESCRIPCION =

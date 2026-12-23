@@ -4,7 +4,7 @@ import OfertaCyberWowPagina, { metadataOfertaCyberWow } from "@/components/Ofert
 import { buscarOfertaCyberWow, OFERTAS_CYBER_WOW } from "@/lib/ofertas-cyber-wow";
 
 export const dynamicParams = false;
-export const revalidate = 86400;
+export const revalidate = 2592000;
 
 type Props = { params: Promise<{ slug: string }> };
 

@@ -4,7 +4,7 @@ import PaquetePagina, { metadataPaqueteTuristico } from "@/components/paquetes-t
 import PaisPagina, { metadataPais } from "@/components/paquetes-turisticos/PaisPagina";
 import { PAISES, buscarPaqueteTuristico, paisesConPaquetes, paquetesTuristicos } from "@/lib/paquetes-turisticos";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };

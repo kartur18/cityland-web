@@ -3,7 +3,7 @@ import { permanentRedirect } from "next/navigation";
 import HotelPagina, { metadataHotel } from "@/components/hoteles-turbo/HotelPagina";
 import { buscarHotel, destinosConHoteles, hotelesDe } from "@/lib/hoteles-turbo";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ destino: string; hotel: string }> };

@@ -33,7 +33,7 @@ import BloqueGuiaServicio from "@/components/BloqueGuiaServicio";
 import { guiaDestino } from "@/lib/guias-destinos";
 import PorQueCityland from "@/components/PorQueCityland";
 
-export const revalidate = 86400;
+export const revalidate = 2592000;
 export const dynamicParams = true;
 
 const ALL_DESTINOS = [...DESTINOS_EUROPA, ...DESTINOS_CARIBE, ...DESTINOS_MASIVOS];
