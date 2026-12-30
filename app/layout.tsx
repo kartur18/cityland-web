@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 import { PRECIO_IDA_VUELTA_MADRID_DESDE, PRECIO_MIGRATORIO_DESDE } from "@/components/constantes";
 import WhatsAppTracker from "@/components/WhatsAppTracker";
 import { ROBOTS_INDEXABLE } from "@/lib/indexacion";
@@ -120,7 +119,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
           strategy="lazyOnload"
         />
-        <Analytics />
       </body>
     </html>
   );
