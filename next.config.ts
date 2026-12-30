@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
+    deviceSizes: [640, 1080],
+    qualities: [75],
     minimumCacheTTL: 2592000,
     remotePatterns: [
       { protocol: "https" as const, hostname: "images.unsplash.com", pathname: "/photo-**" },
